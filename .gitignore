@@ -1,0 +1,17 @@
+# Lean dependency and build cache.
+.lake/
+
+# Python and local tool caches.
+__pycache__/
+*.py[cod]
+.cache/
+
+# Generated TeX intermediates. Evidence logs and PDFs remain tracked.
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

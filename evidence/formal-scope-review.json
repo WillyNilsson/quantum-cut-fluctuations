@@ -1,0 +1,22 @@
+{
+  "implementation_modules": [
+    "NearMinimum.Valuation",
+    "NearMinimum.Closure",
+    "NearMinimum.Compression",
+    "NearMinimum.CovarianceWitness"
+  ],
+  "formal_declarations": 41,
+  "source_checks": {
+    "sorry_or_admit_or_native_decide_or_custom_axiom_or_unsafe": []
+  },
+  "scope_bridge": "The generated lattice to finite membership-class poset ideal equivalence remains a written proof. Compression is formalized for the lower sets of an already-given finite partial order.",
+  "source_sha256": {
+    "Proof/Audit.lean": "8f97a1895b0d7c065b7c4e09dd516d5543e085224172e5c9c2694118181578e0",
+    "Proof/NearMinimum.lean": "72024853440d1d715fa6724d1fc421918536c3a6624437b7549cc856dc35e128",
+    "Proof/NearMinimum/Closure.lean": "09fdf338bd3c784c1cdc70467c9f4a9a05adaf0fae2687ca268d330adcd1a993",
+    "Proof/NearMinimum/Compression.lean": "9a023aa525fb52f5e4da778182ba6e140934abf3620ec0e4d888b164ea54c2c2",
+    "Proof/NearMinimum/CovarianceWitness.lean": "8822d396f764c7c9eccd244fdf626fdf76bdd970790e5edbdb51ea413f481910",
+    "Proof/NearMinimum/Valuation.lean": "466dcc78b8017cc69179c3a768acb162282a5ce689115694c781db270689e2a4"
+  },
+  "registry_sha256": "0c895d18ac74a5712e398d2c83b4f7eac45dc3647949579bd50f3dacbed7a5b7"
+}

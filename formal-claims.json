@@ -1,0 +1,169 @@
+{
+  "scope": "Finite generated-family closure for a nonnegative submodular loss on a nonempty finite ground set; approximate vector valuation and a common finite-dimensional subspace on the lower sets of an already-given finite poset; exact rational nine-cut incidence Gram matrix, complete eigenbasis, and arithmetic spectral tail. The entropy baseline shift, empty-ground-set case, identification of a generated set lattice with ideals of its membership-class poset, quantum-state realization and logarithms, Yang bound, general real low-rank projection principle, Gaussian coupling, and small-probability asymptotics remain written arguments.",
+  "declarations": [
+    {
+      "name": "NearMinimum.Generated.separator",
+      "file": "Proof/NearMinimum/Closure.lean"
+    },
+    {
+      "name": "NearMinimum.Generated.member_witness",
+      "file": "Proof/NearMinimum/Closure.lean"
+    },
+    {
+      "name": "NearMinimum.Generated.nonmember_witness",
+      "file": "Proof/NearMinimum/Closure.lean"
+    },
+    {
+      "name": "NearMinimum.mem_meetFamily",
+      "file": "Proof/NearMinimum/Closure.lean"
+    },
+    {
+      "name": "NearMinimum.meetFamily_singleton",
+      "file": "Proof/NearMinimum/Closure.lean"
+    },
+    {
+      "name": "NearMinimum.meetFamily_insert",
+      "file": "Proof/NearMinimum/Closure.lean"
+    },
+    {
+      "name": "NearMinimum.union_le_sum",
+      "file": "Proof/NearMinimum/Closure.lean"
+    },
+    {
+      "name": "NearMinimum.meet_le_sum",
+      "file": "Proof/NearMinimum/Closure.lean"
+    },
+    {
+      "name": "NearMinimum.generated_representation",
+      "file": "Proof/NearMinimum/Closure.lean"
+    },
+    {
+      "name": "NearMinimum.generated_loss_bound",
+      "file": "Proof/NearMinimum/Closure.lean"
+    },
+    {
+      "name": "NearMinimum.generated_univ_loss_bound",
+      "file": "Proof/NearMinimum/Closure.lean"
+    },
+    {
+      "name": "NearMinimum.generated_empty_loss_bound",
+      "file": "Proof/NearMinimum/Closure.lean"
+    },
+    {
+      "name": "NearMinimum.card_mul_compl_le",
+      "file": "Proof/NearMinimum/Closure.lean"
+    },
+    {
+      "name": "NearMinimum.generated_uniform_loss_bound",
+      "file": "Proof/NearMinimum/Closure.lean"
+    },
+    {
+      "name": "NearMinimum.fluctuationSpace_dimension",
+      "file": "Proof/NearMinimum/Compression.lean"
+    },
+    {
+      "name": "NearMinimum.fluctuationSpace_finite",
+      "file": "Proof/NearMinimum/Compression.lean"
+    },
+    {
+      "name": "NearMinimum.reconstruction_mem",
+      "file": "Proof/NearMinimum/Compression.lean"
+    },
+    {
+      "name": "NearMinimum.simultaneous_compression",
+      "file": "Proof/NearMinimum/Compression.lean"
+    },
+    {
+      "name": "NearCut.CovarianceWitness.gram_formula",
+      "file": "Proof/NearMinimum/CovarianceWitness.lean"
+    },
+    {
+      "name": "NearCut.CovarianceWitness.eigenvectors_left_inverse",
+      "file": "Proof/NearMinimum/CovarianceWitness.lean"
+    },
+    {
+      "name": "NearCut.CovarianceWitness.eigenvectors_right_inverse",
+      "file": "Proof/NearMinimum/CovarianceWitness.lean"
+    },
+    {
+      "name": "NearCut.CovarianceWitness.complete_diagonalization",
+      "file": "Proof/NearMinimum/CovarianceWitness.lean"
+    },
+    {
+      "name": "NearCut.CovarianceWitness.eigenvector_equation",
+      "file": "Proof/NearMinimum/CovarianceWitness.lean"
+    },
+    {
+      "name": "NearCut.CovarianceWitness.eigenbasis_recovers",
+      "file": "Proof/NearMinimum/CovarianceWitness.lean"
+    },
+    {
+      "name": "NearCut.CovarianceWitness.eigenbasis_injective",
+      "file": "Proof/NearMinimum/CovarianceWitness.lean"
+    },
+    {
+      "name": "NearCut.CovarianceWitness.interaction_eigenvalue",
+      "file": "Proof/NearMinimum/CovarianceWitness.lean"
+    },
+    {
+      "name": "NearCut.CovarianceWitness.interaction_superposition",
+      "file": "Proof/NearMinimum/CovarianceWitness.lean"
+    },
+    {
+      "name": "NearCut.CovarianceWitness.eigenvalue_four_count",
+      "file": "Proof/NearMinimum/CovarianceWitness.lean"
+    },
+    {
+      "name": "NearCut.CovarianceWitness.eigenvalue_ten_count",
+      "file": "Proof/NearMinimum/CovarianceWitness.lean"
+    },
+    {
+      "name": "NearCut.CovarianceWitness.eigenvalue_forty_three_count",
+      "file": "Proof/NearMinimum/CovarianceWitness.lean"
+    },
+    {
+      "name": "NearCut.CovarianceWitness.positive_eigenvalues",
+      "file": "Proof/NearMinimum/CovarianceWitness.lean"
+    },
+    {
+      "name": "NearCut.CovarianceWitness.descendingMode_bijective",
+      "file": "Proof/NearMinimum/CovarianceWitness.lean"
+    },
+    {
+      "name": "NearCut.CovarianceWitness.descending_eigenvalues",
+      "file": "Proof/NearMinimum/CovarianceWitness.lean"
+    },
+    {
+      "name": "NearCut.CovarianceWitness.seven_direction_tail",
+      "file": "Proof/NearMinimum/CovarianceWitness.lean"
+    },
+    {
+      "name": "NearMinimum.mem_principal",
+      "file": "Proof/NearMinimum/Valuation.lean"
+    },
+    {
+      "name": "NearMinimum.lower_principal",
+      "file": "Proof/NearMinimum/Valuation.lean"
+    },
+    {
+      "name": "NearMinimum.lower_erase_maximal",
+      "file": "Proof/NearMinimum/Valuation.lean"
+    },
+    {
+      "name": "NearMinimum.principal_subset",
+      "file": "Proof/NearMinimum/Valuation.lean"
+    },
+    {
+      "name": "NearMinimum.erase_union_principal",
+      "file": "Proof/NearMinimum/Valuation.lean"
+    },
+    {
+      "name": "NearMinimum.erase_inter_principal",
+      "file": "Proof/NearMinimum/Valuation.lean"
+    },
+    {
+      "name": "NearMinimum.reconstruction_error",
+      "file": "Proof/NearMinimum/Valuation.lean"
+    }
+  ]
+}

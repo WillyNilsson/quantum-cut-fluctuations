@@ -1,0 +1,3 @@
+import NearMinimum.Closure
+import NearMinimum.Compression
+import NearMinimum.CovarianceWitness

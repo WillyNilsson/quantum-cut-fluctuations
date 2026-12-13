@@ -1,0 +1,9 @@
+note: Running TeX ...
+warning: manuscript.tex:641: Underfull \hbox (badness 1365) in paragraph at lines 637--641
+note: Rerunning TeX because "manuscript.out" changed ...
+warning: manuscript.tex:641: Underfull \hbox (badness 1365) in paragraph at lines 637--641
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `evidence/manuscript.pdf` (128.1396484375 KiB)
+note: Writing `evidence/manuscript.log` (15.6552734375 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)

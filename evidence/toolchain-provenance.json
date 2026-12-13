@@ -1,0 +1,9 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "mathlib_working_tree_clean": true,
+  "leanchecker_binary_sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0",
+  "leanchecker_source_sha256": "eb5dee411837629f09c5c18d63cc833d30335a46048bc586642742e90aa65d5f",
+  "lean_replay_source_sha256": "5ea88ea9b6c374ad74b8c6f5d36117cec00ec64202aff37f7cff0c6765fb746d",
+  "fresh_replay_semantics": "Official LeanChecker --fresh imports the root and replays its safe total declarations and imported safe total declarations into an empty Lean kernel environment. It is an additional Lean kernel check, not an external proof-assistant verification."
+}

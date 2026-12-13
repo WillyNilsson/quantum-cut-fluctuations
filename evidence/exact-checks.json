@@ -1,0 +1,113 @@
+{
+  "kind": "exact finite diagnostics; analytic scope remains in manuscript",
+  "physical_networks": [
+    {
+      "helpers": 4,
+      "selected_cuts": 4,
+      "pair_resources": 12,
+      "all_cut_entropies_checked": 16,
+      "diagonal": 6,
+      "spectrum": [
+        12,
+        4,
+        4,
+        4
+      ],
+      "tail_beyond_helpers_plus_one": 0,
+      "normalized_tail": "0",
+      "closure_size": 16
+    },
+    {
+      "helpers": 5,
+      "selected_cuts": 6,
+      "pair_resources": 18,
+      "all_cut_entropies_checked": 32,
+      "diagonal": 8,
+      "spectrum": [
+        22,
+        10,
+        4,
+        4,
+        4,
+        4
+      ],
+      "tail_beyond_helpers_plus_one": 0,
+      "normalized_tail": "0",
+      "closure_size": 32
+    },
+    {
+      "helpers": 6,
+      "selected_cuts": 9,
+      "pair_resources": 27,
+      "all_cut_entropies_checked": 64,
+      "diagonal": 11,
+      "spectrum": [
+        43,
+        10,
+        10,
+        10,
+        10,
+        4,
+        4,
+        4,
+        4
+      ],
+      "tail_beyond_helpers_plus_one": 8,
+      "normalized_tail": "8/9",
+      "closure_size": 64
+    },
+    {
+      "helpers": 7,
+      "selected_cuts": 12,
+      "pair_resources": 36,
+      "all_cut_entropies_checked": 128,
+      "diagonal": 14,
+      "spectrum": [
+        74,
+        20,
+        20,
+        10,
+        10,
+        10,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "tail_beyond_helpers_plus_one": 16,
+      "normalized_tail": "4/3",
+      "closure_size": 128
+    },
+    {
+      "helpers": 8,
+      "selected_cuts": 16,
+      "pair_resources": 48,
+      "all_cut_entropies_checked": 256,
+      "diagonal": 18,
+      "spectrum": [
+        132,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "tail_beyond_helpers_plus_one": 28,
+      "normalized_tail": "7/4",
+      "closure_size": 256
+    }
+  ],
+  "near_minimum_family_closure_checks": 19
+}

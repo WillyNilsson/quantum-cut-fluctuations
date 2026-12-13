@@ -1,0 +1,63 @@
+{
+  "completed_at": "2026-12-13T23:06:42.405204+00:00",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "source_inputs_sha256": {
+    "Proof/Audit.lean": "8f97a1895b0d7c065b7c4e09dd516d5543e085224172e5c9c2694118181578e0",
+    "Proof/NearMinimum.lean": "72024853440d1d715fa6724d1fc421918536c3a6624437b7549cc856dc35e128",
+    "Proof/NearMinimum/Closure.lean": "09fdf338bd3c784c1cdc70467c9f4a9a05adaf0fae2687ca268d330adcd1a993",
+    "Proof/NearMinimum/Compression.lean": "9a023aa525fb52f5e4da778182ba6e140934abf3620ec0e4d888b164ea54c2c2",
+    "Proof/NearMinimum/CovarianceWitness.lean": "8822d396f764c7c9eccd244fdf626fdf76bdd970790e5edbdb51ea413f481910",
+    "Proof/NearMinimum/Valuation.lean": "466dcc78b8017cc69179c3a768acb162282a5ce689115694c781db270689e2a4",
+    "Proof/lakefile.toml": "d4d04439ea295b8f764436902b79223ba498f294f969793040748328d9adc1d4",
+    "Proof/lake-manifest.json": "c02dedc9deec32db6ceab571f57c39ba2a344a62e75e710cf8274703d964d4a5",
+    "Proof/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "audited_declarations": 41,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "stages": [
+    {
+      "stage": "build",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 9.767,
+      "log": "evidence/build.log",
+      "log_sha256": "4d1255e1ea7c41c5b8b7c6925858a9286130873e87a81ceeebe6e1d523749252"
+    },
+    {
+      "stage": "axioms",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.941,
+      "log": "evidence/axioms.log",
+      "log_sha256": "54319838a3d3f9d06cdcd47a09c00c4484eaf5b9a01af3c088afbb7ba8bb0aed"
+    },
+    {
+      "stage": "fresh-kernel",
+      "command": [
+        "lake",
+        "env",
+        "leanchecker",
+        "--fresh",
+        "-v",
+        "NearMinimum"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 419.522,
+      "log": "evidence/fresh-kernel.log",
+      "log_sha256": "396cd6f8cff4fbd9a403073c45cc485cb7271d5faca90669da2891031acc00b1"
+    }
+  ],
+  "scope": "Finite generated-family closure for a nonnegative submodular loss on a nonempty finite ground set; approximate vector valuation and a common finite-dimensional subspace on the lower sets of an already-given finite poset; exact rational nine-cut incidence Gram matrix, complete eigenbasis, and arithmetic spectral tail. The entropy baseline shift, empty-ground-set case, identification of a generated set lattice with ideals of its membership-class poset, quantum-state realization and logarithms, Yang bound, general real low-rank projection principle, Gaussian coupling, and small-probability asymptotics remain written arguments."
+}

@@ -1,0 +1,146 @@
+NearMinimum.Generated.separator.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {s : Finset α}
+  (hs : NearMinimum.Generated F s) {a b : α} (ha : a ∈ s) (hb : b ∉ s) : ∃ t ∈ F, a ∈ t ∧ b ∉ t
+'NearMinimum.Generated.separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.Generated.member_witness.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {s : Finset α}
+  (hs : NearMinimum.Generated F s) {a : α} (ha : a ∈ s) : ∃ t ∈ F, a ∈ t
+'NearMinimum.Generated.member_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.Generated.nonmember_witness.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {s : Finset α}
+  (hs : NearMinimum.Generated F s) {b : α} (hb : b ∉ s) : ∃ t ∈ F, b ∉ t
+'NearMinimum.Generated.nonmember_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.mem_meetFamily.{u_1, u_2} {α : Type u_1} [DecidableEq α] [Fintype α] {ι : Type u_2} {I : Finset ι}
+  {g : ι → Finset α} {a : α} : a ∈ NearMinimum.meetFamily I g ↔ ∀ i ∈ I, a ∈ g i
+'NearMinimum.mem_meetFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.meetFamily_singleton.{u_1, u_2} {α : Type u_1} [DecidableEq α] [Fintype α] {ι : Type u_2} (i : ι)
+  (g : ι → Finset α) : NearMinimum.meetFamily {i} g = g i
+'NearMinimum.meetFamily_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.meetFamily_insert.{u_1, u_2} {α : Type u_1} [DecidableEq α] [Fintype α] {ι : Type u_2} [DecidableEq ι]
+  (i : ι) (I : Finset ι) (g : ι → Finset α) : NearMinimum.meetFamily (insert i I) g = g i ∩ NearMinimum.meetFamily I g
+'NearMinimum.meetFamily_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.union_le_sum.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} [DecidableEq ι] (f : Finset α → ℝ)
+  (hu : ∀ (s t : Finset α), f (s ∪ t) ≤ f s + f t) (I : Finset ι) (hI : I.Nonempty) (g : ι → Finset α) :
+  f (I.biUnion g) ≤ ∑ i ∈ I, f (g i)
+'NearMinimum.union_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.meet_le_sum.{u_1, u_2} {α : Type u_1} [DecidableEq α] [Fintype α] {ι : Type u_2} [DecidableEq ι]
+  (f : Finset α → ℝ) (hm : ∀ (s t : Finset α), f (s ∩ t) ≤ f s + f t) (I : Finset ι) (hI : I.Nonempty)
+  (g : ι → Finset α) : f (NearMinimum.meetFamily I g) ≤ ∑ i ∈ I, f (g i)
+'NearMinimum.meet_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.generated_representation.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {F : Finset (Finset α)}
+  {s : Finset α} (hs : NearMinimum.Generated F s) :
+  ∃ g,
+    (∀ (a : ↥s) (b : ↥sᶜ), g a b ∈ F ∧ ↑a ∈ g a b ∧ ↑b ∉ g a b) ∧
+      s = Finset.univ.biUnion fun a => NearMinimum.meetFamily Finset.univ (g a)
+'NearMinimum.generated_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.generated_loss_bound.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {F : Finset (Finset α)} {s : Finset α}
+  (hs : NearMinimum.Generated F s) (hS : s.Nonempty) (hC : sᶜ.Nonempty) (f : Finset α → ℝ) (ε : ℝ)
+  (h0 : ∀ (t : Finset α), 0 ≤ f t) (hsub : ∀ (u v : Finset α), f (u ∪ v) + f (u ∩ v) ≤ f u + f v)
+  (hF : ∀ t ∈ F, f t ≤ ε) : f s ≤ ↑(s.card * sᶜ.card) * ε
+'NearMinimum.generated_loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.generated_univ_loss_bound.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] [Nonempty α]
+  {F : Finset (Finset α)} (hs : NearMinimum.Generated F Finset.univ) (f : Finset α → ℝ) (ε : ℝ)
+  (h0 : ∀ (t : Finset α), 0 ≤ f t) (hsub : ∀ (u v : Finset α), f (u ∪ v) + f (u ∩ v) ≤ f u + f v)
+  (hF : ∀ t ∈ F, f t ≤ ε) : f Finset.univ ≤ ↑(Fintype.card α) * ε
+'NearMinimum.generated_univ_loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.generated_empty_loss_bound.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] [Nonempty α]
+  {F : Finset (Finset α)} (hs : NearMinimum.Generated F ∅) (f : Finset α → ℝ) (ε : ℝ) (h0 : ∀ (t : Finset α), 0 ≤ f t)
+  (hsub : ∀ (u v : Finset α), f (u ∪ v) + f (u ∩ v) ≤ f u + f v) (hF : ∀ t ∈ F, f t ≤ ε) : f ∅ ≤ ↑(Fintype.card α) * ε
+'NearMinimum.generated_empty_loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.card_mul_compl_le.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (s : Finset α) :
+  s.card * sᶜ.card ≤ Fintype.card α * Fintype.card α / 4
+'NearMinimum.card_mul_compl_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.generated_uniform_loss_bound.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] [Nonempty α]
+  {F : Finset (Finset α)} {s : Finset α} (hs : NearMinimum.Generated F s) (f : Finset α → ℝ) (ε : ℝ) (hε : 0 ≤ ε)
+  (h0 : ∀ (t : Finset α), 0 ≤ f t) (hsub : ∀ (u v : Finset α), f (u ∪ v) + f (u ∩ v) ≤ f u + f v)
+  (hF : ∀ t ∈ F, f t ≤ ε) : f s ≤ ↑(NearMinimum.closureConstant (Fintype.card α)) * ε
+'NearMinimum.generated_uniform_loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.fluctuationSpace_dimension.{u_1, u_2} {α : Type u_1} {E : Type u_2} [Fintype α] [DecidableEq α]
+  [PartialOrder α] [NormedAddCommGroup E] [NormedSpace ℝ E] (v : Finset α → E) :
+  Module.finrank ℝ ↥(NearMinimum.fluctuationSpace v) ≤ Fintype.card α + 1
+'NearMinimum.fluctuationSpace_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.fluctuationSpace_finite.{u_1, u_2} {α : Type u_1} {E : Type u_2} [Fintype α] [DecidableEq α]
+  [PartialOrder α] [NormedAddCommGroup E] [NormedSpace ℝ E] (v : Finset α → E) :
+  Module.Finite ℝ ↥(NearMinimum.fluctuationSpace v)
+'NearMinimum.fluctuationSpace_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.reconstruction_mem.{u_1, u_2} {α : Type u_1} {E : Type u_2} [Fintype α] [DecidableEq α] [PartialOrder α]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] (v : Finset α → E) (s : Finset α) :
+  NearMinimum.reconstruction v s ∈ NearMinimum.fluctuationSpace v
+'NearMinimum.reconstruction_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.simultaneous_compression.{u_1, u_2} {α : Type u_1} {E : Type u_2} [Fintype α] [DecidableEq α]
+  [PartialOrder α] [NormedAddCommGroup E] [NormedSpace ℝ E] (v : Finset α → E) (η : ℝ) (hη : 0 ≤ η)
+  (hmod : ∀ (s t : Finset α), NearMinimum.Lower s → NearMinimum.Lower t → ‖v s + v t - v (s ∩ t) - v (s ∪ t)‖ ≤ η) :
+  Module.Finite ℝ ↥(NearMinimum.fluctuationSpace v) ∧
+    Module.finrank ℝ ↥(NearMinimum.fluctuationSpace v) ≤ Fintype.card α + 1 ∧
+      ∀ (s : Finset α), NearMinimum.Lower s → ∃ w ∈ NearMinimum.fluctuationSpace v, ‖v s - w‖ ≤ ↑(s.card - 1) * η
+'NearMinimum.simultaneous_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CovarianceWitness.gram_formula :
+  NearCut.CovarianceWitness.gram =
+    4 • 1 + 2 • NearCut.CovarianceWitness.rowSame + 2 • NearCut.CovarianceWitness.colSame +
+      3 • NearCut.CovarianceWitness.ones
+'NearCut.CovarianceWitness.gram_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CovarianceWitness.eigenvectors_left_inverse :
+  NearCut.CovarianceWitness.inverseEigenvectors * NearCut.CovarianceWitness.eigenvectors = 1
+'NearCut.CovarianceWitness.eigenvectors_left_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CovarianceWitness.eigenvectors_right_inverse :
+  NearCut.CovarianceWitness.eigenvectors * NearCut.CovarianceWitness.inverseEigenvectors = 1
+'NearCut.CovarianceWitness.eigenvectors_right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CovarianceWitness.complete_diagonalization :
+  NearCut.CovarianceWitness.gram * NearCut.CovarianceWitness.eigenvectors =
+    NearCut.CovarianceWitness.eigenvectors * Matrix.diagonal NearCut.CovarianceWitness.eigenvalue
+'NearCut.CovarianceWitness.complete_diagonalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CovarianceWitness.eigenvector_equation (mode : NearCut.CovarianceWitness.Idx) :
+  (NearCut.CovarianceWitness.gram.mulVec fun pos => NearCut.CovarianceWitness.eigenvectors pos mode) =
+    NearCut.CovarianceWitness.eigenvalue mode • fun pos => NearCut.CovarianceWitness.eigenvectors pos mode
+'NearCut.CovarianceWitness.eigenvector_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CovarianceWitness.eigenbasis_recovers (c : NearCut.CovarianceWitness.Idx → ℚ) :
+  NearCut.CovarianceWitness.inverseEigenvectors.mulVec (NearCut.CovarianceWitness.eigenvectors.mulVec c) = c
+'NearCut.CovarianceWitness.eigenbasis_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CovarianceWitness.eigenbasis_injective : Function.Injective NearCut.CovarianceWitness.eigenvectors.mulVec
+'NearCut.CovarianceWitness.eigenbasis_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CovarianceWitness.interaction_eigenvalue (a b : Fin 3) (ha : a ≠ 0) (hb : b ≠ 0) :
+  NearCut.CovarianceWitness.eigenvalue (a, b) = 4
+'NearCut.CovarianceWitness.interaction_eigenvalue' depends on axioms: [propext, Quot.sound]
+NearCut.CovarianceWitness.interaction_superposition (c : NearCut.CovarianceWitness.Idx → ℚ)
+  (hc : ∀ (i : NearCut.CovarianceWitness.Idx), i.1 = 0 ∨ i.2 = 0 → c i = 0) :
+  NearCut.CovarianceWitness.gram.mulVec (NearCut.CovarianceWitness.eigenvectors.mulVec c) =
+    4 • NearCut.CovarianceWitness.eigenvectors.mulVec c
+'NearCut.CovarianceWitness.interaction_superposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CovarianceWitness.eigenvalue_four_count : {i | NearCut.CovarianceWitness.eigenvalue i = 4}.card = 4
+'NearCut.CovarianceWitness.eigenvalue_four_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CovarianceWitness.eigenvalue_ten_count : {i | NearCut.CovarianceWitness.eigenvalue i = 10}.card = 4
+'NearCut.CovarianceWitness.eigenvalue_ten_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CovarianceWitness.eigenvalue_forty_three_count : {i | NearCut.CovarianceWitness.eigenvalue i = 43}.card = 1
+'NearCut.CovarianceWitness.eigenvalue_forty_three_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CovarianceWitness.positive_eigenvalues (i : NearCut.CovarianceWitness.Idx) :
+  0 < NearCut.CovarianceWitness.eigenvalue i
+'NearCut.CovarianceWitness.positive_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CovarianceWitness.descendingMode_bijective : Function.Bijective NearCut.CovarianceWitness.descendingMode
+'NearCut.CovarianceWitness.descendingMode_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CovarianceWitness.descending_eigenvalues :
+  Antitone (NearCut.CovarianceWitness.eigenvalue ∘ NearCut.CovarianceWitness.descendingMode)
+'NearCut.CovarianceWitness.descending_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CovarianceWitness.seven_direction_tail :
+  (∑ i, if 7 ≤ ↑i then NearCut.CovarianceWitness.eigenvalue (NearCut.CovarianceWitness.descendingMode i) else 0) / 9 =
+    8 / 9
+'NearCut.CovarianceWitness.seven_direction_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.mem_principal.{u_1} {α : Type u_1} [Fintype α] [PartialOrder α] {a b : α} :
+  a ∈ NearMinimum.principal b ↔ a ≤ b
+'NearMinimum.mem_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.lower_principal.{u_1} {α : Type u_1} [Fintype α] [PartialOrder α] (b : α) :
+  NearMinimum.Lower (NearMinimum.principal b)
+'NearMinimum.lower_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.lower_erase_maximal.{u_1} {α : Type u_1} [DecidableEq α] [PartialOrder α] {s : Finset α} {b : α}
+  (hs : NearMinimum.Lower s) (hm : ∀ a ∈ s, b ≤ a → a = b) : NearMinimum.Lower (s.erase b)
+'NearMinimum.lower_erase_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.principal_subset.{u_1} {α : Type u_1} [Fintype α] [PartialOrder α] {s : Finset α} {b : α}
+  (hs : NearMinimum.Lower s) (hb : b ∈ s) : NearMinimum.principal b ⊆ s
+'NearMinimum.principal_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.erase_union_principal.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] [PartialOrder α] {s : Finset α}
+  {b : α} (hs : NearMinimum.Lower s) (hb : b ∈ s) : s.erase b ∪ NearMinimum.principal b = s
+'NearMinimum.erase_union_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.erase_inter_principal.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] [PartialOrder α] {s : Finset α}
+  {b : α} (hs : NearMinimum.Lower s) (hb : b ∈ s) : s.erase b ∩ NearMinimum.principal b = NearMinimum.predecessor b
+'NearMinimum.erase_inter_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.reconstruction_error.{u_1, u_2} {α : Type u_1} {E : Type u_2} [Fintype α] [DecidableEq α] [PartialOrder α]
+  [NormedAddCommGroup E] (v : Finset α → E) (η : ℝ) (_hη : 0 ≤ η)
+  (hmod : ∀ (s t : Finset α), NearMinimum.Lower s → NearMinimum.Lower t → ‖v s + v t - v (s ∩ t) - v (s ∪ t)‖ ≤ η)
+  (s : Finset α) (hs : NearMinimum.Lower s) : ‖v s - NearMinimum.reconstruction v s‖ ≤ ↑(s.card - 1) * η
+'NearMinimum.reconstruction_error' depends on axioms: [propext, Classical.choice, Quot.sound]

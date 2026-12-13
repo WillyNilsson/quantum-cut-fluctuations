@@ -1,0 +1,659 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,graphicx}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Cuts}{\mathcal A}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\left\langle#1,#2\right\rangle}
+\title{Fluctuation compression for nearly minimal quantum cuts}
+\author{Willy Nilsson\\\small Independent researcher}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite quantum state shared by two terminals and $h$ helpers, consider
+all cuts separating the terminals whose entropies are within $\eps$ of
+the minimum. We prove that their centered modular vectors admit a
+uniform approximation in a real space of dimension at most $h+1$.
+The normalized covariance tail beyond that dimension is
+$O_{h,d}(\eps\log(1/\eps))$ as $\eps\downarrow0$, without a positive
+lower bound on the marginal spectra. We obtain the estimate by combining
+a controlled lattice closure with Yang's bound on the modular Markov
+defect and an explicit approximate-valuation reconstruction. The
+closure coefficient is $\max\{h,\lfloor h^2/4\rfloor\}$; its proof
+specializes an established submodular separator construction. A network
+of independent two-level pairs with six helpers has nine near-minimal
+cuts whose normalized covariance tail beyond rank seven is asymptotic to
+$(4/9)\eps\log(1/\eps)$. Thus the logarithmic small-defect scale is necessary
+even in fixed local dimensions. We also give Gaussian coupling bounds
+for the real covariance matrix. These concern a Gaussian proxy and do
+not assert a new operational central-limit theorem for varying quantum
+states. A companion Lean development checks the finite submodular,
+valuation, span and rational covariance components; the quantum and
+analytic passages retain written-proof scope.
+\end{abstract}
+
+\section{The stability question}
+
+Entropy-minimizing cuts can have strongly correlated fluctuations.
+For pure-state entanglement assistance, the exact minimizing cuts form
+a distributive lattice and their centered modular vectors satisfy its
+valuation identity. The resulting covariance has rank at most $h+1$
+for $h$ helpers, even though there can be $2^h$ minimizing cuts
+\cite[section on the joint law at the threshold]{assistance}.
+
+This exact identity leaves a stability question. In a perturbed state,
+several relevant cuts can have slightly different entropies. Their
+covariance need not retain the same exact rank. We bound its distance
+from the low-dimensional structure and construct a family showing the
+necessary order of the error.
+
+The analytic input is Yang's state-weighted modular second-moment bound
+\cite[Theorem 2.1]{yang}. The combinatorial reconstruction follows the
+pair-separator method of Devanur, Dughmi, Schwartz, Sharma and Singh
+\cite[proof of Theorem 1.1]{ddsss}. The directed bipartite obstruction
+used below is present in Vondr\'ak's approximation construction
+\cite[Appendix C]{vondrak}. Our results connect these ingredients to
+near-minimum quantum-cut covariance and give an explicit pure-state
+covariance family attaining the logarithmic small-defect order.
+
+\section{Definitions and main result}\label{sec:main}
+
+All Hilbert spaces are finite-dimensional and nonzero. All logarithms
+are natural. Let $A,B$ be distinct terminal laboratories and let $E$
+be a set of $h$ helpers. A unit vector $\psi$ is given on their tensor
+product. For $S\subseteq E$, write $\rho_S$ for the reduction to
+$A\cup S$, and put
+\[
+ d_S=\dim\HH_{A\cup S},\qquad
+ f(S)=S(\rho_S)=-\tr\rho_S\log\rho_S,\qquad
+ H=\min_{S\subseteq E}f(S).
+\]
+Set $K_S=-\log\rho_S$ on its support and zero on its kernel,
+and extend it by the identity on the other laboratories. The centered
+modular vector is
+\begin{equation}\label{eq:v}
+ v_S=(K_S-f(S)\Id)\psi.
+\end{equation}
+Its squared norm is the entropy variance of the cut. The kernel
+convention does not affect its action on $\psi$.
+
+For $\eps\ge0$, let
+\[
+ \FF_\eps=\{S\subseteq E:f(S)\le H+\eps\},
+\]
+and let $\LL$ be the family generated from $\FF_\eps$ by binary unions
+and intersections. Nullary operations are not used; the least and greatest
+members of this nonempty finite lattice are respectively
+$\bigcap\FF_\eps$ and $\bigcup\FF_\eps$. Define
+\[
+ c_0=0,\qquad c_h=\max\{h,\lfloor h^2/4\rfloor\}\quad(h\ge1),
+ \qquad \eta=c_h\eps,\qquad D=\max_{S,T\in\LL}d_Sd_T.
+\]
+When $0<\eta\le1/4$, put
+\begin{equation}\label{eq:kappa}
+ \kappa=14\sqrt{2\eta\left(1+\log D+\log\frac1{2\eta}\right)}.
+\end{equation}
+When $\eta=0$, put $\kappa=0$. The Hilbert space is viewed as a real
+Hilbert space when a real span or real Gram matrix is mentioned; its
+inner product is $\Rea\inner{\cdot}{\cdot}$.
+
+\begin{theorem}[Near-minimum fluctuation compression]\label{thm:main}
+Suppose $\eta\le1/4$. There are a real subspace $V_0$ of dimension
+at most $h+1$ and vectors $w_S\in V_0$, $S\in\LL$, such that
+\begin{equation}\label{eq:uniform}
+ \norm{v_S-w_S}\le R,\qquad
+ R=(h-1)_+\kappa.
+\end{equation}
+Let $\Cuts\subseteq\LL$ be any nonempty index family of cardinality $m$,
+and define the real covariance matrix
+\[
+ C_{ST}=\Rea\inner{v_S}{v_T}\qquad(S,T\in\Cuts).
+\]
+With eigenvalues in decreasing order,
+\begin{equation}\label{eq:tail}
+ \sum_{j>h+1}\lambda_j(C)\le mR^2.
+\end{equation}
+There is a positive semidefinite matrix $\widetilde C$ of rank at most
+$h+1$ such that, for $V_{\max}=\max_{S\in\Cuts}\norm{v_S}^2$,
+\begin{equation}\label{eq:entry}
+ |C_{ST}-\widetilde C_{ST}|
+ \le 2\sqrt{V_{\max}}R+R^2.
+\end{equation}
+For every $S,T\in\LL$, the imaginary covariance satisfies
+\begin{equation}\label{eq:imag}
+ |\Ima\inner{v_S}{v_T}|\le\norm{v_S}\kappa.
+\end{equation}
+In particular, $\Cuts$ may be the full near-minimum family $\FF_\eps$.
+\end{theorem}
+
+For fixed $h$ and local dimensions, \eqref{eq:tail} gives
+$m^{-1}\sum_{j>h+1}\lambda_j(C)=O(\eps\log(1/\eps))$.
+The theorem permits singular marginals. At $\eps=0$ it recovers the
+exact low-rank conclusion. For $h=0$ or $h=1$, the lattice has at most
+two members, and the approximation in \eqref{eq:uniform} is exact.
+A smaller dimension and error are available when the lattice has
+fewer than $h$ membership classes; these are made explicit in the proof.
+
+\begin{corollary}[Mixed states]\label{cor:mixed}
+Let $\rho$ be an arbitrary density operator on the same laboratories.
+Define the entropies, near-minimum family and constants using its
+reductions, and replace \eqref{eq:v} by the Hilbert--Schmidt vectors
+\[
+ v_S=(K_S-f(S)\Id)\rho^{1/2}.
+\]
+All conclusions of Theorem~\ref{thm:main} hold, with
+\[
+ C_{ST}=\Rea\tr\rho(K_S-f(S)\Id)(K_T-f(T)\Id).
+\]
+The dimensions entering $D$ are the original cut-side dimensions.
+\end{corollary}
+\begin{proof}
+Purify $\rho$ into a reference system assigned to terminal $B$, which
+is excluded from every cut. This preserves every $\rho_S$, its entropy,
+and the complex inner products of the centered modular vectors.
+Explicitly, both the purified-vector inner product and its
+Hilbert--Schmidt counterpart equal
+$\tr\rho(K_S-f(S)\Id)(K_T-f(T)\Id)$.
+No cut-side dimension increases. Apply Theorem~\ref{thm:main} to the
+purification. Equivalently, every step of its proof can be carried out
+directly in Hilbert--Schmidt space.
+\end{proof}
+
+\section{A controlled lattice closure}\label{sec:closure}
+
+\begin{proposition}[Submodular closure bound]\label{prop:closure}
+Let $f:2^E\to\mathbb R$ be submodular, let $H=\min f$, and define
+$\FF_\eps$ and $\LL$ as above. Then
+\begin{equation}\label{eq:closure}
+ f(S)\le H+c_h\eps\qquad(S\in\LL).
+\end{equation}
+The coefficient $c_h$ is the smallest universal coefficient. It remains
+sharp for the entropy functions of finite pure-state separating cuts.
+\end{proposition}
+\begin{proof}[Proof of the upper bound]
+The case $h=0$ is immediate. Suppose $h\ge1$, and put
+$I=\bigcap\FF_\eps$ and $U=\bigcup\FF_\eps$.
+Submodularity and the lower bound $f\ge H$ imply
+\[
+ f(S\cup T),\ f(S\cap T)\le f(S)+f(T)-H.
+\]
+Thus a union or intersection of $k$ members of $\FF_\eps$ has value
+at most $H+k\eps$.
+
+For each element outside $I$, select a member of $\FF_\eps$ excluding
+it. Their intersection is $I$, and at most $h$ selections suffice.
+If $I=E$, any member suffices. The dual inclusion-witness argument
+expresses $U$ as a union of at most $h$ members; if $U$ is empty,
+one member suffices. This proves the bound at both endpoints.
+
+Now take $I\subsetneq S\subsetneq U$ in $\LL$ and put
+$a=|S\setminus I|$, $b=|U\setminus S|$. For each
+$x\in S\setminus I$ and $y\in U\setminus S$, there is a generator
+$F_{xy}\in\FF_\eps$ with $x\in F_{xy}$ and $y\notin F_{xy}$.
+Indeed, the implication $x\in T\Rightarrow y\in T$ is preserved
+by unions and intersections. If it held on every generator, it would
+hold on $S$, a contradiction. Consequently
+\begin{equation}\label{eq:separator}
+ S=\bigcup_{x\in S\setminus I}\ \bigcap_{y\in U\setminus S}F_{xy}.
+\end{equation}
+Each intersection contains $I$ and $x$, excludes $U\setminus S$,
+and lies in $U$. These observations prove the equality.
+Applying the preceding submodular bound to the intersections and then
+the union gives $f(S)\le H+ab\eps$. Since $a+b\le h$,
+$ab\le\lfloor h^2/4\rfloor$. This proves \eqref{eq:closure}.
+The reconstruction \eqref{eq:separator} is the established separator
+mechanism in \cite[proof of Theorem 1.1]{ddsss}, applied to this
+generated near-minimum family.
+\end{proof}
+
+\subsection{Sharpness and pure-state realizations}
+
+For the endpoint term, take $f(S)=h-|S|$ and $\eps=1$.
+The near-minimum family contains $E$ and every $E\setminus\{i\}$.
+Their intersection is empty and has value $h$. A quantum realization
+places independent bipartite pure states of entropy $\eps$ on the
+$h$ terminal-$A$/helper edges. Its cut entropy is
+$\eps(h-|S|)$. A fixed $A$--$B$ pair can add a positive common baseline.
+
+For the interior term, let $E=P\sqcup Q$ with $|P|=a$, $|Q|=b$,
+and consider the directed complete-bipartite cut function
+\begin{equation}\label{eq:g}
+ g(S)=|P\cap S|\,|Q\setminus S|.
+\end{equation}
+It is submodular and has minimum zero. The sets
+\begin{equation}\label{eq:Sij}
+ S_{ij}=\{i\}\cup(Q\setminus\{j\}),\qquad i\in P,\ j\in Q,
+\end{equation}
+have value one. Their lattice contains
+$\{i\}=\bigcap_{j\in Q}S_{ij}$ and then $P$, whose value is $ab$.
+Balanced parts give $\lfloor h^2/4\rfloor$. This directed-cut
+obstruction is already used in \cite[Appendix C]{vondrak}.
+Together with the endpoint example, it proves the claimed universal
+sharpness.
+
+For its pure-state realization, place three independent pairs for each
+$(i,j)\in P\times Q$: one on $i$--$j$, one on $i$--$B$, and one
+on $j$--$A$. Give every pair entropy $w=\eps/2$. For the cut
+$A\cup S$, the three crossing indicators sum to
+\[
+ |\one_S(i)-\one_S(j)|+\one_S(i)+1-\one_S(j)
+   =1+2\one_S(i)(1-\one_S(j)).
+\]
+Entropy adds over the independent pair factors. Hence the cut entropy is
+\begin{equation}\label{eq:physicalentropy}
+ f(S)=ab\eps/2+\eps g(S).
+\end{equation}
+Its minimum is $ab\eps/2$; each $S_{ij}$ is $\eps$ above the
+minimum, and $P$ is $ab\eps$ above it. For arbitrarily small positive
+$\eps$, two-level pairs suffice. This proves the last assertion of
+Proposition~\ref{prop:closure}.
+
+\section{From entropy defects to vector reconstruction}\label{sec:proof}
+
+\subsection{The modular second-moment input}
+
+For $S,T\subseteq E$, write
+\[
+ \Delta_{ST}=K_S+K_T-K_{S\cap T}-K_{S\cup T},\qquad
+ u_{ST}=f(S)+f(T)-f(S\cap T)-f(S\cup T).
+\]
+Strong subadditivity gives $u_{ST}\ge0$.
+Apply Yang's theorem \cite[Theorem 2.1]{yang} to the state on
+$A\cup S\cup T$, partitioned into
+$S\setminus T$, $A\cup(S\cap T)$, and $T\setminus S$.
+For $0<u_{ST}\le1/2$, it gives
+\begin{equation}\label{eq:yang}
+ \norm{\Delta_{ST}\psi}
+ \le14\sqrt{u_{ST}\left(1+\log(d_Sd_T)+\log\frac1{u_{ST}}\right)}.
+\end{equation}
+At $u_{ST}=0$ the norm is zero. This is the right-GNS norm in
+Yang's statement: $\psi$ purifies the state on the union of the cuts.
+We use only its small-defect and zero-defect branches.
+
+The expectation of $\Delta_{ST}$ is $u_{ST}$. Centering gives
+\begin{equation}\label{eq:center}
+ \begin{split}
+ &\norm{v_S+v_T-v_{S\cap T}-v_{S\cup T}}^2\\
+ &\qquad=\norm{(\Delta_{ST}-u_{ST}\Id)\psi}^2
+       =\norm{\Delta_{ST}\psi}^2-u_{ST}^2.
+ \end{split}
+\end{equation}
+By Proposition~\ref{prop:closure}, every entropy on $\LL$ lies in
+$[H,H+\eta]$, so $u_{ST}\le2\eta$ for $S,T\in\LL$.
+The function $u\mapsto u(1+\log D+\log(1/u))$ is increasing on
+$(0,1/2]$. Thus \eqref{eq:yang}--\eqref{eq:center} yield
+\begin{equation}\label{eq:defect}
+ \norm{v_S+v_T-v_{S\cap T}-v_{S\cup T}}\le\kappa
+ \qquad(S,T\in\LL).
+\end{equation}
+
+\subsection{An explicit approximate valuation}
+
+The following elementary statement also applies to vector-valued maps
+unrelated to entropy.
+
+\begin{lemma}[Ideal reconstruction]\label{lem:valuation}
+Let $P$ be a finite poset with $r$ elements, let $\mathcal J(P)$ be
+its family of ideals, and let $v:\mathcal J(P)\to V$ take values
+in a normed real vector space. Suppose
+\[
+ \norm{v_J+v_K-v_{J\cap K}-v_{J\cup K}}\le\kappa
+ \qquad(J,K\in\mathcal J(P)).
+\]
+For $p\in P$, let $J_p=\{q:q\le p\}$ and
+$J_p^-=J_p\setminus\{p\}$. Put
+\[
+ w_J=v_\varnothing+\sum_{p\in J}(v_{J_p}-v_{J_p^-}).
+\]
+Then $w_J$ lies in the span of $v_\varnothing$ and $r$ increments,
+and
+\[
+ \norm{v_J-w_J}\le (|J|-1)_+\kappa.
+\]
+\end{lemma}
+\begin{proof}
+The formula is exact on the empty ideal and on singleton ideals.
+For an ideal $J$ with at least two elements, remove a maximal element
+$p$. The remaining set $J'=J\setminus\{p\}$ is an ideal, and
+$J'\cup J_p=J$, $J'\cap J_p=J_p^-$. The assumed defect bound
+controls $v_J-v_{J'}-v_{J_p}+v_{J_p^-}$ by $\kappa$.
+Induction and the triangle inequality prove the estimate.
+\end{proof}
+
+For completeness, the needed ideal representation of $\LL$ is explicit.
+On $U\setminus I$, declare $x\preceq y$ when every member of $\LL$
+containing $y$ also contains $x$. Identify equivalent elements to obtain
+a poset $P$ of $r\le h$ classes. Every lattice member consists of $I$
+and an ideal of these classes. Conversely, the intersection of lattice
+members containing a class is its principal ideal together with $I$.
+Unions of these intersections realize every ideal. The empty ideal
+corresponds to $I$. Thus Lemma~\ref{lem:valuation} applies to
+\eqref{eq:defect}, giving vectors in a real space of dimension at most
+$r+1$ with error at most $(r-1)_+\kappa$. This proves
+\eqref{eq:uniform} and gives the announced refinement.
+
+\subsection{Covariance consequences}
+
+Let $\widetilde C_{ST}=\Rea\inner{w_S}{w_T}$. It is a real positive
+semidefinite Gram matrix of rank at most $r+1$. Expanding
+$w_S=v_S-(v_S-w_S)$ and applying Cauchy--Schwarz proves
+\eqref{eq:entry}.
+
+Project the $v_S$, $S\in\Cuts$, orthogonally in the realified Hilbert
+space onto the span of the $w_S$. Their total squared projection
+residual is at most $mR^2$. The minimum total residual over all real
+subspaces of dimension at most $h+1$ equals the eigenvalue tail in
+\eqref{eq:tail}, by diagonalizing their Gram matrix. This proves the
+covariance-tail bound.
+
+For nested cuts, the covariance is real. To check this directly when
+$S\subseteq T$, take the trace on $A\cup T$. The product
+$\rho_TK_T$ is Hermitian because $K_T$ is a function of $\rho_T$,
+and the trace of its product with the extended Hermitian $K_S$ is real.
+Centering preserves this fact. For general $S,T\in\LL$, write
+\[
+ v_T=v_{S\cap T}+v_{S\cup T}-v_S+e,\qquad\norm e\le\kappa.
+\]
+All displayed terms except $e$ have real inner product with $v_S$.
+Cauchy--Schwarz gives \eqref{eq:imag}, completing the proof of
+Theorem~\ref{thm:main}.
+
+\section{The associated Gaussian proxy}\label{sec:gaussian}
+
+Let $g$ be an isonormal Gaussian process on the real span of all
+vectors under consideration, and set
+\[
+ G_S=\inner g{v_S},\qquad \widetilde G_S=\inner g{w_S}.
+\]
+These are centered real Gaussian vectors with covariance $C$ and
+$\widetilde C$. Each difference has variance at most $R^2$.
+Consequently, for $R>0$ and $t>0$,
+\begin{equation}\label{eq:gaussiantail}
+ \Prb\!\left\{\max_{S\in\Cuts}|G_S-\widetilde G_S|>t\right\}
+ \le2m\exp\!\left(-\frac{t^2}{2R^2}\right),
+\end{equation}
+and
+\begin{equation}\label{eq:gaussianmean}
+ \E\max_{S\in\Cuts}|G_S-\widetilde G_S|
+ \le R\sqrt{2\log(2m)}.
+\end{equation}
+The first bound is a union bound over Gaussian tails. For the second,
+apply the Gaussian exponential-moment estimate to the $2m$ signed
+differences and optimize its parameter.
+
+For arbitrary deterministic offsets $a_S$, define
+$M=\min_S(G_S+a_S)$ and
+$\widetilde M=\min_S(\widetilde G_S+a_S)$.
+The deterministic inequality
+$|M-\widetilde M|\le\max_S|G_S-\widetilde G_S|$ bounds their
+Wasserstein-1 distance by \eqref{eq:gaussianmean}. Writing
+$p_t=2m\exp(-t^2/(2R^2))$, it also gives
+\begin{equation}\label{eq:cdf}
+ \Prb\{\widetilde M\le x-t\}-p_t
+ \le\Prb\{M\le x\}
+ \le\Prb\{\widetilde M\le x+t\}+p_t.
+\end{equation}
+This bracket requires no anti-concentration hypothesis. If $R=0$,
+the coupled vectors agree exactly.
+
+When $\Cuts=\LL$ and the offsets are additive over the ideal classes,
+$\widetilde M$ is a base Gaussian coordinate plus a minimum-weight
+ideal sum. It has the directed minimum-cut formulation used in the
+exact result \cite{assistance}. Restricting the index set to
+$\FF_\eps$, which need not be a lattice, does not automatically
+preserve that algorithm. Arbitrary nonadditive offsets also require
+separate treatment.
+
+The real Gram matrix defines a mathematical Gaussian proxy. For
+near-minimal cuts its complex counterpart need not be real; we have
+only the quantitative bound \eqref{eq:imag}. A central-limit statement
+for changing input states or growing helper families requires additional
+uniform estimates. No such operational statement is inferred here.
+
+\section{A fixed-dimensional sharpness family}\label{sec:sharp}
+
+Use the pair network in \eqref{eq:physicalentropy}, with $a,b\ge2$,
+and take all $3ab$ pairs to have the same Schmidt probabilities
+$(p,1-p)$, $0<p<1/2$. Put
+\begin{equation}\label{eq:pair}
+ w=-p\log p-(1-p)\log(1-p),\qquad
+ V=p(1-p)\left(\log\frac{1-p}{p}\right)^2,\qquad
+ \eps=2w.
+\end{equation}
+We index the covariance by the $ab$ selected near-cuts $S_{ij}$ in
+\eqref{eq:Sij}. They form a subfamily of $\FF_\eps$.
+
+The centered surprisal vectors of different pair resources are
+orthogonal, and each has squared norm $V$. At a crossing pair, the
+vectors from its two possible cut sides agree on the pure state, by
+the Schmidt decomposition. A pair wholly on one side contributes zero.
+Thus the covariance is $C=VMM^{\mathsf T}$, where $M$ is the incidence
+matrix of pair resources crossing these selected cuts.
+
+Its three blocks, with columns indexed by $(k,l)\in P\times Q$,
+are
+\begin{align*}
+ K_{ij,kl}&=1-\delta_{ik}-\delta_{jl}+2\delta_{ik}\delta_{jl},\\
+ R_{ij,kl}&=\delta_{ik},\qquad T_{ij,kl}=\delta_{jl}.
+\end{align*}
+Here $K$ describes helper--helper pairs, $R$ helper--$B$ pairs, and
+$T$ helper--$A$ pairs. In particular a pair from helper $l$ to $A$
+crosses precisely when $l=j$. Each row has $ab+2$ crossing resources,
+in agreement with \eqref{eq:physicalentropy}.
+
+Let $J_a,J_b$ be the all-ones matrices. Then
+\[
+ \begin{split}
+ K&=J_a\otimes J_b-I_a\otimes J_b-J_a\otimes I_b+2I_{ab},\\
+ R&=I_a\otimes J_b,\qquad T=J_a\otimes I_b.
+ \end{split}
+\]
+These symmetric matrices commute. The row-index space decomposes
+orthogonally into constants, row-only contrasts, column-only contrasts,
+and doubly centered contrasts. This gives the full spectrum:
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Eigenvalue divided by $V$ & Multiplicity\\\midrule
+$(ab-a-b+2)^2+a^2+b^2$ & $1$\\
+$(b-2)^2+b^2$ & $a-1$\\
+$(a-2)^2+a^2$ & $b-1$\\
+$4$ & $(a-1)(b-1)$\\\bottomrule
+\end{tabular}
+\end{center}
+For example, on the doubly centered subspace both all-ones factors
+vanish, so $K=2I$ and $R=T=0$. The other three rows follow by setting
+the corresponding all-ones eigenvalues to $a$ or $b$.
+
+All noninteraction eigenvalues are at least $4V$. With $h=a+b$,
+\begin{equation}\label{eq:exacttail}
+ \sum_{j>h+1}\lambda_j(C)=4V\max\{0,ab-h-1\}.
+\end{equation}
+The covariance has full rank $ab$ whenever $V>0$.
+
+\begin{theorem}[Necessary logarithmic scale]\label{thm:lower}
+There is a family of pure states on two terminals and six helpers,
+with fixed local dimensions, and nine cuts of entropy exactly
+$H+\eps$, for which
+\begin{equation}\label{eq:lower}
+ \sum_{j>7}\lambda_j(C)=8V
+   \sim4\eps\log(1/\eps)\qquad(\eps\downarrow0).
+\end{equation}
+Every approximation of these nine centered modular vectors by a real
+subspace of dimension at most seven has maximum squared error at least
+$8V/9$.
+\end{theorem}
+\begin{proof}
+Take $a=b=3$. The covariance divided by $V$ has diagonal entries $11$,
+entries $5$ between distinct cuts sharing a row or column index, and
+entries $3$ otherwise. Equivalently,
+\[
+ C/V=4I_9+2(I_3\otimes J_3)+2(J_3\otimes I_3)+3J_9.
+\]
+Its spectrum is $43$ once, $10$ four times, and $4$ four times.
+Equation~\eqref{eq:exacttail} gives the tail $8V$ beyond rank seven.
+By the Gram projection principle used in \eqref{eq:tail}, the sum of
+squared errors of any seven-dimensional approximation is at least
+$8V$, proving the maximum-error claim.
+
+As $p\downarrow0$,
+\[
+ w\sim p\log(1/p),\qquad
+ \log(1/w)\sim\log(1/p),\qquad V\sim w\log(1/w).
+\]
+Since $\eps=2w$, $V\sim(\eps/2)\log(1/\eps)$, proving
+\eqref{eq:lower}. There are $27$ two-level pair resources throughout.
+Each terminal holds nine qubits and each of the six helpers holds six
+qubits, so the local Hilbert-space dimensions are fixed as $p$ varies.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/covariance_sharpness.pdf}
+\caption{The selected nine-cut construction. Left: the covariance matrix
+divided by the single-pair surprisal variance $V$, with cuts indexed by
+their two helper labels. Right: the exact normalized tail $8V/9$ divided
+by $\eps\log(1/\eps)$ tends to $4/9$. The curve illustrates the explicit
+formula; the asymptotic statement is proved above.}
+\label{fig:sharpness}
+\end{figure}
+
+The nine selected cuts are not the complete near-minimum family; at
+$a=b=3$ that family has $24$ members. Restriction to the nine cuts
+already forces the stated uniform-approximation obstruction for the
+whole family. We do not identify its entire covariance spectrum here.
+A fixed additional $A$--$B$ pair raises every cut entropy by a positive
+common baseline. It adds a nonnegative constant-coordinate covariance
+term and leaves the nonconstant eigenvalues above unchanged. The
+obstruction therefore persists at a nonzero minimum cut entropy.
+
+\section{Scope and further questions}
+
+Theorems~\ref{thm:main} and \ref{thm:lower} give matching
+$\eps\log(1/\eps)$ order for covariance error at fixed helper count
+and dimension. The helper dependence in the upper bound is not claimed
+optimal: the closure coefficient is sharp, while the subsequent
+vector telescoping and Gaussian union bounds can be coarse.
+
+The result isolates a quantitative mechanism. Near-minimum cut
+entropies control conditional-mutual-information defects on a larger
+lattice; those defects control vector modularity; vector modularity
+compresses the joint real covariance. Approximate low dimension is
+stable even though exact covariance rank can increase immediately.
+
+Extending this statement to an operational approximation uniform in
+state, block length and helper count requires separate work on
+noncommutative fluctuation limits and one-shot remainders. The present
+paper proves the finite-state covariance statement and the Gaussian
+proxy bounds under their displayed hypotheses.
+
+\appendix
+\section{Formalization and reproducibility scope}\label{sec:formal}
+
+The companion Lean development contains four finite components and a
+registry of 41 checked declarations. Its principal conclusions are:
+\begin{itemize}
+\item \texttt{Closure}: the separator representation and the uniform
+generated-family loss bound, culminating in
+\nolinkurl{NearMinimum.generated_uniform_loss_bound}.
+This is stated for a nonnegative submodular function on a nonempty
+finite ground type, with each generator bounded by $\eps$.
+\item \texttt{Valuation}: approximate reconstruction on ideals of an
+already-given finite partial order, in
+\nolinkurl{NearMinimum.reconstruction_error}.
+\item \texttt{Compression}: membership in the common finite-dimensional
+span and its dimension bound, combined in
+\nolinkurl{NearMinimum.simultaneous_compression}.
+\item \texttt{CovarianceWitness}: the rational incidence Gram matrix,
+an explicit invertible eigenbasis and its complete diagonalization,
+in \nolinkurl{NearCut.CovarianceWitness.complete_diagonalization};
+the sum of the two eigenvalues beyond the first seven is certified by
+\nolinkurl{NearCut.CovarianceWitness.seven_direction_tail}.
+\end{itemize}
+
+The development pins Lean to version 4.33.1 and Mathlib to the commit
+\begin{center}
+\texttt{0df444a360eaa60ab8c11dca51a86af692955474}.
+\end{center}
+The exact declaration registry is \texttt{formal-claims.json}; the
+reproducibility command \texttt{python3 tools/check.py} records the
+build, declaration-by-declaration axiom audit, fresh kernel replay,
+and source hashes in \texttt{evidence/receipt.json}. The audit permits
+only Lean's standard \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}; no unproved project axiom is admitted.
+
+There are explicit bridges outside the Lean development. The baseline
+shift $f\mapsto f-H$, the zero-helper case, and the identification of a
+generated lattice with ideals of its membership-class partial order
+are proved in the manuscript. The quantum-entropy interpretation,
+Yang's external theorem, the general Hilbert-space Gram-tail argument,
+the Gaussian coupling, and the small-$p$ asymptotic calculation also
+retain written-proof scope. The rational covariance certificate does
+not formalize the construction of quantum density operators from pair
+resources. These boundaries apply even when the finite Lean replay
+succeeds.
+
+The standard-library Python command \texttt{python3 verify.py}
+independently constructs the edge-incidence matrices from the stated
+vertex cuts, checks their exact rational diagonalizations, and checks
+every cut entropy in five finite network sizes. The optional command
+\texttt{python3 tools/quantum\_diagnostics.py} performs floating-point
+matrix diagnostics and regenerates Figure~\ref{fig:sharpness}.
+These computations are error detectors supplementary to the proofs.
+
+\clearpage
+\section*{Contribution statement}
+
+Willy Nilsson directed and coordinated this project. ChatGPT performed
+the mathematical development, proof analysis, formalization work and
+manuscript writing under his direction. Earlier results and external
+inputs are attributed in the text and references. No independent human
+mathematical review is claimed.
+
+\begin{thebibliography}{9}
+
+\bibitem{assistance}
+W. Nilsson, \emph{Reliability of entanglement distillation with many
+helpers}, research manuscript, 2026. Version at commit
+\texttt{8b16271d0b752905a9c5b460df477c59af85dcd8},
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/8b16271d0b752905a9c5b460df477c59af85dcd8/notes/assistance.tex}{OpenAIAnthropicMathExtensions source}.
+
+\bibitem{yang}
+T.-H. Yang, \emph{Modular commutator as a robust topological invariant
+and approximate Markovianity}, 2026,
+\href{https://arxiv.org/abs/2609.09019v1}{arXiv:2609.09019v1}.
+
+\bibitem{ddsss}
+N. R. Devanur, S. Dughmi, R. Schwartz, A. Sharma and M. Singh,
+\emph{On the Approximation of Submodular Functions}, 2013,
+\href{https://arxiv.org/abs/1304.4948}{arXiv:1304.4948}.
+
+\bibitem{vondrak}
+J. Vondr\'ak, \emph{Symmetry and Approximability of Submodular
+Maximization Problems}, SIAM Journal on Computing \textbf{42} (2013),
+265--304. \href{https://doi.org/10.1137/110832318}{doi:10.1137/110832318}.
+\href{https://theory.stanford.edu/~jvondrak/data/submod-symmetry-SICOMP.pdf}{Author manuscript}, Appendix C.
+
+\end{thebibliography}
+\end{document}
