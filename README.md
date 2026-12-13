@@ -51,7 +51,7 @@ $$
 For any nonempty selected index family in L, with m cuts, let
 
 $$
-C_{ST}=\operatorname{Re}\langle v_S,v_T\rangle.
+C_{ST}=\mathrm{Re}\langle v_S,v_T\rangle.
 $$
 
 The eigenvalues in decreasing order satisfy
