@@ -15,3 +15,6 @@ __pycache__/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+
+# The distributed PDF is paper.pdf; this is its typesetting copy.
+/evidence/manuscript.pdf

@@ -1,7 +1,4 @@
-✔ [1855/1860] Built NearMinimum.Closure (2.5s)
-✔ [1856/1860] Built NearMinimum.Valuation (2.4s)
-✔ [1857/1860] Built NearMinimum.Compression (1.9s)
-ℹ [1858/1860] Built NearMinimum.CovarianceWitness (6.0s)
+ℹ [1858/1865] Replayed NearMinimum.CovarianceWitness
 info: NearMinimum/CovarianceWitness.lean:158:0: 'NearCut.CovarianceWitness.gram_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: NearMinimum/CovarianceWitness.lean:159:0: 'NearCut.CovarianceWitness.eigenvectors_left_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: NearMinimum/CovarianceWitness.lean:160:0: 'NearCut.CovarianceWitness.eigenvectors_right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -18,5 +15,24 @@ info: NearMinimum/CovarianceWitness.lean:170:0: 'NearCut.CovarianceWitness.posit
 info: NearMinimum/CovarianceWitness.lean:171:0: 'NearCut.CovarianceWitness.descendingMode_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: NearMinimum/CovarianceWitness.lean:172:0: 'NearCut.CovarianceWitness.descending_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: NearMinimum/CovarianceWitness.lean:173:0: 'NearCut.CovarianceWitness.seven_direction_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [1859/1860] Built NearMinimum (1.2s)
-Build completed successfully (1860 jobs).
+ℹ [1863/1865] Built NearMinimum.CycleCertificate (35s)
+info: NearMinimum/CycleCertificate.lean:167:0: 'NearCut.CycleCertificate.incidence_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CycleCertificate.lean:168:0: 'NearCut.CycleCertificate.actual_cycle_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CycleCertificate.lean:169:0: 'NearCut.CycleCertificate.every_lab_degree_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CycleCertificate.lean:170:0: 'NearCut.CycleCertificate.gram_inverse_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CycleCertificate.lean:171:0: 'NearCut.CycleCertificate.gram_inverse_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CycleCertificate.lean:172:0: 'NearCut.CycleCertificate.normal_numerator_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CycleCertificate.lean:173:0: 'NearCut.CycleCertificate.normal_numerator_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CycleCertificate.lean:174:0: 'NearCut.CycleCertificate.cut_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CycleCertificate.lean:175:0: 'NearCut.CycleCertificate.crossing_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CycleCertificate.lean:176:0: 'NearCut.CycleCertificate.realImage_is_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CycleCertificate.lean:177:0: 'NearCut.CycleCertificate.inverse_norm_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CycleCertificate.lean:178:0: 'NearCut.CycleCertificate.quadratic_box_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CycleCertificate.lean:179:0: 'NearCut.CycleCertificate.uniform_error_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CycleCertificate.lean:180:0: 'NearCut.CycleCertificate.optimal_normal_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CycleCertificate.lean:181:0: 'NearCut.CycleCertificate.optimal_normal_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CycleCertificate.lean:182:0: 'NearCut.CycleCertificate.small_spectral_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CycleCertificate.lean:183:0: 'NearCut.CycleCertificate.large_spectral_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CycleCertificate.lean:184:0: 'NearCut.CycleCertificate.spectral_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1864/1865] Built NearMinimum (39s)
+Build completed successfully (1865 jobs).

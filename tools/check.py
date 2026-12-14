@@ -14,6 +14,7 @@ evidence = root / "evidence"
 evidence.mkdir(exist_ok=True)
 inputs = sorted(proof.glob("*.lean")) + sorted((proof/"NearMinimum").glob("*.lean"))
 inputs += [proof/"lakefile.toml", proof/"lake-manifest.json", proof/"lean-toolchain"]
+inputs += [root/"formal-claims.json", root/"tools/check.py"]
 identity = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
 records = []
 for name, cmd in [
@@ -37,6 +38,7 @@ for name, cmd in [
 
 audit = (evidence/"axioms.log").read_text()
 reported = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", audit)
+reported += [(name, "") for name in re.findall(r"'([^']+)' does not depend on any axioms", audit)]
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 for name, raw in reported:
     assert set(raw.replace("\n", " ").replace(",", " ").split()) <= allowed, (name, raw)

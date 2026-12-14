@@ -5,5 +5,6 @@
   "leanchecker_binary_sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0",
   "leanchecker_source_sha256": "eb5dee411837629f09c5c18d63cc833d30335a46048bc586642742e90aa65d5f",
   "lean_replay_source_sha256": "5ea88ea9b6c374ad74b8c6f5d36117cec00ec64202aff37f7cff0c6765fb746d",
-  "fresh_replay_semantics": "Official LeanChecker --fresh imports the root and replays its safe total declarations and imported safe total declarations into an empty Lean kernel environment. It is an additional Lean kernel check, not an external proof-assistant verification."
+  "fresh_replay_semantics": "Official LeanChecker --fresh imports the root and replays its safe total declarations and imported safe total declarations into an empty Lean kernel environment. It is an additional Lean kernel check, not an external proof-assistant verification.",
+  "checked_for_strengthened_release": true
 }

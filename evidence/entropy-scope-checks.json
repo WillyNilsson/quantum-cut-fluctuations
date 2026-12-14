@@ -1,0 +1,127 @@
+{
+  "scope": "All counterexamples violate a necessary hypothesis of a broadened claim.",
+  "restricted_domain": {
+    "p": 0.25,
+    "entropy_difference": 0.0,
+    "modular_defect_squared": 0.4526058603047181,
+    "formula": "two independent identical biased pairs; F=S(A)-S(B)"
+  },
+  "growing_dimension_counterexample": [
+    {
+      "dimension": "2^16",
+      "tail_weight": 0.008130347582053155,
+      "entropy": 0.137389987515299,
+      "variance": 2.03726741225694
+    },
+    {
+      "dimension": "2^64",
+      "tail_weight": 0.0005081467238783222,
+      "entropy": 0.026904288557247056,
+      "variance": 1.370461329123973
+    },
+    {
+      "dimension": "2^256",
+      "tail_weight": 3.175917024239514e-05,
+      "entropy": 0.005996226345872573,
+      "variance": 1.12010901334589
+    },
+    {
+      "dimension": "2^1024",
+      "tail_weight": 1.984948140149696e-06,
+      "entropy": 0.0014369290278962177,
+      "variance": 1.0373371362144135
+    },
+    {
+      "dimension": "2^4096",
+      "tail_weight": 1.24059258759356e-07,
+      "entropy": 0.0003543173813859436,
+      "variance": 1.0112336243584394
+    }
+  ],
+  "unbounded_coefficients_counterexample": [
+    {
+      "coefficient_mass": 10,
+      "p": 0.01,
+      "deficit": 0.5600153435484734,
+      "modular_defect_squared": 20.903975172729925
+    },
+    {
+      "coefficient_mass": 100,
+      "p": 0.0001,
+      "deficit": 0.10210290370309431,
+      "modular_defect_squared": 84.82004476470965
+    },
+    {
+      "coefficient_mass": 1000,
+      "p": 1e-06,
+      "deficit": 0.014815510057964106,
+      "modular_defect_squared": 190.86811347788404
+    },
+    {
+      "coefficient_mass": 10000,
+      "p": 1e-08,
+      "deficit": 0.0019420680738952366,
+      "modular_defect_squared": 339.3214753089891
+    }
+  ],
+  "ill_conditioned_face_normals": [
+    {
+      "delta": 0.1,
+      "max_deficit": 0.05595443822578269,
+      "smallest_singular_value_squared": 0.004962809790010865,
+      "sum_row_defect_squared": 0.0022406230708154366,
+      "uncompressed_covariance_trace": 0.22630293015235906
+    },
+    {
+      "delta": 0.01,
+      "max_deficit": 0.005623070299701586,
+      "smallest_singular_value_squared": 4.999625031247267e-05,
+      "sum_row_defect_squared": 2.2628030212214686e-05,
+      "uncompressed_covariance_trace": 0.22630293015235906
+    },
+    {
+      "delta": 0.001,
+      "max_deficit": 0.0005623348634514469,
+      "smallest_singular_value_squared": 4.999996250003123e-07,
+      "sum_row_defect_squared": 2.2630270384965522e-07,
+      "uncompressed_covariance_trace": 0.22630293015235906
+    }
+  ],
+  "binary_sharp_logarithmic_scale": [
+    {
+      "p": 0.001,
+      "entropy": 0.007907255112232087,
+      "variance": 0.04765555831081224,
+      "variance_over_entropy": 6.0268143160186805,
+      "variance_over_entropy_log_inverse": 1.2452161113599467
+    },
+    {
+      "p": 1e-05,
+      "entropy": 0.00012512920464953563,
+      "variance": 0.0013254589703017435,
+      "variance_over_entropy": 10.59272273019009,
+      "variance_over_entropy_log_inverse": 1.1787814092231867
+    },
+    {
+      "p": 1e-08,
+      "entropy": 1.9420680738952367e-07,
+      "variance": 3.393214753089891e-06,
+      "variance_over_entropy": 17.472172055658515,
+      "variance_over_entropy_log_inverse": 1.1305671763739957
+    },
+    {
+      "p": 1e-12,
+      "entropy": 2.8631021115928045e-11,
+      "variance": 7.634733279080706e-10,
+      "variance_over_entropy": 26.665948266977253,
+      "variance_over_entropy_log_inverse": 1.0984250180250603
+    },
+    {
+      "p": 1e-20,
+      "entropy": 4.705170185988092e-19,
+      "variance": 2.1207592441913592e-17,
+      "variance_over_entropy": 45.07295507624656,
+      "variance_over_entropy_log_inverse": 1.0680679927522567
+    }
+  ]
+}

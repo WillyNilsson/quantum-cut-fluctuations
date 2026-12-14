@@ -1,0 +1,112 @@
+{
+  "all_checks_passed": true,
+  "helpers": 2,
+  "labs": 4,
+  "pairs": 4,
+  "qubits_per_lab": 2,
+  "incidence": [
+    [
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0
+    ]
+  ],
+  "gram": [
+    [
+      2,
+      2,
+      1,
+      1
+    ],
+    [
+      2,
+      4,
+      2,
+      2
+    ],
+    [
+      1,
+      2,
+      2,
+      1
+    ],
+    [
+      1,
+      2,
+      1,
+      2
+    ]
+  ],
+  "det_incidence": 2,
+  "det_gram": 4,
+  "inverse": [
+    [
+      "1",
+      "-1/2",
+      "0",
+      "0"
+    ],
+    [
+      "-1/2",
+      "1",
+      "-1/2",
+      "-1/2"
+    ],
+    [
+      "0",
+      "-1/2",
+      "1",
+      "0"
+    ],
+    [
+      "0",
+      "-1/2",
+      "0",
+      "1"
+    ]
+  ],
+  "charpoly_ascending": [
+    4,
+    -16,
+    21,
+    -10,
+    1
+  ],
+  "factorization": "(lambda-1)^2 (lambda^2-8lambda+4)",
+  "spectrum": "4+2sqrt(3), 1, 1, 4-2sqrt(3)",
+  "minimax_squared_error": "V/7",
+  "inverse_cube_maximum": 7,
+  "optimal_normal_numerator": [
+    -2,
+    1,
+    1,
+    1
+  ],
+  "optimal_normal_squared_norm": 7,
+  "crossing_CMI_defect": [
+    0,
+    2,
+    0,
+    0
+  ],
+  "scope": "Exact graph incidence, inverse, characteristic polynomial and rational minimax certificate. Quantum realization and asymptotic limits are written proofs."
+}

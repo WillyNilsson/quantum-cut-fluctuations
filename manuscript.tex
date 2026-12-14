@@ -26,59 +26,88 @@
 \newcommand{\Prb}{\mathbb P}
 \newcommand{\norm}[1]{\left\lVert#1\right\rVert}
 \newcommand{\inner}[2]{\left\langle#1,#2\right\rangle}
-\title{Fluctuation compression for nearly minimal quantum cuts}
+\title{Information fluctuations near saturation of entropy inequalities}
 \author{Willy Nilsson\\\small Independent researcher}
-\date{13 December 2026}
+\date{14 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For a finite quantum state shared by two terminals and $h$ helpers, consider
-all cuts separating the terminals whose entropies are within $\eps$ of
-the minimum. We prove that their centered modular vectors admit a
-uniform approximation in a real space of dimension at most $h+1$.
-The normalized covariance tail beyond that dimension is
-$O_{h,d}(\eps\log(1/\eps))$ as $\eps\downarrow0$, without a positive
-lower bound on the marginal spectra. We obtain the estimate by combining
-a controlled lattice closure with Yang's bound on the modular Markov
-defect and an explicit approximate-valuation reconstruction. The
-closure coefficient is $\max\{h,\lfloor h^2/4\rfloor\}$; its proof
-specializes an established submodular separator construction. A network
-of independent two-level pairs with six helpers has nine near-minimal
-cuts whose normalized covariance tail beyond rank seven is asymptotic to
-$(4/9)\eps\log(1/\eps)$. Thus the logarithmic small-defect scale is necessary
-even in fixed local dimensions. We also give Gaussian coupling bounds
-for the real covariance matrix. These concern a Gaussian proxy and do
-not assert a new operational central-limit theorem for varying quantum
-states. A companion Lean development checks the finite submodular,
-valuation, span and rational covariance components; the quantum and
-analytic passages retain written-proof scope.
+Let $F$ be an affine combination of output entropies of fixed finite
+quantum channels, nonnegative on the entire input pure-state sphere.
+We bound the variance of its centered, pulled-back modular observable
+in terms of the deficit $F$, the coefficient masses and the largest
+output dimension. The bound permits singular output states. At fixed
+dimensions and coefficients, its sharp logarithmic leading coefficient
+is the sum of the positive entropy coefficients. If every entropy
+coefficient is nonpositive, a linear deficit bound holds instead.
+We give an explicit nonasymptotic estimate and a mixed-state extension
+under validity on all density operators. Independent supporting entropy
+inequalities become approximate null directions of the joint covariance,
+with a quantified conditioning factor. The proof combines regularized
+matrix-amplitude entropy calculus with the classical Glaeser inequality.
+As an application, cuts within $\eps$ of a quantum network's minimum
+entropy admit a simultaneous approximation in at most $h+1$ real
+fluctuation directions for $h$ helpers. Their normalized covariance
+tail is $O_{h,d}(\eps\log(1/\eps))$. For two helpers we determine
+the optimal universal leading constant $1/4$, attained by a five-pair
+network with a positive fixed bottleneck entropy. A four-pair cycle
+also has an explicit exact uniform approximation error. The application improves the explicit bound and permitted
+defect range of the earlier cut-specific argument. Companion Lean
+proofs check the finite cut-lattice representation, submodular closure,
+vector reconstruction, span bounds and rational covariance certificate.
+The general quantum-analytic theorem and its asymptotic statements
+retain written-proof scope.
 \end{abstract}
 
-\section{The stability question}
+\section{Entropy constraints and their fluctuations}
 
-Entropy-minimizing cuts can have strongly correlated fluctuations.
-For pure-state entanglement assistance, the exact minimizing cuts form
-a distributive lattice and their centered modular vectors satisfy its
-valuation identity. The resulting covariance has rank at most $h+1$
-for $h$ helpers, even though there can be $2^h$ minimizing cuts
-\cite[section on the joint law at the threshold]{assistance}.
+An entropy inequality constrains mean information. We ask what it also
+implies about fluctuations when the inequality is close to equality.
+The answer applies to any affine combination of entropies of fixed
+finite quantum-channel outputs that is nonnegative throughout the
+stated input-state domain. Its coefficient-weighted modular observable
+has small centered variance. Several independent inequalities therefore
+constrain several directions of the joint covariance at once.
 
-This exact identity leaves a stability question. In a perturbed state,
-several relevant cuts can have slightly different entropies. Their
-covariance need not retain the same exact rank. We bound its distance
-from the low-dimensional structure and construct a family showing the
-necessary order of the error.
+The validity domain matters. Equality on a selected symmetric family
+does not imply a modular identity for arbitrary state variations.
+Within the universal domain we obtain a dimension-explicit estimate,
+a sharp logarithmic leading coefficient determined by positive entropy
+terms, and a linear estimate when all entropy terms have negative signs.
+Output spectra may be singular, and channel environment dimensions do
+not enter the constants.
 
-The analytic input is Yang's state-weighted modular second-moment bound
-\cite[Theorem 2.1]{yang}. The combinatorial reconstruction follows the
-pair-separator method of Devanur, Dughmi, Schwartz, Sharma and Singh
-\cite[proof of Theorem 1.1]{ddsss}. The directed bipartite obstruction
-used below is present in Vondr\'ak's approximation construction
-\cite[Appendix C]{vondrak}. Our results connect these ingredients to
-near-minimum quantum-cut covariance and give an explicit pure-state
-covariance family attaining the logarithmic small-defect order.
+The descent step is the classical Glaeser inequality
+\cite{glaeser}; smooth self-bounding gradients also appear in
+\cite{srebro}. Matrix-amplitude entropy derivatives and their treatment
+at singular states are established tools \cite{ruskaiyard}, as are
+entropy regularity on the pure-state sphere \cite{haydenwinter} and
+specific modular identities at strong-subadditivity saturation
+\cite{casiniteste}. Our contribution is the quantitative combination,
+its sign-sensitive and arbitrary-channel form, and its consequences
+for covariance near entropy constraints. Exact stationarity alone is
+not claimed as a new principle.
 
-\section{Definitions and main result}\label{sec:main}
+The network application grew from the earlier exact minimizing-cut
+valuation and rank result \cite{assistance}. Exactly minimizing cuts
+can have covariance rank at most $h+1$ despite an exponential number
+of cuts. An earlier version of the present argument obtained stability
+from Yang's conditional-information estimate \cite[Theorem 2.1]{yang}.
+The general theorem below now supplies a stronger centered-defect bound
+directly. The combinatorial closure uses the established separator
+construction of Devanur, Dughmi, Schwartz, Sharma and Singh
+\cite[proof of Theorem 1.1]{ddsss}. Its directed bipartite obstruction
+appears in Vondr\'ak's construction \cite[Appendix C]{vondrak}.
+For two helpers the upper and lower bounds have the same leading
+constant, and their examples use four or five pair resources. We retain
+the larger explicit covariance family to exhibit its complete spectrum
+and the growth of extra directions.
+
+All logarithms in the paper are natural.
+
+\input{extensions/entropy-rigidity.tex}
+
+\section{Nearly minimal quantum cuts}\label{sec:main}
 
 All Hilbert spaces are finite-dimensional and nonzero. All logarithms
 are natural. Let $A,B$ be distinct terminal laboratories and let $E$
@@ -109,18 +138,18 @@ members of this nonempty finite lattice are respectively
 $\bigcap\FF_\eps$ and $\bigcup\FF_\eps$. Define
 \[
  c_0=0,\qquad c_h=\max\{h,\lfloor h^2/4\rfloor\}\quad(h\ge1),
- \qquad \eta=c_h\eps,\qquad D=\max_{S,T\in\LL}d_Sd_T.
+ \qquad \eta=c_h\eps,\qquad U=\bigcup\FF_\eps.
 \]
-When $0<\eta\le1/4$, put
+Write $d_U=\dim\HH_{A\cup U}$. When $0<\eta\le1$, put
 \begin{equation}\label{eq:kappa}
- \kappa=14\sqrt{2\eta\left(1+\log D+\log\frac1{2\eta}\right)}.
+ \kappa=12\sqrt{\eta\left(1+\log d_U+\log\frac2\eta\right)}.
 \end{equation}
 When $\eta=0$, put $\kappa=0$. The Hilbert space is viewed as a real
 Hilbert space when a real span or real Gram matrix is mentioned; its
 inner product is $\Rea\inner{\cdot}{\cdot}$.
 
 \begin{theorem}[Near-minimum fluctuation compression]\label{thm:main}
-Suppose $\eta\le1/4$. There are a real subspace $V_0$ of dimension
+Suppose $\eta\le1$. There are a real subspace $V_0$ of dimension
 at most $h+1$ and vectors $w_S\in V_0$, $S\in\LL$, such that
 \begin{equation}\label{eq:uniform}
  \norm{v_S-w_S}\le R,\qquad
@@ -167,7 +196,7 @@ All conclusions of Theorem~\ref{thm:main} hold, with
 \[
  C_{ST}=\Rea\tr\rho(K_S-f(S)\Id)(K_T-f(T)\Id).
 \]
-The dimensions entering $D$ are the original cut-side dimensions.
+The dimension $d_U$ is that of the original largest cut side.
 \end{corollary}
 \begin{proof}
 Purify $\rho$ into a reference system assigned to terminal $B$, which
@@ -279,18 +308,22 @@ For $S,T\subseteq E$, write
  \Delta_{ST}=K_S+K_T-K_{S\cap T}-K_{S\cup T},\qquad
  u_{ST}=f(S)+f(T)-f(S\cap T)-f(S\cup T).
 \]
-Strong subadditivity gives $u_{ST}\ge0$.
-Apply Yang's theorem \cite[Theorem 2.1]{yang} to the state on
-$A\cup S\cup T$, partitioned into
-$S\setminus T$, $A\cup(S\cap T)$, and $T\setminus S$.
-For $0<u_{ST}\le1/2$, it gives
-\begin{equation}\label{eq:yang}
- \norm{\Delta_{ST}\psi}
- \le14\sqrt{u_{ST}\left(1+\log(d_Sd_T)+\log\frac1{u_{ST}}\right)}.
+Strong subadditivity \cite{liebruskai} gives $u_{ST}\ge0$.
+Apply Theorem~\ref{thm:universal} to the four reduction channels on
+the original global input $\psi$. Their entropy combination is strong
+subadditivity on $A\cup S\cup T$, partitioned into
+$S\setminus T$, $A\cup(S\cap T)$, and $T\setminus S$;
+this inequality is valid for every global pure input even when the
+reduction to that union is mixed.
+The absolute coefficient mass is four and the largest output dimension
+is $d_{S\cup T}$. For $0<u_{ST}\le2$, the explicit estimate gives
+\begin{equation}\label{eq:cmi}
+ \norm{(\Delta_{ST}-u_{ST}\Id)\psi}^2
+ \le72u_{ST}\left(1+\log d_{S\cup T}+\log\frac4{u_{ST}}\right).
 \end{equation}
-At $u_{ST}=0$ the norm is zero. This is the right-GNS norm in
-Yang's statement: $\psi$ purifies the state on the union of the cuts.
-We use only its small-defect and zero-defect branches.
+At $u_{ST}=0$ the centered vector is zero. This application uses
+universal strong subadditivity as an entropy inequality; no additional
+conditional-information modular estimate is assumed.
 
 The expectation of $\Delta_{ST}$ is $u_{ST}$. Centering gives
 \begin{equation}\label{eq:center}
@@ -302,8 +335,8 @@ The expectation of $\Delta_{ST}$ is $u_{ST}$. Centering gives
 \end{equation}
 By Proposition~\ref{prop:closure}, every entropy on $\LL$ lies in
 $[H,H+\eta]$, so $u_{ST}\le2\eta$ for $S,T\in\LL$.
-The function $u\mapsto u(1+\log D+\log(1/u))$ is increasing on
-$(0,1/2]$. Thus \eqref{eq:yang}--\eqref{eq:center} yield
+The function $u\mapsto u(1+\log d_U+\log(4/u))$ is increasing on
+$(0,2]$. Since $d_{S\cup T}\le d_U$, \eqref{eq:cmi}--\eqref{eq:center} yield
 \begin{equation}\label{eq:defect}
  \norm{v_S+v_T-v_{S\cap T}-v_{S\cup T}}\le\kappa
  \qquad(S,T\in\LL).
@@ -432,7 +465,24 @@ only the quantitative bound \eqref{eq:imag}. A central-limit statement
 for changing input states or growing helper families requires additional
 uniform estimates. No such operational statement is inferred here.
 
-\section{A fixed-dimensional sharpness family}\label{sec:sharp}
+\section{Sharp two-helper networks}\label{sec:two-helper}
+
+\input{extensions/two-helper-sharp.tex}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/two_helper_sharpness.pdf}
+\caption{The five-pair family attains the optimal two-helper coefficient.
+The four fixed pairs have Schmidt probabilities $(1/4,3/4)$; the weak
+pair varies. Both plotted errors, divided by $\eps\log(1/\eps)$,
+tend to $1/4$. The curves use the exact formulas proved in the text;
+the logarithmic convergence is slow.}
+\label{fig:two-helper}
+\end{figure}
+
+\input{extensions/two-helper-cycle.tex}
+
+\section{A larger fixed-dimensional sharpness family}\label{sec:sharp}
 
 Use the pair network in \eqref{eq:physicalentropy}, with $a,b\ge2$,
 and take all $3ab$ pairs to have the same Schmidt probabilities
@@ -550,11 +600,23 @@ obstruction therefore persists at a nonzero minimum cut entropy.
 
 \section{Scope and further questions}
 
-Theorems~\ref{thm:main} and \ref{thm:lower} give matching
-$\eps\log(1/\eps)$ order for covariance error at fixed helper count
-and dimension. The helper dependence in the upper bound is not claimed
-optimal: the closure coefficient is sharp, while the subsequent
-vector telescoping and Gaussian union bounds can be coarse.
+Theorem~\ref{thm:universal} and Corollary~\ref{cor:signed-rigidity}
+connect a universal entropy constraint to its fluctuations near equality.
+Positive entropy coefficients determine the sharp universal logarithmic
+leading term; all-negative combinations admit a linear deficit bound.
+The covariance-face consequence requires quantitative independence of
+the entropy constraints. These conclusions concern pulled-back
+observables when the entropy coordinates are channel outputs.
+
+For the network application, Theorem~\ref{thm:two-helper-sharp}
+determines the optimal leading constant at two helpers. The general
+upper bound has $\eps\log(1/\eps)$ order at fixed helper count and
+dimensions. The six-helper family in Theorem~\ref{thm:lower} excludes
+a uniform improvement of that order; no separate sharpness theorem
+for every helper count is asserted.
+The general helper dependence in the upper bound is not claimed optimal:
+the closure coefficient is sharp, while vector telescoping and Gaussian
+union bounds can be coarse.
 
 The result isolates a quantitative mechanism. Near-minimum cut
 entropies control conditional-mutual-information defects on a larger
@@ -571,8 +633,9 @@ proxy bounds under their displayed hypotheses.
 \appendix
 \section{Formalization and reproducibility scope}\label{sec:formal}
 
-The companion Lean development contains four finite components and a
-registry of 41 checked declarations. Its principal conclusions are:
+The companion Lean development contains eight finite components and a
+registry of 105 declarations (92 theorems and 13 authored definitions,
+abbreviations or structures). Its principal conclusions are:
 \begin{itemize}
 \item \texttt{Closure}: the separator representation and the uniform
 generated-family loss bound, culminating in
@@ -585,11 +648,27 @@ already-given finite partial order, in
 \item \texttt{Compression}: membership in the common finite-dimensional
 span and its dimension bound, combined in
 \nolinkurl{NearMinimum.simultaneous_compression}.
+\item \texttt{MembershipClasses}, \texttt{LatticeBridge}, and
+\texttt{GeneratedCompression}: the membership-class partial order is
+constructed from the actual generated cut lattice, with an explicit
+order isomorphism to its ideals. The direct result
+\nolinkurl{NearMinimum.generated_cut_compression}
+constructs the common subspace from a modular-defect bound on those
+cuts. The development also checks baseline subtraction and the empty
+ground-set case in
+\nolinkurl{NearMinimum.generated_near_minimum_bound}.
 \item \texttt{CovarianceWitness}: the rational incidence Gram matrix,
 an explicit invertible eigenbasis and its complete diagonalization,
 in \nolinkurl{NearCut.CovarianceWitness.complete_diagonalization};
 the sum of the two eigenvalues beyond the first seven is certified by
 \nolinkurl{NearCut.CovarianceWitness.seven_direction_tail}.
+\item \texttt{CycleCertificate}: the four-cycle incidence and laboratory
+degrees, its Gram matrix and inverse, a lower bound for the coordinate
+errors of real unit normals and an attaining unit normal. The principal declarations are
+\nolinkurl{NearCut.CycleCertificate.uniform_error_lower_bound} and
+\nolinkurl{NearCut.CycleCertificate.optimal_normal_error}.
+The characteristic polynomial is checked by exact Python arithmetic,
+not by this Lean module.
 \end{itemize}
 
 The development pins Lean to version 4.33.1 and Mathlib to the commit
@@ -603,16 +682,16 @@ and source hashes in \texttt{evidence/receipt.json}. The audit permits
 only Lean's standard \texttt{propext}, \texttt{Classical.choice}, and
 \texttt{Quot.sound}; no unproved project axiom is admitted.
 
-There are explicit bridges outside the Lean development. The baseline
-shift $f\mapsto f-H$, the zero-helper case, and the identification of a
-generated lattice with ideals of its membership-class partial order
-are proved in the manuscript. The quantum-entropy interpretation,
-Yang's external theorem, the general Hilbert-space Gram-tail argument,
-the Gaussian coupling, and the small-$p$ asymptotic calculation also
-retain written-proof scope. The rational covariance certificate does
-not formalize the construction of quantum density operators from pair
-resources. These boundaries apply even when the finite Lean replay
-succeeds.
+The finite representation, baseline shift and zero-helper bridges are
+now included in Lean. The general entropy-inequality fluctuation theorem,
+channel and mixed-state analysis, matrix differentiation, regularization,
+Glaeser descent, sign-sensitive asymptotics, the general Hilbert-space
+Gram-tail argument, the interpretation as approximation by arbitrary
+ambient real subspaces, and Gaussian coupling retain written-proof scope.
+The rational covariance certificate does not formalize the construction
+of quantum density operators from pair resources or the small-$p$
+asymptotics. A successful finite replay therefore does not certify
+the full quantum-analytic theorem end to end.
 
 The standard-library Python command \texttt{python3 verify.py}
 independently constructs the edge-incidence matrices from the stated
@@ -620,7 +699,14 @@ vertex cuts, checks their exact rational diagonalizations, and checks
 every cut entropy in five finite network sizes. The optional command
 \texttt{python3 tools/quantum\_diagnostics.py} performs floating-point
 matrix diagnostics and regenerates Figure~\ref{fig:sharpness}.
-These computations are error detectors supplementary to the proofs.
+The commands \texttt{python3 tools/check\_four\_cycle.py} and
+\texttt{python3 tools/check\_five\_pair.py} independently check
+the new incidence matrices, inverse quadratic forms and rational spectral
+identities. The latter also records scalar limit diagnostics; its optional
+\texttt{--quantum} mode directly constructs three five-pair states.
+The optional \texttt{tools/check\_entropy\_rigidity.py} checks 43
+entropy/channel cases. These computations are error detectors
+supplementary to the proofs.
 
 \clearpage
 \section*{Contribution statement}
@@ -631,7 +717,7 @@ manuscript writing under his direction. Earlier results and external
 inputs are attributed in the text and references. No independent human
 mathematical review is claimed.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 
 \bibitem{assistance}
 W. Nilsson, \emph{Reliability of entanglement distillation with many
@@ -654,6 +740,45 @@ J. Vondr\'ak, \emph{Symmetry and Approximability of Submodular
 Maximization Problems}, SIAM Journal on Computing \textbf{42} (2013),
 265--304. \href{https://doi.org/10.1137/110832318}{doi:10.1137/110832318}.
 \href{https://theory.stanford.edu/~jvondrak/data/submod-symmetry-SICOMP.pdf}{Author manuscript}, Appendix C.
+
+\bibitem{glaeser}
+M. Ghisi and M. Gobbino, \emph{Higher order Glaeser inequalities and
+optimal regularity of roots of real functions}, 2012,
+\href{https://arxiv.org/abs/1107.2694v2}{arXiv:1107.2694v2}.
+
+\bibitem{srebro}
+N. Srebro, K. Sridharan and A. Tewari, \emph{Optimistic Rates for
+Learning with a Smooth Loss}, 2012,
+\href{https://arxiv.org/abs/1009.3896v2}{arXiv:1009.3896v2}.
+
+\bibitem{ruskaiyard}
+M. B. Ruskai and J. T. Yard, \emph{Local Additivity Revisited},
+Journal of Mathematical Physics \textbf{64} (2023), 032201.
+\href{https://arxiv.org/abs/2111.11385v4}{arXiv:2111.11385v4}.
+
+\bibitem{haydenwinter}
+P. Hayden, D. W. Leung and A. Winter, \emph{Aspects of generic
+entanglement}, Communications in Mathematical Physics \textbf{265}
+(2006), 95--117.
+\href{https://doi.org/10.1007/s00220-006-1535-6}{doi:10.1007/s00220-006-1535-6}.
+
+\bibitem{casiniteste}
+H. Casini, E. Teste and G. Torroba, \emph{Modular Hamiltonians on the
+null plane and the Markov property of the vacuum state}, Journal of
+Physics A \textbf{50} (2017), 364001.
+\href{https://arxiv.org/abs/1703.10656v4}{arXiv:1703.10656v4}.
+
+\bibitem{boesngwilming}
+P. Boes, N. H. Y. Ng and H. Wilming, \emph{The Variance of Relative
+Surprisal as Single-Shot Quantifier}, PRX Quantum \textbf{3} (2022),
+010325.
+\href{https://doi.org/10.1103/PRXQuantum.3.010325}{doi:10.1103/PRXQuantum.3.010325}.
+
+\bibitem{liebruskai}
+E. H. Lieb and M. B. Ruskai, \emph{Proof of the strong subadditivity
+of quantum-mechanical entropy}, Journal of Mathematical Physics
+\textbf{14} (1973), 1938--1941.
+\href{https://doi.org/10.1063/1.1666274}{doi:10.1063/1.1666274}.
 
 \end{thebibliography}
 \end{document}

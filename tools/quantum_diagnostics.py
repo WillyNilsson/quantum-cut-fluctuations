@@ -51,7 +51,7 @@ def check_state(h, noise, seed):
     lattice = lattice_closure(family)
     ch = max(h,h*h//4)
     eta = ch*eps
-    assert 0 < eta <= .25
+    assert 0 < eta <= 1
     assert max(gaps[s] for s in lattice) <= eta+1e-10
     bottom = (1 << h)-1
     top = 0
@@ -74,8 +74,8 @@ def check_state(h, noise, seed):
         minus = principal & ~block
         assert principal in lattice and minus in lattice
         increments.append((block,vec[principal]-vec[minus]))
-    max_logd = max(2*(1+s.bit_count())*math.log(2) for s in lattice)
-    kappa = 14*math.sqrt(2*eta*(1+max_logd+math.log(1/(2*eta))))
+    max_logd = (1+top.bit_count())*math.log(2)
+    kappa = 12*math.sqrt(eta*(1+max_logd+math.log(2/eta)))
     bound = max(len(classes)-1,0)*kappa
     errors = []
     for s in order:

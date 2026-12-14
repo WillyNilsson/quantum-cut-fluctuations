@@ -1,0 +1,82 @@
+[
+  {
+    "authors": "Marina Ghisi and Massimo Gobbino",
+    "title": "Higher order Glaeser inequalities and optimal regularity of roots of real functions",
+    "identifier": "arXiv:1107.2694v2; Ann. Sc. Norm. Super. Pisa (2013)",
+    "url": "https://arxiv.org/pdf/1107.2694",
+    "inspected": "Full primary PDF extraction, particularly Eq. (1.1), Theorem 2.1 and the remark for k=1",
+    "overlap": "Classical nonnegative-function gradient self-bound and H\u00f6lder generalizations; no entropy-channel theorem asserted."
+  },
+  {
+    "authors": "Nathan Srebro, Karthik Sridharan, Ambuj Tewari",
+    "title": "Smoothness, Low Noise and Fast Rates",
+    "identifier": "NIPS 2010",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2010/file/76cf99d3614e23eabab16fb27e944bf9-Paper.pdf",
+    "inspected": "Primary PDF and retained local text; Lemma 2.1 and section 3",
+    "overlap": "Self-bounding gradients of nonnegative smooth losses."
+  },
+  {
+    "authors": "Mary Beth Ruskai and Jon Yard",
+    "title": "Local Additivity Revisited",
+    "identifier": "arXiv:2111.11385v4",
+    "url": "https://arxiv.org/pdf/2111.11385",
+    "inspected": "Primary PDF and retained local text; sections 3 and 6",
+    "overlap": "Entropy derivatives in amplitude coordinates, stationarity and rank-deficient treatment."
+  },
+  {
+    "authors": "Patrick Hayden, Debbie W. Leung, Andreas Winter",
+    "title": "Aspects of generic entanglement",
+    "identifier": "quant-ph/0407049v2; Commun. Math. Phys. 265(1), 95\u2013117 (2006); DOI 10.1007/s00220-006-1535-6",
+    "url": "https://arxiv.org/pdf/quant-ph/0407049",
+    "inspected": "Primary PDF and retained local text; Lemma III.2",
+    "overlap": "Subsystem entropy Lipschitz continuity on the pure-state sphere; not a general deficit-to-variance estimate."
+  },
+  {
+    "authors": "Horacio Casini, Eduardo Teste, Gonzalo Torroba",
+    "title": "Modular Hamiltonians on the null plane and the Markov property of the vacuum state",
+    "identifier": "arXiv:1703.10656v4; DOI 10.1088/1751-8121/aa7eaa",
+    "url": "https://arxiv.org/html/1703.10656v4",
+    "inspected": "Official abstract and primary HTML sections 7.1 and 7.2",
+    "overlap": "SSA equality and modular-operator identities; cites older Petz/Ruskai equality work."
+  },
+  {
+    "authors": "Lin Zhang and Mengxin Lai",
+    "title": "Entropy Inequalities and Saturations",
+    "identifier": "arXiv:2612.11014v1, submitted 7 December 2026",
+    "url": "https://arxiv.org/html/2612.11014v1",
+    "inspected": "Official abstract; primary HTML including Appendix G.5 and searches for variance and covariance",
+    "overlap": "Entropy-cone faces, equality structures and recovery; no matching general covariance stability theorem found in inspected content."
+  },
+  {
+    "authors": "T.-H. Yang",
+    "title": "Modular commutator as a robust topological invariant and approximate Markovianity",
+    "identifier": "arXiv:2609.09019",
+    "url": "https://arxiv.org/abs/2609.09019",
+    "inspected": "Existing project primary-text copy at /workspace/scratch/9cedad61dc0d/research/unification/landscape/Yang2609.09019.txt, plus existing paper attribution",
+    "overlap": "CMI-specific modular second-moment estimate with logarithmic small-defect order."
+  },
+  {
+    "authors": "Marco Fanizza",
+    "title": "Quantum entropies violate classical entropy inequalities without entanglement",
+    "identifier": "arXiv:2612.06097v1, submitted 3 December 2026",
+    "url": "https://arxiv.org/abs/2612.06097",
+    "inspected": "Official primary abstract only",
+    "overlap": "Scope caution: classical inequalities must be applied through dephasing channels, not assumed valid for arbitrary quantum marginals."
+  },
+  {
+    "authors": "Paul Boes, Nelly H. Y. Ng, Henrik Wilming",
+    "title": "The variance of relative surprisal as single-shot quantifier",
+    "identifier": "arXiv:2009.08391v3; PRX Quantum 3, 010325 (2022); DOI 10.1103/PRXQuantum.3.010325",
+    "url": "https://arxiv.org/pdf/2009.08391",
+    "inspected": "Primary PDF extraction; main results, Result 3, Theorem 12 and Corollary 13; targeted searches for variance and entropy production",
+    "overlap": "Result 3 implies V(rho) <= 2(1+ln d)(ln d-S(rho)) in natural logarithms. A linear varentropy bound near maximum entropy is therefore established in that special case. Not the arbitrary-channel signed entropy inequality result."
+  },
+  {
+    "authors": "Shmuel Friedland, Gilad Gour, Aidan Roy",
+    "title": "Local extrema of entropy functions under tensor products",
+    "identifier": "arXiv:1105.5380",
+    "url": "https://arxiv.org/abs/1105.5380",
+    "inspected": "Abstract/search metadata only; attempted publisher PDF retrieval failed",
+    "overlap": "Adjacent entropy optimization prior art; no full-text overlap conclusion claimed."
+  }
+]

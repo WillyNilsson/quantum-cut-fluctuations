@@ -1,122 +1,43 @@
-# Prior art and current parallel work
+# Prior art and contribution boundary
 
-13 December 2026. Bounded source review for the near-minimum-cut fluctuation project.
+14 December 2026. Bounded source review for *Information fluctuations near saturation of entropy inequalities*.
 
-## Current public sources recovered
+## What the strengthened paper proposes
 
-The comparison used a checkout pinned to
-`8b16271d0b752905a9c5b460df477c59af85dcd8` of
-[OpenAIAnthropicMathExtensions](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8b16271d0b752905a9c5b460df477c59af85dcd8).
-The most recent commit, at 22:04 UTC, concerns the unique-flat-cut endpoint and
-the finite exact flow law. The preceding commits develop growing helper groups
-and simultaneous local helper measurements.
+The main claim is an explicit fluctuation bound for any affine combination of entropies of fixed finite quantum-channel outputs that is universally nonnegative on the specified state domain. The positive entropy-coefficient mass determines the optimal universal logarithmic leading coefficient. All-negative combinations admit a linear deficit bound. Independent valid constraints then suppress joint covariance directions with an explicit conditioning factor.
 
-In `notes/assistance.tex`, Section 4, lines 573–655 of this pin, the paper already
-derives the exact zero-defect vector identity for entropy-minimizing cuts,
-their distributive-lattice representation, covariance rank at most h+1, and
-weighted-closure evaluation of the Gaussian minimum. These exact statements
-must be cited as earlier work of the project, not rediscovered here.
+The network application now determines the optimal universal two-helper leading constant 1/4. Its five-pair family has a fixed positive entropy baseline and exact uniform squared error TV/(4T+V) for 0<V<=3T. A four-pair cycle gives a minimal-helper example with exact error V/7. The earlier near-minimum-cut theorem and larger covariance family remain applications.
 
-Section 12 also already treats a unique flat minimizing cut and gives sources
-with identical spectra at every separating cut but different limiting
-fidelities. A claim merely that cut spectra do not determine the operational
-answer would duplicate this source. The unrestricted vanishing-error capacity
-of the crossed seven-site example is still explicitly open in its README.
+These are candidate original contributions. The bounded review found no matching theorem in the inspected sources. It does not certify priority or replace expert review.
 
-The separate completion branch
-`research/information-unification-verification-20261213-completion`, pin
-`e5900af18b338b9b95fa8eee762286a640919f43`, develops physical-resource and
-capacity-moment inequalities, exact quantum constructions, operational
-finite-copy testing and the exceptional-qubit frontier. Its README and named
-research notes inspected here contain no near-minimum-cut covariance stability
-theorem. Five exact public documents were inspected in that comparison; the
-review copies are not part of this standalone release.
+## Established analytic ingredients
 
-## Yang: the gap-free modular second-moment ingredient already exists
+**Glaeser inequality.** Ghisi and Gobbino, *Higher order Glaeser inequalities and optimal regularity of roots of real functions*, [arXiv:1107.2694v2](https://arxiv.org/abs/1107.2694v2), Eq. (1.1), state the classical nonnegative-function gradient self-bound. The descent argument in this paper is an application of this established fact. The paper does not claim that self-bounding gradients are new. Smooth-loss analogues are discussed by Srebro, Sridharan and Tewari, [arXiv:1009.3896v2](https://arxiv.org/abs/1009.3896v2).
 
-Tai-Hsuan Yang, *Modular commutator as a robust topological invariant and
-approximate Markovianity*, [arXiv:2609.09019v1](https://arxiv.org/abs/2609.09019v1),
-8 September 2026. The actual primary PDF was downloaded from arXiv and read;
-its SHA-256 is `0e906070bc27f2d607787d163df5802fea806dbe4b99279a028f6bd062f2c9c2`.
-Theorem 2.1, pp. 6–8, supplies, for natural logarithms and 0<u<=1/2,
+**Entropy in amplitude coordinates.** Ruskai and Yard, *Local Additivity Revisited*, [arXiv:2111.11385v4](https://arxiv.org/abs/2111.11385v4), use amplitude-matrix entropy derivatives, stationarity and rank-deficient analysis. Hayden, Leung and Winter, *Aspects of generic entanglement*, [quant-ph/0407049](https://arxiv.org/abs/quant-ph/0407049), Lemma III.2, give entropy regularity on the pure-state sphere. Our proof includes its own estimates for constants, sign-dependent curvature and arbitrary fixed channels; the underlying calculus is established.
 
-    ||Delta rho^(1/2)||_2
-      <= 14 sqrt(u [1 + log(d_AB d_BC) + log(1/u)]),
+**Exact modular identities.** Casini, Teste and Torroba, *Modular Hamiltonians on the null plane and the Markov property of the vacuum state*, [arXiv:1703.10656v4](https://arxiv.org/abs/1703.10656v4), Section 7.1, Eq. (7.2), discuss strong-subadditivity saturation and modular identities, with earlier equality references. Exact stationarity at a universally nonnegative entropy minimum is not claimed as a new principle.
 
-where `Delta=K_AB+K_BC-K_B-K_ABC` and `u=I(A:C|B)`.
-The endpoint at u=0 vanishes. No lower spectral bound on the original state
-is assumed. The proof uses depolarization, a classical eigenbasis-overlap law,
-a scalar second-moment inequality and CMI continuity. Its large-u branch uses
-a separate dimension estimate with a stated small-dimension convention;
-our small-defect application should state its range explicitly.
+**Prior linear varentropy suppression.** Boes, Ng and Wilming, *The Variance of Relative Surprisal as Single-Shot Quantifier*, [arXiv:2009.08391v3](https://arxiv.org/abs/2009.08391v3), [PRX Quantum 3, 010325](https://doi.org/10.1103/PRXQuantum.3.010325), Result 3 and Theorem 12, imply in natural logarithms the special-case bound V(rho)<=2(1+ln d)(ln d-S(rho)), with an additional quadratic improvement. Thus the qualitative fact that single-state varentropy vanishes linearly near maximum entropy is prior work. Our all-negative theorem treats sums of channel entropies and arbitrary valid offsets; its single-state phenomenon is explicitly credited.
 
-Consequently, a spectral-free CMI-to-modular-defect estimate must not be a new
-claim of this project. The proposed contribution uses this established bound
-to control the *joint cut covariance* of an entire near-minimum family.
+**Earlier CMI estimate.** Yang, *Modular commutator as a robust topological invariant and approximate Markovianity*, [arXiv:2609.09019v1](https://arxiv.org/abs/2609.09019v1), Theorem 2.1, already supplies a spectral-gap-free CMI-to-modular-second-moment estimate with logarithmic small-defect scale. It was the analytic input to the earlier cut-specific version. The strengthened paper proves a general channel-entropy theorem and obtains an improved centered CMI constant and range as a corollary. CMI control without a spectral gap is not claimed as a first discovery here.
 
-## The sharp separator mechanism is established combinatorics
+## Existing combinatorial and project results
 
-Nikhil R. Devanur, Shaddin Dughmi, Roy Schwartz, Ankit Sharma and Mohit Singh,
-*On the Approximation of Submodular Functions*,
-[arXiv:1304.4948](https://arxiv.org/abs/1304.4948).
-Theorem 1.1 and its proof, pp. 5–6 of the primary PDF, use pair-separating sets
-and the reconstruction
+The earlier project manuscript [Reliability of entanglement distillation with many helpers](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/8b16271d0b752905a9c5b460df477c59af85dcd8/notes/assistance.tex) already proves the exact minimizing-cut vector valuation, lattice representation and covariance-rank bound. The present paper extends those exact results to near minima and now derives them from a broader analytic theorem.
 
-    S = union_(u in S) intersection_(v outside S) T_uv.
+The separator construction is established in Devanur, Dughmi, Schwartz, Sharma and Singh, *On the Approximation of Submodular Functions*, [arXiv:1304.4948](https://arxiv.org/abs/1304.4948), proof of Theorem 1.1. The directed complete-bipartite obstruction occurs in Vondrak, *Symmetry and Approximability of Submodular Maximization Problems*, [author manuscript](https://theory.stanford.edu/~jvondrak/data/submod-symmetry-SICOMP.pdf), Appendix C. The lattice-closure formulation and physical covariance calculations are presented with this attribution.
 
-Nonnegative submodularity bounds the value by the sum of separator values,
-leading to the sharp n^2/4 directed-cut approximation factor. The paper's
-headline statement assumes zero values at the empty set and universe.
-The same interior separator proof applies to our lattice-closure question;
-the endpoint term h and the explicit generated-family formulation need to
-be presented as a refinement/corollary of this mechanism, not a new technique.
+The detailed source comparisons for the earlier cut version, including primary-PDF locations and the pinned parallel project checkout, are preserved in [prior-art-cut-version.md](evidence/prior-art-cut-version.md). They describe that historical version, whose analytic input and remaining formal gaps have since changed.
 
-Jan Vondrak, *Symmetry and Approximability of Submodular Maximization
-Problems*, [author PDF](https://theory.stanford.edu/~jvondrak/data/submod-symmetry-SICOMP.pdf),
-Appendix C, final paragraph, p. 36, already uses the complete directed
-bipartite cut with value one on partition-matroid bases and value n^2/4 at
-the full first part. Its selected bases are our one-first-part/all-but-one-
-second-part family. Thus the abstract directed-cut lower example also has
-prior art. Our physical pure-pair realization and its explicit covariance
-spectrum are the additional constructions to assess.
+## Nearby work and limits of the comparison
 
-## Other nearby literature
+The internal primary-source index [entropy-rigidity-sources.json](evidence/entropy-rigidity-sources.json) records exactly which full texts, sections or abstracts were inspected. Adjacent sources include entropy saturation/recovery and entropy-cone faces. An abstract-only comparison is not treated as a full-text exclusion of overlap. Classical inequalities are applied through fixed dephasing/coarse-graining channels; arbitrary classical entropy inequalities are not assumed valid for noncommuting quantum marginals.
 
-Kalton–Roberts and subsequent approximate-modularity results concern stability
-of set functions and measures. They are relevant to the generic language of
-approximate valuations. We did not rely on an unverified vector-valued version
-or claim that approximate modularity itself is a new subject.
+A tempting helper-independent reconstruction route also has a known limitation: Kochanek, *Stability of vector measures and twisted sums of Banach spaces*, [arXiv:1208.4755](https://arxiv.org/abs/1208.4755), Corollary 4.4, rules out the unrestricted Hilbert-valued version of uniform approximate-additive stability. The [literature note](evidence/vector-stability-literature-note.md) states the boundary. This does not exclude quantum-specific low-rank approximation improvements.
 
-Cheng, Lancien, Penington, Walter and Witteveen, *Random tensor networks with
-nontrivial links*, [arXiv:2206.10482v2](https://arxiv.org/abs/2206.10482v2),
-already analyze competing minimal cuts and limiting entanglement spectra.
-Their model and operational statement differ from the present near-cut
-covariance-compression question. This source is relevant background, not a
-proof of absence of overlap.
+## Review evidence and scientific status
 
-## Proposed novelty boundary
+The independent AI analysis [entropy-rigidity-review.md](evidence/entropy-rigidity-review.md) checks the general theorem, singular-state smoothing, channel pullback and covariance consequence. [signed-rigidity-review.md](evidence/signed-rigidity-review.md) separately checks the sign-sensitive curvature calculation and leading coefficient. A further review checks the two-helper sharp constant and exact minimax formula. No independent human review is claimed.
 
-The candidate contribution is the quantitative stability of the earlier
-exact cut-fluctuation dimension bound: a near-optimal entropy-cut family
-admits an h+1-dimensional covariance approximation with an explicit error,
-including singular marginals. It combines established modular control with
-a controlled lattice closure and a vector-valued reconstruction.
-
-An explicit six-helper pure-pair network supplies the matching small-defect
-order. Its nine selected cuts have a covariance factor with eigenvalues
-43 (once), 10 (four times), and 4 (four times). The incidence matrix uses
-the fact that Alice--v crosses exactly when v is excluded from the cut;
-its covariance divided by V is 4I+2R+2C+3J, with diagonal entries 11.
-After multiplying by the single-pair information variance V, the normalized eigenvalue tail beyond
-rank seven is 8V/9. If the cut entropy gap is epsilon=2H(p), then
-V/[epsilon log(1/epsilon)] tends to 1/2 as p tends to zero. This prevents a
-uniform O(epsilon) bound in the spectral-free setting and matches the
-epsilon log(1/epsilon) order supplied by Yang's estimate at fixed network
-size. The graph-to-state and asymptotic arguments require full written
-proofs; the separate Lean file certifies the exact finite covariance algebra.
-
-This bounded search found no matching theorem stated for near-minimum cut
-covariance compression. It does not establish priority. A manuscript should
-identify Yang's analytic estimate, the separator argument and the directed
-bipartite example explicitly, and reserve its new claim for the combined
-network statement and the stated sharpness result.
+The main analytic results have complete written proofs. Lean certifies the explicitly registered finite cut-lattice, reconstruction and matrix-arithmetic statements. It does not certify the full entropy theorem, state realization or asymptotic arguments end to end. The five-pair direct-state diagnostics and exact rational checks are reproducible error detectors, not substitutes for those proofs.

@@ -1,18 +1,24 @@
 {
-  "completed_at": "2026-12-13T23:06:42.405204+00:00",
+  "completed_at": "2026-12-14T00:33:35.191378+00:00",
   "lean_toolchain": "leanprover/lean4:v4.33.1",
   "source_inputs_sha256": {
-    "Proof/Audit.lean": "8f97a1895b0d7c065b7c4e09dd516d5543e085224172e5c9c2694118181578e0",
-    "Proof/NearMinimum.lean": "72024853440d1d715fa6724d1fc421918536c3a6624437b7549cc856dc35e128",
+    "Proof/Audit.lean": "da0bbd15bece158e113784c574cf3c393bb2e8ab43b7722118e821bfed9bd926",
+    "Proof/NearMinimum.lean": "2c0539690c84a7d8e87916586c241501d13eff0b22fbfa0ff92a09c4f7e29186",
     "Proof/NearMinimum/Closure.lean": "09fdf338bd3c784c1cdc70467c9f4a9a05adaf0fae2687ca268d330adcd1a993",
     "Proof/NearMinimum/Compression.lean": "9a023aa525fb52f5e4da778182ba6e140934abf3620ec0e4d888b164ea54c2c2",
     "Proof/NearMinimum/CovarianceWitness.lean": "8822d396f764c7c9eccd244fdf626fdf76bdd970790e5edbdb51ea413f481910",
+    "Proof/NearMinimum/CycleCertificate.lean": "9da10a3a8a3b3b041ed67c29e946291e4d2ba82e7cb7139bc7ab9d4bb1e79232",
+    "Proof/NearMinimum/GeneratedCompression.lean": "561951fac818f94256631ea5bead27f8419eccbd6616e29cdad1b500b2698be0",
+    "Proof/NearMinimum/LatticeBridge.lean": "a7967a3fd66c45245b224da62affc13a88595d8eb14aa0cb0abe47d5158d1a0f",
+    "Proof/NearMinimum/MembershipClasses.lean": "0121929e30e4c8a4b0021609ae5fbf1441b7c81df67398a1f550eb0354a40541",
     "Proof/NearMinimum/Valuation.lean": "466dcc78b8017cc69179c3a768acb162282a5ce689115694c781db270689e2a4",
     "Proof/lakefile.toml": "d4d04439ea295b8f764436902b79223ba498f294f969793040748328d9adc1d4",
     "Proof/lake-manifest.json": "c02dedc9deec32db6ceab571f57c39ba2a344a62e75e710cf8274703d964d4a5",
-    "Proof/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+    "Proof/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "formal-claims.json": "0e71bfa8ae179e679b7cc97c1bb23508ce0ccd46470cb07bad3cb08b5a11554f",
+    "tools/check.py": "5ed109d698d2192b5a92c97643620e1d6d6f421ef38ccff4cd3696a72e65674a"
   },
-  "audited_declarations": 41,
+  "audited_declarations": 105,
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -26,9 +32,9 @@
         "build"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 9.767,
+      "elapsed_seconds": 78.197,
       "log": "evidence/build.log",
-      "log_sha256": "4d1255e1ea7c41c5b8b7c6925858a9286130873e87a81ceeebe6e1d523749252"
+      "log_sha256": "3d4081ee0150b2944e7aa8ba630ae60ffcea4abbe3080c607db9efea04b372ac"
     },
     {
       "stage": "axioms",
@@ -39,9 +45,9 @@
         "Audit.lean"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 1.941,
+      "elapsed_seconds": 33.004,
       "log": "evidence/axioms.log",
-      "log_sha256": "54319838a3d3f9d06cdcd47a09c00c4484eaf5b9a01af3c088afbb7ba8bb0aed"
+      "log_sha256": "a28e6e912327f514ea4414cdbbb71ac71610510779bb15bc41f928b873f570fa"
     },
     {
       "stage": "fresh-kernel",
@@ -54,10 +60,10 @@
         "NearMinimum"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 419.522,
+      "elapsed_seconds": 315.956,
       "log": "evidence/fresh-kernel.log",
       "log_sha256": "396cd6f8cff4fbd9a403073c45cc485cb7271d5faca90669da2891031acc00b1"
     }
   ],
-  "scope": "Finite generated-family closure for a nonnegative submodular loss on a nonempty finite ground set; approximate vector valuation and a common finite-dimensional subspace on the lower sets of an already-given finite poset; exact rational nine-cut incidence Gram matrix, complete eigenbasis, and arithmetic spectral tail. The entropy baseline shift, empty-ground-set case, identification of a generated set lattice with ideals of its membership-class poset, quantum-state realization and logarithms, Yang bound, general real low-rank projection principle, Gaussian coupling, and small-probability asymptotics remain written arguments."
+  "scope": "Finite near-minimum submodular closure from an attained minimum, including the baseline shift and empty ground set; an explicit order isomorphism between any nonempty binary-union/intersection-closed finite set family and ideals of its variable membership-class poset; direct approximate and exact common-space theorems for the actual generated set family with dimension at most helper count plus one; exact rational nine-cut incidence Gram matrix, complete eigenbasis, and arithmetic spectral tail. Quantum-state realization and logarithms, the analytic modular-vector bound, the general real covariance spectral-tail principle, Gaussian coupling, and small-probability asymptotics remain written arguments. The four-cycle extension also checks actual graph incidence, laboratory degree, Gram and inverse identities, the real 1/7 uniform-error lower bound and an attaining unit normal. Its characteristic polynomial and determinant values are exact Python checks; the quantum realization and ambient-subspace interpretation remain written."
 }

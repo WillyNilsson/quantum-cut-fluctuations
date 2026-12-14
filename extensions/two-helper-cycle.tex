@@ -1,0 +1,93 @@
+\subsection{A minimal-helper obstruction with an exact uniform error}\label{sec:four-cycle}
+
+The logarithmic obstruction already occurs with two helpers, which is
+the smallest possible helper count. Let the laboratories be terminals
+$A,B$ and helpers $P,Q$. Place identical independent two-qubit pure
+states $\sqrt{1-p}|00\rangle+\sqrt p|11\rangle$ on the four cycle
+edges $A$--$B$, $B$--$P$, $P$--$Q$, $Q$--$A$. Each laboratory
+holds two qubits. Write $w=h_2(p)$ and
+\[
+ V=p(1-p)\left(\log\frac{1-p}{p}\right)^2.
+\]
+
+For a separating cut $A\cup S$, order the helper subsets as
+$\varnothing,\{P\},\{Q\},\{P,Q\}$ and the pair resources as
+$AB,PQ,PB,QA$. Their crossing-incidence matrix is
+\begin{equation}\label{eq:cycle-incidence}
+ B=\begin{pmatrix}
+ 1&0&0&1\\
+ 1&1&1&1\\
+ 1&1&0&0\\
+ 1&0&1&0
+ \end{pmatrix}.
+\end{equation}
+The cut entropies are $2w,4w,2w,2w$. Thus $H=2w$ and all four
+cuts lie in $\FF_\eps$ for $\eps=2w$.
+The centered one-pair surprisal vectors are mutually orthogonal and
+have squared norm $V$. Consequently the four-cut covariance is
+\begin{equation}\label{eq:cycle-gram}
+ C=VG,\qquad
+ G=BB^T=
+ \begin{pmatrix}
+ 2&2&1&1\\
+ 2&4&2&2\\
+ 1&2&2&1\\
+ 1&2&1&2
+ \end{pmatrix}.
+\end{equation}
+The three rows indexed by $\varnothing,\{Q\},\{P,Q\}$ have a
+zero-sum subspace with eigenvalue one. On the span of their normalized
+constant vector and the remaining row, the matrix is
+$\left(\begin{smallmatrix}4&2\sqrt3\\2\sqrt3&4\end{smallmatrix}\right)$.
+Hence its complete spectrum is
+\[
+ 4+2\sqrt3,\quad1,\quad1,\quad4-2\sqrt3.
+\]
+The normalized covariance tail beyond $h+1=3$ dimensions is therefore
+\begin{equation}\label{eq:cycle-tail}
+ \frac14\lambda_4(C)=\frac{4-2\sqrt3}{4}V
+ \sim\frac{2-\sqrt3}{4}\,\eps\log(1/\eps).
+\end{equation}
+For $h\le1$ there are at most $h+1$ cuts, so no covariance tail
+beyond that dimension can occur. Thus two helpers are minimal.
+
+The optimal uniform approximation error can also be determined exactly.
+Identify the span of the four normalized pair-surprisal vectors with
+$\mathbb R^4$. For a unit normal $n$ and $y=Bn$,
+\[
+ G^{-1}=
+ \begin{pmatrix}
+ 1&-1/2&0&0\\
+ -1/2&1&-1/2&-1/2\\
+ 0&-1/2&1&0\\
+ 0&-1/2&0&1
+ \end{pmatrix},
+\]
+so
+\[
+ 1=y^TG^{-1}y
+   =\sum_{i=0}^3y_i^2-y_1(y_0+y_2+y_3)
+   \le7\norm y_\infty^2.
+\]
+Every real subspace of dimension at most three has a unit orthogonal
+normal in the four-dimensional resource span. Therefore the maximum
+squared distance of the four vectors from that subspace is at least
+$V/7$. Equality is attained by the hyperplane with normal
+\[
+ n=\frac1{\sqrt7}(-2,1,1,1)^T,
+ \qquad Bn=\frac1{\sqrt7}(-1,1,-1,-1)^T.
+\]
+Thus, writing $\operatorname{dist}$ for Hilbert-space distance,
+\begin{equation}\label{eq:cycle-minimax}
+ \boxed{\inf_{\dim W\le3}\ \max_{S\subseteq\{P,Q\}}
+   \operatorname{dist}(v_S,W)^2=\frac V7
+   \sim\frac1{14}\,\eps\log(1/\eps).}
+\end{equation}
+This calculation optimizes over all subspaces in the ambient real
+Hilbert space, not only spans of selected cuts.
+
+The crossing strong-subadditivity defect of the cuts $\{P\}$ and
+$\{Q\}$ is $u=2w=\eps$. Their centered modular defect is twice
+the $PQ$-pair surprisal vector and has squared norm $4V$. The same
+four-pair network therefore also attains the sharp CMI leading
+coefficient two from Corollary~\ref{cor:signed-rigidity}.

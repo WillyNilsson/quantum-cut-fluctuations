@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-14",
+  "success": true,
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-DwarningAsError=true",
+    "CycleCertificate.lean"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 59.488,
+  "check_imported_modules": false,
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": "9da10a3a8a3b3b041ed67c29e946291e4d2ba82e7cb7139bc7ab9d4bb1e79232",
+  "declaration_count": 18,
+  "unexpected_axioms": [],
+  "declarations": {
+    "NearCut.CycleCertificate.incidence_gram": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearCut.CycleCertificate.actual_cycle_incidence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearCut.CycleCertificate.every_lab_degree_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearCut.CycleCertificate.gram_inverse_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearCut.CycleCertificate.gram_inverse_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearCut.CycleCertificate.normal_numerator_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearCut.CycleCertificate.normal_numerator_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearCut.CycleCertificate.cut_sizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearCut.CycleCertificate.crossing_defect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearCut.CycleCertificate.realImage_is_incidence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearCut.CycleCertificate.inverse_norm_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearCut.CycleCertificate.quadratic_box_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearCut.CycleCertificate.uniform_error_lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearCut.CycleCertificate.optimal_normal_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearCut.CycleCertificate.optimal_normal_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearCut.CycleCertificate.small_spectral_root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearCut.CycleCertificate.large_spectral_root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearCut.CycleCertificate.spectral_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "scope": "Finite graph and matrix algebra, real unit-normal lower bound and attainment; quantum realization and ambient projection interpretation are written proofs."
+}

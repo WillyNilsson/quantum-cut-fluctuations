@@ -1,0 +1,12 @@
+{
+  "kind": "plot of exact proved formulas",
+  "fixed_pair_probability": 0.25,
+  "p_min": 1e-200,
+  "p_max": 1e-08,
+  "points": 1000,
+  "uniform_formula": "T*V/(4*T+V), valid here because V<=3*T",
+  "tail_formula": "(2*T+V-sqrt(4*T*T+V*V))/4, rationalized for stability",
+  "max_V_over_T": 1.4994126460516435e-05,
+  "limit": 0.25,
+  "ratio_at_smallest_p": 0.2528261903248059
+}

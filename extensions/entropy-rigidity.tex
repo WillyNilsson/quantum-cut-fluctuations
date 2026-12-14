@@ -1,0 +1,493 @@
+\section{A general entropy-inequality fluctuation bound}\label{sec:universal}
+
+We first treat affine combinations of output entropies of fixed channels.
+Subsystem reductions are a special case. This formulation also covers
+classical marginal entropies, by using channels which measure in a fixed
+basis and retain the indicated coordinates.
+
+Let $\HH$ be a finite-dimensional input space, and let
+$\Phi_j:\mathcal B(\HH)\to\mathcal B(\HH_j)$, $1\le j\le m$,
+be fixed quantum channels, with $m\ge1$ and $d_j=\dim\HH_j$.
+Choose Stinespring isometries
+$W_j:\HH\to\HH_j\otimes\mathcal E_j$ so that
+$\Phi_j(\rho)=\tr_{\mathcal E_j}W_j\rho W_j^*$.
+For a unit vector $\psi$, put
+\[
+ \sigma_j=\Phi_j(|\psi\rangle\langle\psi|),\qquad
+ s_j=S(\sigma_j),\qquad K_j=-\log\sigma_j,
+\]
+where $K_j$ is zero on $\ker\sigma_j$. Define
+\begin{equation}\label{eq:universal-vectors}
+ \widehat K_j=\Phi_j^*(K_j)=W_j^*(K_j\otimes I)W_j,
+ \qquad v_j=(\widehat K_j-s_jI)\psi.
+\end{equation}
+Thus $\langle\psi,\widehat K_j\psi\rangle=s_j$ and $v_j\perp\psi$.
+For subsystem reductions, these are the usual centered modular vectors.
+For a general channel they describe the pulled-back entropy observable;
+its variance need not equal the output entropy variance.
+
+\begin{theorem}[Universal entropy-inequality rigidity]\label{thm:universal}
+Let $b,c_1,\ldots,c_m$ be real numbers, and suppose
+\begin{equation}\label{eq:universal-validity}
+ F(\psi):=b+\sum_{j=1}^m c_js_j\ge0
+ \quad\text{for every unit vector $\psi\in\HH$}.
+\end{equation}
+Put $a=\sum_j|c_j|$, $d=\max_jd_j$, and $z=\sum_jc_jv_j$.
+If $a=0$ or $F(\psi)=0$, then $z=0$.
+If $0<F(\psi)\le a/2$, then
+\begin{equation}\label{eq:universal-bound}
+ \boxed{\norm z^2\le18aF(\psi)
+       \left(1+\log d+\log\frac{a}{F(\psi)}\right).}
+\end{equation}
+The statement permits singular output states and has no dependence on
+the dimensions of the Stinespring environments.
+\end{theorem}
+
+The assumption in \eqref{eq:universal-validity} concerns the whole input
+unit sphere. Validity only on a symmetric or otherwise constrained class
+does not suffice. The coefficient normalization and the output-dimension
+dependence in \eqref{eq:universal-bound} are explicit. The constant 18 is
+not asserted to be optimal.
+
+The proof combines regularized entropy calculus with the classical
+Glaeser inequality for a nonnegative function with bounded second
+derivative \cite[Eq.~(1.1)]{glaeser}. The matrix-amplitude description of
+channel entropy and its derivatives is standard
+\cite[Sections~2--3]{ruskaiyard}. Dimension-dependent Lipschitz estimates
+for subsystem entropy itself on the pure-state sphere also have an
+established role \cite[Lemma~III.2]{haydenwinter}. We include the estimates
+needed here to control constants, singular spectra and the signed
+entropy combination.
+
+\subsection{Regularization and the centered logarithm}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal}]
+The case $a=0$ is immediate. Otherwise divide all coefficients, including
+$b$, by $a$. Write $f=F/a$ and $\gamma=z/a$; throughout the proof the
+coefficients denoted by $b,c_j$ are the normalized ones, so
+$\sum_j|c_j|=1$.
+
+For $0<\delta<1$, put $\alpha=1-\delta$ and
+\[
+ \sigma_{j,\delta}=\alpha\sigma_j+\delta I/d_j,
+ \qquad f_\delta(\psi)=b+\sum_jc_jS(\sigma_{j,\delta}),
+ \qquad B_\delta=\delta\log d+h_2(\delta),
+\]
+where $h_2(\delta)=-\delta\log\delta-\alpha\log\alpha$.
+Entropy concavity and the entropy-of-mixture upper bound give
+\[
+ 0\le S(\alpha\sigma+\delta I/d_j)-S(\sigma)
+ \le\delta\log d_j+h_2(\delta).
+\]
+Hence, despite the signed coefficients,
+\begin{equation}\label{eq:entropy-smoothing}
+ |f_\delta-f|\le B_\delta,\qquad f_\delta+B_\delta\ge0,
+ \qquad
+ B_\delta\le\delta\left(1+\log d+\log\frac1\delta\right).
+\end{equation}
+The last inequality uses $-\alpha\log\alpha\le\delta$.
+We do not assume that $f_\delta$ itself is nonnegative: separately
+depolarizing the outputs need not preserve an inequality valid only on
+the original pure inputs.
+
+Let $K_{j,\delta}=-\log\sigma_{j,\delta}$ and let
+$\gamma_\delta$ be the sum of their pulled-back centered vectors. Here
+the centering uses the expectation in the original input $\psi$.
+We claim
+\begin{equation}\label{eq:centered-log-smoothing}
+ \norm{\gamma-\gamma_\delta}\le
+ \sqrt{\frac{\delta}{\alpha}}.
+\end{equation}
+Indeed, for a positive eigenvalue $\lambda$ of $\sigma_j$, put
+$q=\delta/(\alpha d_j)$. On the output support,
+\[
+ K_{j,\delta}-K_j=-\log\alpha-\log(1+q/\lambda).
+\]
+The constant term disappears on centering. The adjoint of the isometry
+$W_j$ and the projection perpendicular to $\psi$ are contractions, so
+the squared centered-vector difference is at most
+\[
+ \sum_{\lambda>0}\lambda\log^2(1+q/\lambda)
+ \le\sum_{\lambda>0}q\le d_jq=\delta/\alpha.
+\]
+We used $\log(1+t)\le\sqrt t$ for $t\ge0$. This follows by
+differentiating $\sqrt t-\log(1+t)$: its derivative for $t>0$ is
+$(\sqrt t-1)^2/[2\sqrt t(1+t)]\ge0$.
+Output kernel vectors do not contribute because
+$(P_{\ker\sigma_j}\otimes I)W_j\psi=0$.
+The triangle inequality with $\sum_j|c_j|=1$ proves
+\eqref{eq:centered-log-smoothing}.
+
+\subsection*{Regularized entropy calculus on amplitudes}
+
+Flatten $W_j\psi$ into a $d_j$-by-$\dim\mathcal E_j$ matrix $M$,
+so $\sigma_j=MM^*$ and $\norm M_2=1$. On the Hilbert--Schmidt unit
+ball consider
+\[
+ T_\delta(M)=-\tr\tau\log\tau,
+ \qquad \tau=\alpha MM^*+\delta I/d_j.
+\]
+The real Hilbert--Schmidt gradient is
+\begin{equation}\label{eq:entropy-gradient}
+ \nabla T_\delta(M)=-2\alpha(\log\tau+I)M.
+\end{equation}
+This follows from
+$D\tr g(\tau)[X]=\tr g'(\tau)X$ for positive definite $\tau$ and
+$D(MM^*)[N]=NM^*+MN^*$.
+With $L_j=\log(d_j/\delta)$ we have
+\begin{align}
+ \norm{\nabla T_\delta(M)}_2&\le2\alpha(L_j+1),
+                                                        \label{eq:gradient-size}\\
+ \norm{\nabla T_\delta(M)-\nabla T_\delta(N)}_2
+ &\le2\alpha(L_j+3)\norm{M-N}_2.                         \label{eq:gradient-smooth}
+\end{align}
+For \eqref{eq:gradient-smooth}, define on $[-1,1]$
+\[
+ q(t)=t[\log(\alpha t^2+\delta/d_j)+1].
+\]
+Its derivative is
+\[
+ q'(t)=\log(\alpha t^2+\delta/d_j)+1+
+       \frac{2\alpha t^2}{\alpha t^2+\delta/d_j},
+ \qquad |q'(t)|\le L_j+3.
+\]
+For Hermitian $X,Y$ with spectra in $[-1,1]$, their orthonormal
+eigenbases give the exact Hilbert--Schmidt identity
+\[
+ \norm{q(X)-q(Y)}_2^2
+ =\sum_{r,s}|q(\lambda_r)-q(\mu_s)|^2
+             |\langle u_r,v_s\rangle|^2
+ \le(L_j+3)^2\norm{X-Y}_2^2.
+\]
+Apply this to the Hermitian dilation
+$H(M)=\left(\begin{smallmatrix}0&M\\M^*&0\end{smallmatrix}\right)$.
+The upper off-diagonal block of $q(H(M))$ is
+$(\log(\alpha MM^*+\delta I/d_j)+I)M$; the identical factor
+$\sqrt2$ in both dilation norms cancels. Equation
+\eqref{eq:gradient-smooth} follows. Flattening after $W_j$ is an
+isometric linear map on the input amplitude space, and its adjoint is
+contractive, so these gradient estimates also hold as functions of the
+input $\psi$.
+
+Write $L_\delta=\log(d/\delta)$. The normalized signed sum
+$f_\delta$ therefore has Euclidean gradient norm at most
+$2\alpha(L_\delta+1)$ and gradient Lipschitz constant at most
+$2\alpha(L_\delta+3)$ on the unit ball. The corresponding Hessian
+bound extends to its boundary by continuity. Along a great circle
+\[
+ \psi(t)=\cos t\,\psi+\sin t\,u,
+ \qquad \norm u=1,\quad \langle\psi,u\rangle=0,
+\]
+both $\psi'(t)$ and $\psi''(t)$ have norm one. The Hessian term and
+the sphere-curvature term in the chain rule give
+\begin{equation}\label{eq:sphere-curvature}
+ \left|\frac{d^2}{dt^2}f_\delta(\psi(t))\right|
+ \le M_\delta:=4\alpha[\log(d/\delta)+2].
+\end{equation}
+
+\subsection*{Glaeser descent and the explicit constant}
+
+The tangent derivative at zero is
+\[
+ \frac{d}{dt}f_\delta(\psi(t))\bigg|_{t=0}
+ =2\alpha\Rea\langle u,\gamma_\delta\rangle.
+\]
+If $\gamma_\delta\ne0$, choose
+$u=-\gamma_\delta/\norm{\gamma_\delta}$ and put
+$g=2\alpha\norm{\gamma_\delta}$.
+Taylor's bound from \eqref{eq:sphere-curvature} gives
+\[
+ f_\delta(\psi(t))\le f_\delta(\psi)-gt+M_\delta t^2/2.
+\]
+Since $f_\delta+B_\delta\ge0$ along the entire great circle, taking
+$t=g/M_\delta$ gives
+\[
+ g^2\le2M_\delta[f_\delta(\psi)+B_\delta]
+ \le2M_\delta[f(\psi)+2B_\delta].
+\]
+The conclusion is immediate if $\gamma_\delta=0$. Thus
+\begin{equation}\label{eq:regularized-self-bound}
+ \norm{\gamma_\delta}^2
+ \le\frac2\alpha[\log(d/\delta)+2][f(\psi)+2B_\delta].
+\end{equation}
+Combining this with \eqref{eq:centered-log-smoothing} proves, for
+every $0<\delta<1$,
+\begin{equation}\label{eq:parameterized-rigidity}
+ \norm\gamma\le
+ \sqrt{\frac2{1-\delta}[\log(d/\delta)+2][f(\psi)+2B_\delta]}
+ +\sqrt{\frac\delta{1-\delta}}.
+\end{equation}
+If $f(\psi)=0$, the right side tends to zero as $\delta\downarrow0$,
+since its first squared term is $O(\delta\log^2(1/\delta))$.
+This proves exact rigidity at singular as well as faithful outputs.
+
+For $0<f(\psi)\le1/2$, abbreviate $f=f(\psi)$ and choose
+\[
+ L=1+\log d+\log(1/f)\ge1,
+ \qquad \delta=f/(16L).
+\]
+Then $\delta\le1/32$ and $\alpha\ge31/32$.
+The elementary inequality $\log(16L)\le3L$ for $L\ge1$ implies
+\[
+ B_\delta\le\delta[L+\log(16L)]\le f/4,
+ \qquad \log(d/\delta)+2=L+1+\log(16L)\le5L.
+\]
+It follows that
+\[
+ \norm{\gamma_\delta}^2\le\frac{480}{31}fL,
+ \qquad \norm{\gamma-\gamma_\delta}^2\le\frac2{31}\frac fL.
+\]
+Since $L\ge1$,
+\[
+ \norm\gamma^2\le
+ \frac{(\sqrt{480}+\sqrt2)^2}{31}fL<18fL.
+\]
+Restoring the coefficient mass $a$ proves
+\eqref{eq:universal-bound}.
+\end{proof}
+
+\begin{corollary}[Signed coefficients and the sharp leading scale]\label{cor:signed-rigidity}
+In Theorem~\ref{thm:universal}, suppose $a>0$, and put
+\[
+ a_+=\sum_{c_j>0}c_j,\qquad
+ a_-=\sum_{c_j<0}|c_j|,\qquad p=a_+/a,\quad n=a_-/a.
+\]
+For every $0<\delta<1$, with $\alpha=1-\delta$,
+$B_\delta=\delta\log d+h_2(\delta)$ and
+\[
+ H_\delta=\log d+p\log(1/\delta)+n(2-\log\alpha),
+\]
+one has the parameterized bound
+\begin{equation}\label{eq:signed-rigidity}
+ \boxed{\norm z\le
+ \sqrt{\frac{aH_\delta}{\alpha}
+              [F(\psi)+2aB_\delta]}
+       +a\sqrt{\frac\delta\alpha}.}
+\end{equation}
+For fixed coefficient masses and a fixed bound on the output dimensions,
+\begin{equation}\label{eq:sharp-leading}
+ \limsup_{F/a\downarrow0}
+ \frac{\norm z^2}{aF\log(a/F)}\le\frac{a_+}{a}.
+\end{equation}
+The bound is uniform over the allowed states and channels with those
+parameters. For $a_+>0$, it can equivalently be written
+$\norm z^2\le(1+o(1))a_+F\log(a/F)$.
+The leading coefficient is optimal in the universal class.
+If $a_+=0$, the stronger nonasymptotic bound
+\begin{equation}\label{eq:negative-linear}
+ \boxed{\norm z^2\le a(\log d+2)F(\psi)}
+\end{equation}
+holds for every $F(\psi)\ge0$, with no small-defect restriction.
+\end{corollary}
+\begin{proof}
+Normalize $a=1$ as before. The scalar derivative used above obeys the
+one-sided bounds
+\[
+ 1-L_j\le q'(t)\le3,\qquad L_j=\log(d_j/\delta).
+\]
+Its divided differences have the same bounds. In an eigenbasis of a
+Hermitian matrix, the derivative of $q$ acts entrywise by these divided
+differences. Applying the Hermitian dilation as above therefore gives
+the quadratic-form Hessian bounds
+\[
+ -6\alpha\norm N_2^2\le
+ D^2T_\delta(M)[N,N]
+ \le2\alpha(L_j-1)\norm N_2^2.
+\]
+At a unit amplitude, put $k_j=\tr\sigma_jK_{j,\delta}$. The
+radial gradient expectation is exactly
+$2\alpha(k_j-1)$, and
+\[
+ 0\le k_j\le S(\sigma_j)-\log\alpha
+             \le\log d_j-\log\alpha.
+\]
+The lower bound follows because every eigenvalue of
+$\sigma_{j,\delta}$ is at most one; the upper bound follows from
+$\alpha\lambda+\delta/d_j\ge\alpha\lambda$ for every positive
+output eigenvalue $\lambda$.
+
+Along a great circle, the second derivative of a positive entropy term
+is at most $2\alpha(L_j-k_j)\le2\alpha L_j$. For the negative of
+that entropy, it is at most
+$2\alpha(k_j+2)\le2\alpha(\log d_j+2-\log\alpha)$.
+Thus the normalized signed sum satisfies the upper curvature bound
+\[
+ \frac{d^2}{dt^2}f_\delta(\psi(t))\le2\alpha H_\delta.
+\]
+Only an upper curvature bound is needed in the descent argument.
+Replacing $M_\delta$ by $2\alpha H_\delta$ gives
+\[
+ \norm{\gamma_\delta}^2
+ \le\frac{H_\delta}{\alpha}[f+2B_\delta].
+\]
+Together with \eqref{eq:centered-log-smoothing} this proves
+\eqref{eq:signed-rigidity}.
+
+For the asymptotic statement, take $L=\log(1/f)$ and
+$\delta=f/L^2$, for sufficiently small $f>0$. Then
+\[
+ \frac{B_\delta}{f}=O_d(1/L),\qquad
+ \frac{H_\delta}{L}=p+o_d(1),\qquad
+ \frac{\sqrt{\delta/\alpha}}{\sqrt{fL}}\longrightarrow0.
+\]
+The errors are uniform in the indicated parameter class, so
+\eqref{eq:sharp-leading} follows. If $p=0$, instead let
+$\delta\downarrow0$ with $f$ fixed. Then
+$H_\delta\to\log d+2$, $B_\delta\to0$, and
+\eqref{eq:negative-linear} follows. The binary entropy example below
+has $a_+=a=1$ and attains leading coefficient one.
+\end{proof}
+
+\begin{corollary}[Mixed inputs]\label{cor:universal-mixed}
+If $b+\sum_jc_jS(\Phi_j(\rho))\ge0$ for every density operator
+$\rho$ on $\HH$, Theorem~\ref{thm:universal} and
+Corollary~\ref{cor:signed-rigidity} hold for arbitrary
+mixed $\rho$ with the Hilbert--Schmidt vectors
+\[
+ v_j=(\Phi_j^*(K_j)-S(\Phi_j(\rho))I)\rho^{1/2}.
+\]
+The dimensions in the bound remain the original output dimensions.
+\end{corollary}
+\begin{proof}
+Purify $\rho$ into a reference $R$ and apply the pure-input theorem
+to the channels $\Phi_j\circ\tr_R$. The hypothesis holds on every
+pure input of the enlarged space because every reduction to $\HH$
+is a density operator. The pulled-back observables are
+$\Phi_j^*(K_j)\otimes I_R$, and their purified-vector inner products
+equal the indicated Hilbert--Schmidt inner products.
+\end{proof}
+
+\subsection{Covariance near entropy faces}
+
+\begin{corollary}[Independent entropy constraints]\label{cor:face}
+Let $C_{jk}=\Rea\langle v_j,v_k\rangle$ for $m$ entropy
+coordinates. Suppose that $k$ affine inequalities
+\[
+ F_\ell=b_\ell+\sum_{j=1}^mQ_{\ell j}s_j\ge0
+ \qquad(1\le\ell\le k)
+\]
+hold on the whole input unit sphere. Let $r=\rank Q>0$ and let
+$\sigma>0$ be the smallest nonzero singular value of the real
+$k$-by-$m$ matrix $Q$. Drop zero rows, put
+$a_\ell=\sum_j|Q_{\ell j}|$, and suppose
+$0\le F_\ell\le a_\ell/2$. Define
+\[
+ E_\ell=18a_\ell F_\ell
+     \left(1+\log d+\log\frac{a_\ell}{F_\ell}\right),
+\]
+with $E_\ell=0$ when $F_\ell=0$. With covariance eigenvalues in
+decreasing order,
+\begin{equation}\label{eq:face-tail}
+ \boxed{\sum_{j>m-r}\lambda_j(C)
+       \le\sigma^{-2}\sum_{\ell=1}^k E_\ell.}
+\end{equation}
+At simultaneous exact saturation, $\rank C\le m-r$.
+The mixed-state version holds when all the inequalities are valid on
+every mixed input.
+\end{corollary}
+\begin{proof}
+Let $V:\mathbb R^m\to\HH_{\mathbb R}$ have columns $v_j$, so
+$C=V^*V$, and let $P$ project onto the row space of $Q$.
+Singular-value decomposition gives
+\[
+ \norm{VP}_{HS}\le\sigma^{-1}\norm{VQ^T}_{HS},
+ \qquad
+ \norm{VQ^T}_{HS}^2
+ =\sum_\ell\norm{\sum_jQ_{\ell j}v_j}^2
+ \le\sum_\ell E_\ell.
+\]
+The map $V(I-P)$ has rank at most $m-r$. The minimum residual
+over maps of this rank is the displayed eigenvalue tail, proving
+\eqref{eq:face-tail}. At exact saturation $VQ^T=0$, so $V$ factors
+through the $(m-r)$-dimensional kernel of $Q$.
+\end{proof}
+
+Thus independent supporting normals of valid affine entropy inequalities
+are exact or approximate null directions of the covariance. Exact
+modular identities at strong-subadditivity saturation have substantial
+prior literature; see, for example,
+\cite[Section~7.1, Eq.~(7.2)]{casiniteste} and the earlier references
+there. The quantitative statement above applies to any universally valid
+affine combination of the specified channel entropies.
+
+\subsection{Sharp scale, scope and a falsification test}
+
+The logarithmic scale is necessary in fixed dimensions. For the
+two-qubit pure state
+\[
+ \psi_p=\sqrt{1-p}|00\rangle+\sqrt p|11\rangle,
+ \qquad 0<p<1/2,
+\]
+take the inequality $F=S(\rho_A)\ge0$. Then $a=1$, $d=2$, and
+\[
+ F=h_2(p),\qquad
+ \norm z^2=p(1-p)\left(\log\frac{1-p}{p}\right)^2,
+ \qquad
+ \frac{\norm z^2}{F\log(1/F)}\longrightarrow1.
+\]
+Consequently a uniform $O(F)$ bound is impossible in this setting, and
+the leading coefficient in \eqref{eq:sharp-leading} is optimal.
+There is a mixed-sign sharp example within a universally valid quantum
+inequality: use conditional mutual information with a trivial conditioning
+system and the same pure pair on its two other systems. Its coefficient
+masses are $a=4$ and $a_+=2$, while $F=2h_2(p)$ and
+$\norm z^2=4V(p)$. Hence
+$\norm z^2/[F\log(a/F)]\to2=a_+$.
+For the all-negative case the linear order is also necessary: near the
+uniform binary spectrum, $F=\log2-S$ and the varentropy satisfy
+$V/F\to2$.
+Linear suppression of single-state varentropy near the maximally mixed
+state is already implied by the resource inequalities of
+Boes, Ng and Wilming \cite[Result~3 and Theorem~12]{boesngwilming}.
+Equation~\eqref{eq:negative-linear} treats general sums of negative
+channel entropies; the single-state phenomenon itself is prior work.
+
+The channel pullback in \eqref{eq:universal-vectors} matters. A qubit
+depolarizing channel $\Phi_t(\rho)=(1-t)\rho+tI/2$, $0<t<1$,
+has constant output entropy $h_2(t/2)$ on every pure input. The affine
+inequality $S(\Phi_t(\rho))-h_2(t/2)\ge0$ is valid for all inputs.
+At a pure input its pulled-back centered vector vanishes, as the theorem
+requires, whereas the output entropy variance is
+\[
+ \frac t2\left(1-\frac t2\right)
+ \left(\log\frac{1-t/2}{t/2}\right)^2>0.
+\]
+The theorem does not identify these two variances.
+
+Validity on a restricted class is insufficient. Two independent,
+identically biased entangled pairs $A$--$R_A$ and $B$--$R_B$ have
+$S(A)-S(B)=0$ throughout their exchange-symmetric class, but
+$\norm{(K_A-K_B)\psi}^2=2V(p)>0$. The entropy difference is not a
+nonnegative inequality on the entire sphere. Dimension dependence also
+cannot be discarded: the spectrum
+$(1-p,p/(d-1),\ldots,p/(d-1))$, with $p=(\log d)^{-2}$,
+has entropy tending to zero and varentropy tending to one as
+$d\to\infty$. Finally, the constraint conditioning in
+\eqref{eq:face-tail} is necessary. The valid rows $S(A)$ and
+$S(A)+tS(B)$ become nearly parallel as $t\downarrow0$; if $A$ is
+pure and $B$ has fixed positive varentropy, both deficits tend to zero
+while that variance persists.
+
+The descent proof also gives a concrete test of a proposed entropy
+inequality without assuming its validity. Use the unnormalized
+coefficients and any $0<\delta<1$, and put
+\[
+ B=a[\delta\log d+h_2(\delta)],\qquad
+ M=4(1-\delta)a[\log(d/\delta)+2],\qquad
+ g=2(1-\delta)\norm{z_\delta},
+\]
+where $z_\delta$ is the unnormalized centered regularized vector.
+If $z_\delta\ne0$ and
+\begin{equation}\label{eq:falsification-test}
+ F_\delta(\psi)+B-\frac{g^2}{2M}<0,
+\end{equation}
+then the explicitly normalized state
+\[
+ \psi_* =\cos(g/M)\psi
+          -\sin(g/M)\frac{z_\delta}{\norm{z_\delta}}
+\]
+violates the proposed inequality: $F(\psi_*)<0$.
+Indeed Taylor's estimate gives
+$F(\psi_*)\le F_\delta(\psi)+B-g^2/(2M)$.
+This is a quantitative application of ordinary gradient descent,
+with a bound which remains defined at singular outputs.

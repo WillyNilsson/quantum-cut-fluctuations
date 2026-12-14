@@ -1,0 +1,66 @@
+{
+  "completed_at": "2026-12-14T00:07:21.381713+00:00",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "source_inputs_sha256": {
+    "Proof/Audit.lean": "d368a1579ff3bcba6b350c332d9261aab0b4c7870eb59ed14657469893725e07",
+    "Proof/NearMinimum.lean": "57c2f7bfcd20b8677f02989523b57679363c15cc76af79e605cf8a417572afa2",
+    "Proof/NearMinimum/Closure.lean": "09fdf338bd3c784c1cdc70467c9f4a9a05adaf0fae2687ca268d330adcd1a993",
+    "Proof/NearMinimum/Compression.lean": "9a023aa525fb52f5e4da778182ba6e140934abf3620ec0e4d888b164ea54c2c2",
+    "Proof/NearMinimum/CovarianceWitness.lean": "8822d396f764c7c9eccd244fdf626fdf76bdd970790e5edbdb51ea413f481910",
+    "Proof/NearMinimum/GeneratedCompression.lean": "561951fac818f94256631ea5bead27f8419eccbd6616e29cdad1b500b2698be0",
+    "Proof/NearMinimum/LatticeBridge.lean": "a7967a3fd66c45245b224da62affc13a88595d8eb14aa0cb0abe47d5158d1a0f",
+    "Proof/NearMinimum/MembershipClasses.lean": "0121929e30e4c8a4b0021609ae5fbf1441b7c81df67398a1f550eb0354a40541",
+    "Proof/NearMinimum/Valuation.lean": "466dcc78b8017cc69179c3a768acb162282a5ce689115694c781db270689e2a4",
+    "Proof/lakefile.toml": "d4d04439ea295b8f764436902b79223ba498f294f969793040748328d9adc1d4",
+    "Proof/lake-manifest.json": "c02dedc9deec32db6ceab571f57c39ba2a344a62e75e710cf8274703d964d4a5",
+    "Proof/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "audited_declarations": 87,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "stages": [
+    {
+      "stage": "build",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 57.77,
+      "log": "evidence/build.log",
+      "log_sha256": "2c2fabed1273fbc5b304ea88cf3399640443d1fb0c7676a8cce748b210598067"
+    },
+    {
+      "stage": "axioms",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.395,
+      "log": "evidence/axioms.log",
+      "log_sha256": "efd075007ce994fb7b2466db6478eba44c314d3c82e8e615862a7793fa23de65"
+    },
+    {
+      "stage": "fresh-kernel",
+      "command": [
+        "lake",
+        "env",
+        "leanchecker",
+        "--fresh",
+        "-v",
+        "NearMinimum"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 700.676,
+      "log": "evidence/fresh-kernel.log",
+      "log_sha256": "396cd6f8cff4fbd9a403073c45cc485cb7271d5faca90669da2891031acc00b1"
+    }
+  ],
+  "scope": "Finite near-minimum submodular closure from an attained minimum, including the baseline shift and empty ground set; an explicit order isomorphism between any nonempty binary-union/intersection-closed finite set family and ideals of its variable membership-class poset; direct approximate and exact common-space theorems for the actual generated set family with dimension at most helper count plus one; exact rational nine-cut incidence Gram matrix, complete eigenbasis, and arithmetic spectral tail. Quantum-state realization and logarithms, the analytic modular-vector bound, the general real covariance spectral-tail principle, Gaussian coupling, and small-probability asymptotics remain written arguments."
+}

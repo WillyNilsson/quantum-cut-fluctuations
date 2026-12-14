@@ -82,3 +82,133 @@ import NearMinimum
 #print axioms NearMinimum.erase_inter_principal
 #check NearMinimum.reconstruction_error
 #print axioms NearMinimum.reconstruction_error
+#check NearMinimum.CutFamily
+#print axioms NearMinimum.CutFamily
+#check NearMinimum.CutFamily.core
+#print axioms NearMinimum.CutFamily.core
+#check NearMinimum.CutFamily.envelope
+#print axioms NearMinimum.CutFamily.envelope
+#check NearMinimum.CutFamily.active
+#print axioms NearMinimum.CutFamily.active
+#check NearMinimum.CutFamily.pattern
+#print axioms NearMinimum.CutFamily.pattern
+#check NearMinimum.CutFamily.patterns
+#print axioms NearMinimum.CutFamily.patterns
+#check NearMinimum.CutFamily.Class
+#print axioms NearMinimum.CutFamily.Class
+#check NearMinimum.CutFamily.classOf
+#print axioms NearMinimum.CutFamily.classOf
+#check NearMinimum.CutFamily.idealOf
+#print axioms NearMinimum.CutFamily.idealOf
+#check NearMinimum.CutFamily.cutOf
+#print axioms NearMinimum.CutFamily.cutOf
+#check NearMinimum.CutFamily.mem_core
+#print axioms NearMinimum.CutFamily.mem_core
+#check NearMinimum.CutFamily.mem_pattern
+#print axioms NearMinimum.CutFamily.mem_pattern
+#check NearMinimum.CutFamily.mem_idealOf
+#print axioms NearMinimum.CutFamily.mem_idealOf
+#check NearMinimum.CutFamily.class_representative
+#print axioms NearMinimum.CutFamily.class_representative
+#check NearMinimum.CutFamily.class_nonempty
+#print axioms NearMinimum.CutFamily.class_nonempty
+#check NearMinimum.CutFamily.class_subset
+#print axioms NearMinimum.CutFamily.class_subset
+#check NearMinimum.CutFamily.classes_card_le
+#print axioms NearMinimum.CutFamily.classes_card_le
+#check NearMinimum.CutFamily.idealOf_lower
+#print axioms NearMinimum.CutFamily.idealOf_lower
+#check NearMinimum.CutFamily.core_subset
+#print axioms NearMinimum.CutFamily.core_subset
+#check NearMinimum.CutFamily.member_subset_envelope
+#print axioms NearMinimum.CutFamily.member_subset_envelope
+#check NearMinimum.CutFamily.mem_cutOf_active
+#print axioms NearMinimum.CutFamily.mem_cutOf_active
+#check NearMinimum.CutFamily.cutOf_idealOf
+#print axioms NearMinimum.CutFamily.cutOf_idealOf
+#check NearMinimum.CutFamily.meet_mem
+#print axioms NearMinimum.CutFamily.meet_mem
+#check NearMinimum.CutFamily.core_mem
+#print axioms NearMinimum.CutFamily.core_mem
+#check NearMinimum.CutFamily.principalCut
+#print axioms NearMinimum.CutFamily.principalCut
+#check NearMinimum.CutFamily.principalCut_mem
+#print axioms NearMinimum.CutFamily.principalCut_mem
+#check NearMinimum.CutFamily.principalCut_subset_cutOf
+#print axioms NearMinimum.CutFamily.principalCut_subset_cutOf
+#check NearMinimum.CutFamily.cutOf_eq_union_principal
+#print axioms NearMinimum.CutFamily.cutOf_eq_union_principal
+#check NearMinimum.CutFamily.core_union_mem
+#print axioms NearMinimum.CutFamily.core_union_mem
+#check NearMinimum.CutFamily.cutOf_mem
+#print axioms NearMinimum.CutFamily.cutOf_mem
+#check NearMinimum.CutFamily.idealOf_cutOf
+#print axioms NearMinimum.CutFamily.idealOf_cutOf
+#check NearMinimum.CutFamily.cutOf_inter
+#print axioms NearMinimum.CutFamily.cutOf_inter
+#check NearMinimum.CutFamily.cutOf_union
+#print axioms NearMinimum.CutFamily.cutOf_union
+#check NearMinimum.CutFamily.cutOf_empty
+#print axioms NearMinimum.CutFamily.cutOf_empty
+#check NearMinimum.CutFamily.idealOf_inter
+#print axioms NearMinimum.CutFamily.idealOf_inter
+#check NearMinimum.CutFamily.idealOf_union
+#print axioms NearMinimum.CutFamily.idealOf_union
+#check NearMinimum.CutFamily.idealOf_subset_iff
+#print axioms NearMinimum.CutFamily.idealOf_subset_iff
+#check NearMinimum.CutFamily.idealOrderIso
+#print axioms NearMinimum.CutFamily.idealOrderIso
+#check NearMinimum.CutFamily.finite_cut_compression
+#print axioms NearMinimum.CutFamily.finite_cut_compression
+#check NearMinimum.CutFamily.uniform_cut_compression
+#print axioms NearMinimum.CutFamily.uniform_cut_compression
+#check NearMinimum.generatedCutFamily
+#print axioms NearMinimum.generatedCutFamily
+#check NearMinimum.mem_generatedCutFamily
+#print axioms NearMinimum.mem_generatedCutFamily
+#check NearMinimum.generated_cut_compression
+#print axioms NearMinimum.generated_cut_compression
+#check NearMinimum.generated_exact_common_space
+#print axioms NearMinimum.generated_exact_common_space
+#check NearMinimum.baseline_submodular
+#print axioms NearMinimum.baseline_submodular
+#check NearMinimum.generated_near_minimum_bound
+#print axioms NearMinimum.generated_near_minimum_bound
+
+-- Finite four-cycle covariance and real minimax certificate.
+#check NearCut.CycleCertificate.incidence_gram
+#print axioms NearCut.CycleCertificate.incidence_gram
+#check NearCut.CycleCertificate.actual_cycle_incidence
+#print axioms NearCut.CycleCertificate.actual_cycle_incidence
+#check NearCut.CycleCertificate.every_lab_degree_two
+#print axioms NearCut.CycleCertificate.every_lab_degree_two
+#check NearCut.CycleCertificate.gram_inverse_left
+#print axioms NearCut.CycleCertificate.gram_inverse_left
+#check NearCut.CycleCertificate.gram_inverse_right
+#print axioms NearCut.CycleCertificate.gram_inverse_right
+#check NearCut.CycleCertificate.normal_numerator_norm
+#print axioms NearCut.CycleCertificate.normal_numerator_norm
+#check NearCut.CycleCertificate.normal_numerator_image
+#print axioms NearCut.CycleCertificate.normal_numerator_image
+#check NearCut.CycleCertificate.cut_sizes
+#print axioms NearCut.CycleCertificate.cut_sizes
+#check NearCut.CycleCertificate.crossing_defect
+#print axioms NearCut.CycleCertificate.crossing_defect
+#check NearCut.CycleCertificate.realImage_is_incidence
+#print axioms NearCut.CycleCertificate.realImage_is_incidence
+#check NearCut.CycleCertificate.inverse_norm_identity
+#print axioms NearCut.CycleCertificate.inverse_norm_identity
+#check NearCut.CycleCertificate.quadratic_box_bound
+#print axioms NearCut.CycleCertificate.quadratic_box_bound
+#check NearCut.CycleCertificate.uniform_error_lower_bound
+#print axioms NearCut.CycleCertificate.uniform_error_lower_bound
+#check NearCut.CycleCertificate.optimal_normal_unit
+#print axioms NearCut.CycleCertificate.optimal_normal_unit
+#check NearCut.CycleCertificate.optimal_normal_error
+#print axioms NearCut.CycleCertificate.optimal_normal_error
+#check NearCut.CycleCertificate.small_spectral_root
+#print axioms NearCut.CycleCertificate.small_spectral_root
+#check NearCut.CycleCertificate.large_spectral_root
+#print axioms NearCut.CycleCertificate.large_spectral_root
+#check NearCut.CycleCertificate.spectral_order
+#print axioms NearCut.CycleCertificate.spectral_order

@@ -3,6 +3,14 @@
     {
       "run": "verify.py",
       "timeout_seconds": 45
+    },
+    {
+      "run": "tools/check_five_pair.py",
+      "timeout_seconds": 45
+    },
+    {
+      "run": "tools/check_four_cycle.py",
+      "timeout_seconds": 45
     }
   ],
   "lean": [

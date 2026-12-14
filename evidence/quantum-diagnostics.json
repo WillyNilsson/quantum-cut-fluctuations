@@ -16,7 +16,7 @@
       "proved_error_bound": 0.0,
       "actual_normalized_covariance_tail": 0,
       "modular_defect_observed": 5.295014605665497e-21,
-      "modular_defect_bound": 0.028374554018954126
+      "modular_defect_bound": 0.016905571582635483
     },
     {
       "helpers": 2,
@@ -30,7 +30,7 @@
       "proved_error_bound": 0.0,
       "actual_normalized_covariance_tail": 0,
       "modular_defect_observed": 5.551115811365859e-17,
-      "modular_defect_bound": 0.1054587407709681
+      "modular_defect_bound": 0.06266192547500517
     },
     {
       "helpers": 2,
@@ -44,7 +44,7 @@
       "proved_error_bound": 0.0,
       "actual_normalized_covariance_tail": 0,
       "modular_defect_observed": 5.551117770103112e-17,
-      "modular_defect_bound": 0.43688700717794476
+      "modular_defect_bound": 0.25851282855987495
     },
     {
       "helpers": 2,
@@ -58,7 +58,7 @@
       "proved_error_bound": 0.0,
       "actual_normalized_covariance_tail": 0,
       "modular_defect_observed": 5.551893280104933e-17,
-      "modular_defect_bound": 1.5786890969810705
+      "modular_defect_bound": 0.9288072697024357
     },
     {
       "helpers": 2,
@@ -72,7 +72,7 @@
       "proved_error_bound": 0.0,
       "actual_normalized_covariance_tail": 0,
       "modular_defect_observed": 1.9963314126217286e-18,
-      "modular_defect_bound": 2.1104559815692703
+      "modular_defect_bound": 1.2395429231810513
     },
     {
       "helpers": 3,
@@ -83,10 +83,10 @@
       "membership_classes": 3,
       "epsilon": 6.068409641449332e-08,
       "maximum_reconstruction_error": 0.0020702244668231863,
-      "proved_error_bound": 0.07810584682656073,
+      "proved_error_bound": 0.045778147609834875,
       "actual_normalized_covariance_tail": 3.2570784002926994e-10,
       "modular_defect_observed": 0.0020702244668231863,
-      "modular_defect_bound": 0.039052923413280365
+      "modular_defect_bound": 0.022889073804917438
     },
     {
       "helpers": 3,
@@ -97,10 +97,10 @@
       "membership_classes": 3,
       "epsilon": 1.9318506550901894e-06,
       "maximum_reconstruction_error": 0.00982883124536433,
-      "proved_error_bound": 0.40343510089552637,
+      "proved_error_bound": 0.23486498990990404,
       "actual_normalized_covariance_tail": 1.4946891449850073e-08,
       "modular_defect_observed": 0.009828831245364331,
-      "modular_defect_bound": 0.20171755044776318
+      "modular_defect_bound": 0.11743249495495202
     },
     {
       "helpers": 3,
@@ -111,10 +111,10 @@
       "membership_classes": 3,
       "epsilon": 5.483125640128864e-05,
       "maximum_reconstruction_error": 0.04881208757846211,
-      "proved_error_bound": 1.9381976017653615,
+      "proved_error_bound": 1.117421126941316,
       "actual_normalized_covariance_tail": 3.9286772948032996e-07,
       "modular_defect_observed": 0.0488120875784621,
-      "modular_defect_bound": 0.9690988008826807
+      "modular_defect_bound": 0.558710563470658
     },
     {
       "helpers": 3,
@@ -125,10 +125,10 @@
       "membership_classes": 3,
       "epsilon": 0.00030775430559073494,
       "maximum_reconstruction_error": 0.10314592877890788,
-      "proved_error_bound": 4.3113365433317,
+      "proved_error_bound": 2.4679699686115883,
       "actual_normalized_covariance_tail": 2.6135438090569545e-06,
       "modular_defect_observed": 0.10314592877890788,
-      "modular_defect_bound": 2.15566827166585
+      "modular_defect_bound": 1.2339849843057942
     },
     {
       "helpers": 3,
@@ -139,10 +139,10 @@
       "membership_classes": 3,
       "epsilon": 0.00256459507977036,
       "maximum_reconstruction_error": 0.26702370320663105,
-      "proved_error_bound": 11.37176152129497,
+      "proved_error_bound": 6.431225326012031,
       "actual_normalized_covariance_tail": 5.258229245274268e-05,
       "modular_defect_observed": 0.26702370320663105,
-      "modular_defect_bound": 5.685880760647485
+      "modular_defect_bound": 3.2156126630060156
     },
     {
       "helpers": 4,
@@ -153,10 +153,10 @@
       "membership_classes": 4,
       "epsilon": 1.0558537324448278e-07,
       "maximum_reconstruction_error": 0.004134929531512406,
-      "proved_error_bound": 0.180706840437462,
+      "proved_error_bound": 0.10419936924907852,
       "actual_normalized_covariance_tail": 1.047683596283583e-07,
       "modular_defect_observed": 0.0029295995726094657,
-      "modular_defect_bound": 0.060235613479154
+      "modular_defect_bound": 0.034733123083026174
     },
     {
       "helpers": 4,
@@ -167,10 +167,10 @@
       "membership_classes": 4,
       "epsilon": 2.4790976097754106e-06,
       "maximum_reconstruction_error": 0.01859743717256733,
-      "proved_error_bound": 0.8101275824970624,
+      "proved_error_bound": 0.4629989404328381,
       "actual_normalized_covariance_tail": 1.5909868400293366e-06,
       "modular_defect_observed": 0.013287000429752685,
-      "modular_defect_bound": 0.2700425274990208
+      "modular_defect_bound": 0.15433298014427937
     },
     {
       "helpers": 4,
@@ -181,10 +181,10 @@
       "membership_classes": 4,
       "epsilon": 6.327090975579699e-05,
       "maximum_reconstruction_error": 0.07980862596631032,
-      "proved_error_bound": 3.722577886594835,
+      "proved_error_bound": 2.0996410428744054,
       "actual_normalized_covariance_tail": 3.949959212957494e-05,
       "modular_defect_observed": 0.05927018857383833,
-      "modular_defect_bound": 1.2408592955316118
+      "modular_defect_bound": 0.6998803476248018
     },
     {
       "helpers": 4,
@@ -195,10 +195,10 @@
       "membership_classes": 4,
       "epsilon": 0.0005520563432876101,
       "maximum_reconstruction_error": 0.21572408808870772,
-      "proved_error_bound": 10.199758636450936,
+      "proved_error_bound": 5.68030774152273,
       "actual_normalized_covariance_tail": 0.0003281563048950335,
       "modular_defect_observed": 0.1594728001316698,
-      "modular_defect_bound": 3.399919545483645
+      "modular_defect_bound": 1.8934359138409103
     },
     {
       "helpers": 4,
@@ -209,10 +209,10 @@
       "membership_classes": 4,
       "epsilon": 0.003867486004248155,
       "maximum_reconstruction_error": 0.49408982544934665,
-      "proved_error_bound": 24.951566865042615,
+      "proved_error_bound": 13.675243622039439,
       "actual_normalized_covariance_tail": 0.0016852006306323016,
       "modular_defect_observed": 0.3701107820648272,
-      "modular_defect_bound": 8.317188955014204
+      "modular_defect_bound": 4.558414540679813
     }
   ]
 }

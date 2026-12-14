@@ -1,5 +1,5 @@
 {
-  "scope": "Finite generated-family closure for a nonnegative submodular loss on a nonempty finite ground set; approximate vector valuation and a common finite-dimensional subspace on the lower sets of an already-given finite poset; exact rational nine-cut incidence Gram matrix, complete eigenbasis, and arithmetic spectral tail. The entropy baseline shift, empty-ground-set case, identification of a generated set lattice with ideals of its membership-class poset, quantum-state realization and logarithms, Yang bound, general real low-rank projection principle, Gaussian coupling, and small-probability asymptotics remain written arguments.",
+  "scope": "Finite near-minimum submodular closure from an attained minimum, including the baseline shift and empty ground set; an explicit order isomorphism between any nonempty binary-union/intersection-closed finite set family and ideals of its variable membership-class poset; direct approximate and exact common-space theorems for the actual generated set family with dimension at most helper count plus one; exact rational nine-cut incidence Gram matrix, complete eigenbasis, and arithmetic spectral tail. Quantum-state realization and logarithms, the analytic modular-vector bound, the general real covariance spectral-tail principle, Gaussian coupling, and small-probability asymptotics remain written arguments. The four-cycle extension also checks actual graph incidence, laboratory degree, Gram and inverse identities, the real 1/7 uniform-error lower bound and an attaining unit normal. Its characteristic polynomial and determinant values are exact Python checks; the quantum realization and ambient-subspace interpretation remain written.",
   "declarations": [
     {
       "name": "NearMinimum.Generated.separator",
@@ -164,6 +164,326 @@
     {
       "name": "NearMinimum.reconstruction_error",
       "file": "Proof/NearMinimum/Valuation.lean"
+    },
+    {
+      "name": "NearMinimum.CutFamily",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "structure"
+    },
+    {
+      "name": "NearMinimum.CutFamily.core",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearMinimum.CutFamily.envelope",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearMinimum.CutFamily.active",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearMinimum.CutFamily.pattern",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearMinimum.CutFamily.patterns",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearMinimum.CutFamily.Class",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "abbrev"
+    },
+    {
+      "name": "NearMinimum.CutFamily.classOf",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearMinimum.CutFamily.idealOf",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearMinimum.CutFamily.cutOf",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearMinimum.CutFamily.mem_core",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.mem_pattern",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.mem_idealOf",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.class_representative",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.class_nonempty",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.class_subset",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.classes_card_le",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.idealOf_lower",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.core_subset",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.member_subset_envelope",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.mem_cutOf_active",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.cutOf_idealOf",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.meet_mem",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.core_mem",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.principalCut",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearMinimum.CutFamily.principalCut_mem",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.principalCut_subset_cutOf",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.cutOf_eq_union_principal",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.core_union_mem",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.cutOf_mem",
+      "file": "Proof/NearMinimum/MembershipClasses.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.idealOf_cutOf",
+      "file": "Proof/NearMinimum/LatticeBridge.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.cutOf_inter",
+      "file": "Proof/NearMinimum/LatticeBridge.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.cutOf_union",
+      "file": "Proof/NearMinimum/LatticeBridge.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.cutOf_empty",
+      "file": "Proof/NearMinimum/LatticeBridge.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.idealOf_inter",
+      "file": "Proof/NearMinimum/LatticeBridge.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.idealOf_union",
+      "file": "Proof/NearMinimum/LatticeBridge.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.idealOf_subset_iff",
+      "file": "Proof/NearMinimum/LatticeBridge.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.idealOrderIso",
+      "file": "Proof/NearMinimum/LatticeBridge.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearMinimum.CutFamily.finite_cut_compression",
+      "file": "Proof/NearMinimum/GeneratedCompression.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.CutFamily.uniform_cut_compression",
+      "file": "Proof/NearMinimum/GeneratedCompression.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.generatedCutFamily",
+      "file": "Proof/NearMinimum/GeneratedCompression.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearMinimum.mem_generatedCutFamily",
+      "file": "Proof/NearMinimum/GeneratedCompression.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.generated_cut_compression",
+      "file": "Proof/NearMinimum/GeneratedCompression.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.generated_exact_common_space",
+      "file": "Proof/NearMinimum/GeneratedCompression.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.baseline_submodular",
+      "file": "Proof/NearMinimum/GeneratedCompression.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearMinimum.generated_near_minimum_bound",
+      "file": "Proof/NearMinimum/GeneratedCompression.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.incidence_gram",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.actual_cycle_incidence",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.every_lab_degree_two",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.gram_inverse_left",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.gram_inverse_right",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.normal_numerator_norm",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.normal_numerator_image",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.cut_sizes",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.crossing_defect",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.realImage_is_incidence",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.inverse_norm_identity",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.quadratic_box_bound",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.uniform_error_lower_bound",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.optimal_normal_unit",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.optimal_normal_error",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.small_spectral_root",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.large_spectral_root",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleCertificate.spectral_order",
+      "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
     }
   ]
 }

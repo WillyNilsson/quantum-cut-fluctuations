@@ -144,3 +144,226 @@ NearMinimum.reconstruction_error.{u_1, u_2} {α : Type u_1} {E : Type u_2} [Fint
   (hmod : ∀ (s t : Finset α), NearMinimum.Lower s → NearMinimum.Lower t → ‖v s + v t - v (s ∩ t) - v (s ∪ t)‖ ≤ η)
   (s : Finset α) (hs : NearMinimum.Lower s) : ‖v s - NearMinimum.reconstruction v s‖ ≤ ↑(s.card - 1) * η
 'NearMinimum.reconstruction_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.{u_1} (α : Type u_1) [Fintype α] [DecidableEq α] : Type u_1
+'NearMinimum.CutFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.core.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α) : Finset α
+'NearMinimum.CutFamily.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.envelope.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α) : Finset α
+'NearMinimum.CutFamily.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.active.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α) : Finset α
+'NearMinimum.CutFamily.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.pattern.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α) (x : α) :
+  Finset (Finset α)
+'NearMinimum.CutFamily.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.patterns.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α) :
+  Finset (Finset (Finset α))
+'NearMinimum.CutFamily.patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.Class.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α) : Type u_1
+'NearMinimum.CutFamily.Class' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.classOf.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α) (x : α)
+  (hx : x ∈ L.active) : L.Class
+'NearMinimum.CutFamily.classOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.idealOf.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  (s : Finset α) : Finset L.Class
+'NearMinimum.CutFamily.idealOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.cutOf.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  (J : Finset L.Class) : Finset α
+'NearMinimum.CutFamily.cutOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.mem_core.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α) (x : α) :
+  x ∈ L.core ↔ ∀ s ∈ L.carrier, x ∈ s
+'NearMinimum.CutFamily.mem_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.mem_pattern.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α) (x : α)
+  (s : Finset α) : s ∈ L.pattern x ↔ s ∈ L.carrier ∧ x ∈ s
+'NearMinimum.CutFamily.mem_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.mem_idealOf.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  (s : Finset α) (p : L.Class) : p ∈ L.idealOf s ↔ s ∈ ↑p
+'NearMinimum.CutFamily.mem_idealOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.class_representative.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
+  (L : NearMinimum.CutFamily α) (p : L.Class) : ∃ x ∈ L.active, L.pattern x = ↑p
+'NearMinimum.CutFamily.class_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.class_nonempty.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  (p : L.Class) : (↑p).Nonempty
+'NearMinimum.CutFamily.class_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.class_subset.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  (p : L.Class) : ↑p ⊆ L.carrier
+'NearMinimum.CutFamily.class_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.classes_card_le.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α) :
+  Fintype.card L.Class ≤ Fintype.card α
+'NearMinimum.CutFamily.classes_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.idealOf_lower.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  (s : Finset α) : NearMinimum.Lower (L.idealOf s)
+'NearMinimum.CutFamily.idealOf_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.core_subset.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  {s : Finset α} (hs : s ∈ L.carrier) : L.core ⊆ s
+'NearMinimum.CutFamily.core_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.member_subset_envelope.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
+  (L : NearMinimum.CutFamily α) {s : Finset α} (hs : s ∈ L.carrier) : s ⊆ L.envelope
+'NearMinimum.CutFamily.member_subset_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.mem_cutOf_active.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  (J : Finset L.Class) (x : α) (hx : x ∈ L.active) : x ∈ L.cutOf J ↔ L.classOf x hx ∈ J
+'NearMinimum.CutFamily.mem_cutOf_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.cutOf_idealOf.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  {s : Finset α} (hs : s ∈ L.carrier) : L.cutOf (L.idealOf s) = s
+'NearMinimum.CutFamily.cutOf_idealOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.meet_mem.{u_1, u_2} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  {ι : Type u_2} [DecidableEq ι] (I : Finset ι) (hI : I.Nonempty) (g : ι → Finset α) (hg : ∀ i ∈ I, g i ∈ L.carrier) :
+  NearMinimum.meetFamily I g ∈ L.carrier
+'NearMinimum.CutFamily.meet_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.core_mem.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α) :
+  L.core ∈ L.carrier
+'NearMinimum.CutFamily.core_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.principalCut.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  (p : L.Class) : Finset α
+'NearMinimum.CutFamily.principalCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.principalCut_mem.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  (p : L.Class) : L.principalCut p ∈ L.carrier
+'NearMinimum.CutFamily.principalCut_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.principalCut_subset_cutOf.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
+  (L : NearMinimum.CutFamily α) (J : Finset L.Class) (hJ : NearMinimum.Lower J) (p : L.Class) (hp : p ∈ J) :
+  L.principalCut p ⊆ L.cutOf J
+'NearMinimum.CutFamily.principalCut_subset_cutOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.cutOf_eq_union_principal.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
+  (L : NearMinimum.CutFamily α) (J : Finset L.Class) (hJ : NearMinimum.Lower J) :
+  L.cutOf J = L.core ∪ J.biUnion L.principalCut
+'NearMinimum.CutFamily.cutOf_eq_union_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.core_union_mem.{u_1, u_2} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  {ι : Type u_2} [DecidableEq ι] (J : Finset ι) (g : ι → Finset α) (hg : ∀ p ∈ J, g p ∈ L.carrier) :
+  L.core ∪ J.biUnion g ∈ L.carrier
+'NearMinimum.CutFamily.core_union_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.cutOf_mem.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  (J : Finset L.Class) (hJ : NearMinimum.Lower J) : L.cutOf J ∈ L.carrier
+'NearMinimum.CutFamily.cutOf_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.idealOf_cutOf.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  (J : Finset L.Class) (hJ : NearMinimum.Lower J) : L.idealOf (L.cutOf J) = J
+'NearMinimum.CutFamily.idealOf_cutOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.cutOf_inter.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  (J K : Finset L.Class) : L.cutOf (J ∩ K) = L.cutOf J ∩ L.cutOf K
+'NearMinimum.CutFamily.cutOf_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.cutOf_union.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  (J K : Finset L.Class) : L.cutOf (J ∪ K) = L.cutOf J ∪ L.cutOf K
+'NearMinimum.CutFamily.cutOf_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.cutOf_empty.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α) :
+  L.cutOf ∅ = L.core
+'NearMinimum.CutFamily.cutOf_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.idealOf_inter.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  {s t : Finset α} (hs : s ∈ L.carrier) (ht : t ∈ L.carrier) : L.idealOf (s ∩ t) = L.idealOf s ∩ L.idealOf t
+'NearMinimum.CutFamily.idealOf_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.idealOf_union.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  {s t : Finset α} (hs : s ∈ L.carrier) (ht : t ∈ L.carrier) : L.idealOf (s ∪ t) = L.idealOf s ∪ L.idealOf t
+'NearMinimum.CutFamily.idealOf_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.idealOf_subset_iff.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α)
+  {s t : Finset α} (hs : s ∈ L.carrier) (ht : t ∈ L.carrier) : L.idealOf s ⊆ L.idealOf t ↔ s ⊆ t
+'NearMinimum.CutFamily.idealOf_subset_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.idealOrderIso.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (L : NearMinimum.CutFamily α) :
+  ↥L.carrier ≃o { J // NearMinimum.Lower J }
+'NearMinimum.CutFamily.idealOrderIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.finite_cut_compression.{u_1, u_2} {α : Type u_1} [Fintype α] [DecidableEq α]
+  (L : NearMinimum.CutFamily α) {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] (v : Finset α → E) (η : ℝ)
+  (hη : 0 ≤ η) (hmod : ∀ s ∈ L.carrier, ∀ t ∈ L.carrier, ‖v s + v t - v (s ∩ t) - v (s ∪ t)‖ ≤ η) :
+  ∃ V,
+    Module.Finite ℝ ↥V ∧
+      Module.finrank ℝ ↥V ≤ Fintype.card L.Class + 1 ∧
+        ∀ s ∈ L.carrier, ∃ w ∈ V, ‖v s - w‖ ≤ ↑((L.idealOf s).card - 1) * η
+'NearMinimum.CutFamily.finite_cut_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.CutFamily.uniform_cut_compression.{u_1, u_2} {α : Type u_1} [Fintype α] [DecidableEq α]
+  (L : NearMinimum.CutFamily α) {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] (v : Finset α → E) (η : ℝ)
+  (hη : 0 ≤ η) (hmod : ∀ s ∈ L.carrier, ∀ t ∈ L.carrier, ‖v s + v t - v (s ∩ t) - v (s ∪ t)‖ ≤ η) :
+  ∃ V,
+    Module.Finite ℝ ↥V ∧
+      Module.finrank ℝ ↥V ≤ Fintype.card α + 1 ∧ ∀ s ∈ L.carrier, ∃ w ∈ V, ‖v s - w‖ ≤ ↑(Fintype.card α - 1) * η
+'NearMinimum.CutFamily.uniform_cut_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.generatedCutFamily.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (F : Finset (Finset α))
+  (hF : F.Nonempty) : NearMinimum.CutFamily α
+'NearMinimum.generatedCutFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.mem_generatedCutFamily.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (F : Finset (Finset α))
+  (hF : F.Nonempty) (s : Finset α) : s ∈ (NearMinimum.generatedCutFamily F hF).carrier ↔ NearMinimum.Generated F s
+'NearMinimum.mem_generatedCutFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.generated_cut_compression.{u_1, u_2} {α : Type u_1} [Fintype α] [DecidableEq α] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] (F : Finset (Finset α)) (hF : F.Nonempty) (v : Finset α → E) (η : ℝ)
+  (hη : 0 ≤ η)
+  (hmod :
+    ∀ (s t : Finset α),
+      NearMinimum.Generated F s → NearMinimum.Generated F t → ‖v s + v t - v (s ∩ t) - v (s ∪ t)‖ ≤ η) :
+  ∃ V,
+    Module.Finite ℝ ↥V ∧
+      Module.finrank ℝ ↥V ≤ Fintype.card α + 1 ∧
+        ∀ (s : Finset α), NearMinimum.Generated F s → ∃ w ∈ V, ‖v s - w‖ ≤ ↑(Fintype.card α - 1) * η
+'NearMinimum.generated_cut_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.generated_exact_common_space.{u_1, u_2} {α : Type u_1} [Fintype α] [DecidableEq α] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] (F : Finset (Finset α)) (hF : F.Nonempty) (v : Finset α → E)
+  (hmod :
+    ∀ (s t : Finset α), NearMinimum.Generated F s → NearMinimum.Generated F t → v s + v t = v (s ∩ t) + v (s ∪ t)) :
+  ∃ V,
+    Module.Finite ℝ ↥V ∧
+      Module.finrank ℝ ↥V ≤ Fintype.card α + 1 ∧ ∀ (s : Finset α), NearMinimum.Generated F s → v s ∈ V
+'NearMinimum.generated_exact_common_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.baseline_submodular.{u_1} {α : Type u_1} [DecidableEq α] (f : Finset α → ℝ) (H : ℝ)
+  (hsub : ∀ (s t : Finset α), f (s ∪ t) + f (s ∩ t) ≤ f s + f t) (s t : Finset α) :
+  f (s ∪ t) - H + (f (s ∩ t) - H) ≤ f s - H + (f t - H)
+'NearMinimum.baseline_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMinimum.generated_near_minimum_bound.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {F : Finset (Finset α)}
+  {s : Finset α} (hs : NearMinimum.Generated F s) (f : Finset α → ℝ) (H ε : ℝ) (hε : 0 ≤ ε)
+  (hmin : ∀ (t : Finset α), H ≤ f t) (hattained : ∃ t, f t = H)
+  (hsub : ∀ (u v : Finset α), f (u ∪ v) + f (u ∩ v) ≤ f u + f v) (hF : ∀ t ∈ F, f t ≤ H + ε) :
+  f s ≤ H + ↑(NearMinimum.closureConstant (Fintype.card α)) * ε
+'NearMinimum.generated_near_minimum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.incidence_gram :
+  NearCut.CycleCertificate.incidence * NearCut.CycleCertificate.incidence.transpose = NearCut.CycleCertificate.gram
+'NearCut.CycleCertificate.incidence_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.actual_cycle_incidence :
+  NearCut.CycleCertificate.incidence = fun i j =>
+    if
+        NearCut.CycleCertificate.cutSide i (NearCut.CycleCertificate.edgeSource j) ≠
+          NearCut.CycleCertificate.cutSide i (NearCut.CycleCertificate.edgeTarget j) then
+      1
+    else 0
+'NearCut.CycleCertificate.actual_cycle_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.every_lab_degree_two (i : NearCut.CycleCertificate.Idx) :
+  {j | NearCut.CycleCertificate.edgeSource j = i ∨ NearCut.CycleCertificate.edgeTarget j = i}.card = 2
+'NearCut.CycleCertificate.every_lab_degree_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.gram_inverse_left : NearCut.CycleCertificate.inverseGram * NearCut.CycleCertificate.gram = 1
+'NearCut.CycleCertificate.gram_inverse_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.gram_inverse_right : NearCut.CycleCertificate.gram * NearCut.CycleCertificate.inverseGram = 1
+'NearCut.CycleCertificate.gram_inverse_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.normal_numerator_norm : ∑ i, NearCut.CycleCertificate.normalNumerator i ^ 2 = 7
+'NearCut.CycleCertificate.normal_numerator_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.normal_numerator_image :
+  NearCut.CycleCertificate.incidence.mulVec NearCut.CycleCertificate.normalNumerator = ![-1, 1, -1, -1]
+'NearCut.CycleCertificate.normal_numerator_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.cut_sizes : (fun i => ∑ j, NearCut.CycleCertificate.incidence i j) = ![2, 4, 2, 2]
+'NearCut.CycleCertificate.cut_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.crossing_defect :
+  (fun j =>
+      NearCut.CycleCertificate.incidence 1 j + NearCut.CycleCertificate.incidence 2 j -
+          NearCut.CycleCertificate.incidence 0 j -
+        NearCut.CycleCertificate.incidence 3 j) =
+    ![0, 2, 0, 0]
+'NearCut.CycleCertificate.crossing_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.realImage_is_incidence (n : NearCut.CycleCertificate.Idx → ℝ) :
+  NearCut.CycleCertificate.realImage n = (NearCut.CycleCertificate.incidence.map fun q => ↑q).mulVec n
+'NearCut.CycleCertificate.realImage_is_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.inverse_norm_identity (n : NearCut.CycleCertificate.Idx → ℝ) :
+  ∑ i, n i ^ 2 =
+    ∑ i, NearCut.CycleCertificate.realImage n i ^ 2 -
+      NearCut.CycleCertificate.realImage n 1 *
+        (NearCut.CycleCertificate.realImage n 0 + NearCut.CycleCertificate.realImage n 2 +
+          NearCut.CycleCertificate.realImage n 3)
+'NearCut.CycleCertificate.inverse_norm_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.quadratic_box_bound (y₀ y₁ y₂ y₃ R : ℝ) (h₀ : y₀ ^ 2 ≤ R) (h₁ : y₁ ^ 2 ≤ R) (h₂ : y₂ ^ 2 ≤ R)
+  (h₃ : y₃ ^ 2 ≤ R) : y₀ ^ 2 + y₁ ^ 2 + y₂ ^ 2 + y₃ ^ 2 - y₁ * (y₀ + y₂ + y₃) ≤ 7 * R
+'NearCut.CycleCertificate.quadratic_box_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.uniform_error_lower_bound (n : NearCut.CycleCertificate.Idx → ℝ) (R : ℝ)
+  (hn : ∑ i, n i ^ 2 = 1) (hR : ∀ (i : NearCut.CycleCertificate.Idx), NearCut.CycleCertificate.realImage n i ^ 2 ≤ R) :
+  1 / 7 ≤ R
+'NearCut.CycleCertificate.uniform_error_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.optimal_normal_unit : ∑ i, NearCut.CycleCertificate.optimalNormal i ^ 2 = 1
+'NearCut.CycleCertificate.optimal_normal_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.optimal_normal_error (i : NearCut.CycleCertificate.Idx) :
+  NearCut.CycleCertificate.realImage NearCut.CycleCertificate.optimalNormal i ^ 2 = 1 / 7
+'NearCut.CycleCertificate.optimal_normal_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.small_spectral_root : (4 - 2 * √3) ^ 2 - 8 * (4 - 2 * √3) + 4 = 0
+'NearCut.CycleCertificate.small_spectral_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.large_spectral_root : (4 + 2 * √3) ^ 2 - 8 * (4 + 2 * √3) + 4 = 0
+'NearCut.CycleCertificate.large_spectral_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleCertificate.spectral_order : 0 < 4 - 2 * √3 ∧ 4 - 2 * √3 < 1 ∧ 1 < 4 + 2 * √3
+'NearCut.CycleCertificate.spectral_order' depends on axioms: [propext, Classical.choice, Quot.sound]
