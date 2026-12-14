@@ -1,0 +1,116 @@
+{
+  "checked_at_utc": "2026-12-14T02:24:59.732387+00:00",
+  "version": 4,
+  "paper_pages": 42,
+  "source_sha256": {
+    "manuscript.tex": "3e2d06dc5f451362b0ad42260580c3648bbadb5fc74d224047c98de943d4b33d",
+    "extensions/entropy-rigidity.tex": "ca6e1b272ac36ca7408f34f3ba6402a0a655a4e8dc14c21f93e4c0a61f7c417c",
+    "extensions/averaged-entropy-compression.tex": "375f257844a9c8fcbfddf1a405f025756301d1724c6dcc9c4efcfed317d697cb",
+    "extensions/graph-covariance.tex": "a60d8c07ff50971d34d00760e1ef5f30a4acf6fe9e298609e47e0df6a6e80e5d",
+    "extensions/sharp-averaged-compression.tex": "6478725d83155677dcd492011f63148530b00929e43b88d656f9c885f8da3efa",
+    "extensions/four-helper-certificate.tex": "18cfee634be8e9bab8f181cc1184965c888c396150269632d3d795a07d184baa",
+    "extensions/two-helper-sharp.tex": "6cc5216eeb6199ebd6d4845ed26d08ab4d53f4914d78eccec2dafb512ae1fa18",
+    "extensions/two-helper-cycle.tex": "478e06c682e97b8c6159ca68befea835b3f8ed2b6346491b5c69ae6cc8217c32",
+    "extensions/four-helper-certificate-appendix.tex": "c7e64e7ad0fc22e01680beb78ceff2cad0f83a0ea85044a9d8fc6bffd78200ea",
+    "references.bib": "9d258565dbfd0a0d4f9c70fbd5e15940d3ddacdfeb88bd2ba50af8f6fdba1a35",
+    "README.md": "0b4c8f3450b51fe72bfa466bacc201ef79b31648fad902f9817267118524b1a8",
+    "COMPLETION.md": "0e4836212559207fa8565b04108d64eec354700d047c4556ab7b832b1ed01cc2",
+    "PRIOR_ART.md": "45c203c176b3831c75ff57f2d2d1fb81d0957c92e45a12af9c24f33dc019f79a",
+    "ROUND4_DISCOVERY.md": "5c8f1fb643dee8f5a88c39fc6dc55f96e0c82a95afbb96533d2bf71b542d7f19",
+    "paper.pdf": "8c54ca45a1ea3e354108a9bd303d32496a36f8a3723d5f177f6ecb059f46b0d7",
+    "tools/check_three_helper_half.py": "31105f667cffeb5a5a908211e352e5164e645196bdd82e18c141ad117ef58559",
+    "tools/check_four_helper_certificate.py": "cd54c6f092e5dc4aa760dbabc55e6c43a56173e2f82dd9535839a46b07678156",
+    "tools/check_markov_rays.py": "5c28b8ec9000b0b38d440097dbb38bc92a71009930a0dc135ee33c61b458399f",
+    "tools/check_pure_helper_half.py": "f6332f684e5695e61bec575a433d68dc2094c2d4667a822c81397d1b860f9ecd"
+  },
+  "source_review_scope": "Separate internal AI mathematical and editorial reviews; no external human review claimed.",
+  "reviews": {
+    "evidence/round4-documentation-review.md": "260255100c2cbcacf7c7d8bf9b378923ca0656a05e9cbdc3fd7e3dfdccae316e",
+    "evidence/round4-final-integration-review.md": "e46d362a755a50e8db3f595259ccd96b5d2f1a14dfbd5d446ee666921cb7ce2a",
+    "evidence/round4-fixed-markov-review.md": "45d1928969989a4d73660691226fa37235d6f13a6fced64ffcd7c290b4e71383",
+    "evidence/round4-four-helper-independent-review.md": "f2cc94c829c7edb8956fc2539f9565620671f25997356a12f51115c616d86341",
+    "evidence/round4-pure-helper-independent-review.md": "ef6db055f14fb61be7d61914fddcef4f352909f27f11dc432b525f62ac32b774",
+    "evidence/round4-sector-and-asymptotic-review.md": "c13c4ae19407204302be1eb0e8b0764c61bdde1602bfa1edda9090f85a7322ef"
+  },
+  "post_review_edit": "evidence/round4-editorial-correction.json",
+  "cross_references": {
+    "unique_labels": 118,
+    "reference_uses": 131,
+    "bibliography_keys": 20,
+    "undefined_labels": [],
+    "undefined_citation_keys": [],
+    "duplicate_labels": []
+  },
+  "new_computational_checks": [
+    {
+      "command": [
+        "python3",
+        "tools/check_three_helper_half.py"
+      ],
+      "exit_code": 0,
+      "script_sha256": "31105f667cffeb5a5a908211e352e5164e645196bdd82e18c141ad117ef58559",
+      "evidence": "evidence/three-helper-half-diagnostics.json",
+      "evidence_sha256": "4cc7291808294be0411b41a22aa10bb12bc32fa80d7f4d23e54294f2b0f94c20"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/check_four_helper_certificate.py"
+      ],
+      "exit_code": 0,
+      "script_sha256": "cd54c6f092e5dc4aa760dbabc55e6c43a56173e2f82dd9535839a46b07678156",
+      "evidence": "evidence/four-helper-certificate.json",
+      "evidence_sha256": "982541abf4e135abeec4f93ac2fa6d9b02d33ba3499657a80b51c357cda4ea5d"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/check_markov_rays.py"
+      ],
+      "exit_code": 0,
+      "script_sha256": "5c28b8ec9000b0b38d440097dbb38bc92a71009930a0dc135ee33c61b458399f",
+      "evidence": "evidence/markov-ray-diagnostics.json",
+      "evidence_sha256": "40b489d00e9007a2e595d6033dcda50d6157929d85dbd5836970bf4ed741e4c6"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/check_pure_helper_half.py"
+      ],
+      "exit_code": 0,
+      "script_sha256": "f6332f684e5695e61bec575a433d68dc2094c2d4667a822c81397d1b860f9ecd",
+      "evidence": "evidence/pure-helper-half-diagnostics.json",
+      "evidence_sha256": "9a9e83f3c87fcbec15d386177885d91c6379fc31b7e2db2ab07ea3ab5bf7bf48"
+    }
+  ],
+  "counts": {
+    "three_helper_actual_states": 19,
+    "three_helper_finite_delta_checks": 95,
+    "four_helper_incomparable_pairs": 55,
+    "four_helper_symmetry_orbits": 5,
+    "markov_background_families": 5,
+    "pure_helper_cases": 22,
+    "pure_helper_count_range": [
+      2,
+      6
+    ]
+  },
+  "formal_verification": {
+    "existing_receipt": "evidence/receipt.json",
+    "registered_declarations": 149,
+    "theorems": 123,
+    "other_authored_declarations": 26,
+    "identical_recorded_source_inputs": 18,
+    "identical_recorded_logs": 3,
+    "previous_fresh_kernel_seconds": 346.593,
+    "new_lean_execution": false,
+    "new_analytic_results_lean_formalized": false
+  },
+  "pdf_build": "evidence/pdf-build.json",
+  "remaining_open_problem": "Universal coefficient 1/2 for arbitrary fixed-dimensional networks with four or more helpers beyond the proved classes. Four-helper C4 is method-optimal, not a quantum counterexample.",
+  "publication": {
+    "authorized_destination": "https://github.com/WillyNilsson/quantum-cut-fluctuations",
+    "observed_parent_commit": "b12df9615aa1b8c109e26c06d1de78c9a3ac5876",
+    "certxiv": "Paused at user direction."
+  }
+}

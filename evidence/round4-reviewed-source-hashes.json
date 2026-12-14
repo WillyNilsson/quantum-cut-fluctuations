@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "reviewer": "adversarial_prior_art",
+  "source_root": "/workspace/scratch/3520428646cc/quantum-cut-fluctuations",
+  "source_hashes": {
+    "manuscript.tex": "3e2d06dc5f451362b0ad42260580c3648bbadb5fc74d224047c98de943d4b33d",
+    "extensions/sharp-averaged-compression.tex": "027f33e196ae0abe2805824fdb7f456a47925dab75dc4b5a59d49679183cf9a6",
+    "extensions/four-helper-certificate.tex": "18cfee634be8e9bab8f181cc1184965c888c396150269632d3d795a07d184baa",
+    "extensions/four-helper-certificate-appendix.tex": "c7e64e7ad0fc22e01680beb78ceff2cad0f83a0ea85044a9d8fc6bffd78200ea",
+    "extensions/entropy-rigidity.tex": "ca6e1b272ac36ca7408f34f3ba6402a0a655a4e8dc14c21f93e4c0a61f7c417c",
+    "extensions/averaged-entropy-compression.tex": "375f257844a9c8fcbfddf1a405f025756301d1724c6dcc9c4efcfed317d697cb",
+    "extensions/graph-covariance.tex": "a60d8c07ff50971d34d00760e1ef5f30a4acf6fe9e298609e47e0df6a6e80e5d",
+    "tools/check_four_helper_certificate.py": "cd54c6f092e5dc4aa760dbabc55e6c43a56173e2f82dd9535839a46b07678156"
+  },
+  "three_helper_wording_clarified": false,
+  "exact_checker_passed": true,
+  "root_files_mutated_by_reviewer": false,
+  "review_file": "FINAL_INTEGRATION_REVIEW.md"
+}

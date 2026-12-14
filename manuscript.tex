@@ -52,7 +52,15 @@ beyond $h+1$ directions is at most
 $(3/2+o_d(1))D\log(1/D)$, with an explicit finite-defect bound and
 no additional helper-count factor. This allows arbitrary modular
 entropy trends; pair networks force a leading coefficient at least
-$1/2$. Cuts within $\eps$ of the minimum also admit a uniform
+$1/2$. We prove the matching universal coefficient for two and three
+helpers, and a coefficient $(261-12\sqrt{13})/433$ for four helpers.
+For every exact equality background, a sharp operator inequality
+controls regular support openings, including noncommuting supports
+and coherent classical-sector perturbations. For pure helper resources
+of arbitrary fixed size, a closest-product argument proves the
+uniform bound $R_2\le(D/2)[\log(1/D)+\log\log(1/D)]+O(D)$;
+both logarithmic coefficients are sharp. Its extremal leading
+excitations involve pairs of helpers. Cuts within $\eps$ of the minimum also admit a uniform
 approximation with squared error $O_{h,d}(\eps\log(1/\eps))$.
 For two helpers we determine
 the optimal universal leading constant $1/4$, attained by a five-pair
@@ -127,6 +135,21 @@ methods also control higher Fourier levels in scalar correlation
 inequalities \cite{changchen}. Here the approximated object is the
 Hilbert-space-valued field of centered entropy gradients, and its error
 is controlled by a small averaged quantum information deficit.
+
+Section~\ref{sec:sharp-averaged} closes the leading-coefficient question
+for two and three helpers and for two broader classes at arbitrary
+fixed helper count. A projection-valued self-bounding argument, informed
+by the established scalar theory \cite{vondrak2010}, handles the support
+geometry of every exact quantum Markov background. The required star
+decomposition is the theorem of Poulin and Hastings \cite{poulinhastings},
+based on the equality structure of Hayden, Jozsa, Petz and Winter
+\cite{hjpw}. A separate closest-product argument, using the established
+stationarity construction \cite{carterethiguchisudbery}, gives a uniform
+two-term bound for pure helper resources and identifies pairwise
+excitation support as the extremal mechanism. These results concern
+the joint field across cuts. Entanglement fluctuations and their large
+relative size near separability were already studied in
+\cite{feldmanyurishchev}.
 
 All logarithms in the paper are natural.
 
@@ -506,6 +529,10 @@ logarithmically slow. The curves use the analytic formulas in the text.}
 
 \input{extensions/graph-covariance.tex}
 
+\input{extensions/sharp-averaged-compression.tex}
+
+\input{extensions/four-helper-certificate.tex}
+
 \section{Sharp two-helper networks}\label{sec:two-helper}
 
 \input{extensions/two-helper-sharp.tex}
@@ -660,12 +687,22 @@ For the full cut cube, Theorem~\ref{thm:averaged-compression} uses
 the weaker averaged-deficit hypothesis and removes an additional
 helper-count factor from the mean squared error estimate. The dimension
 term remains, and can itself grow with the number of helpers. The optimal
-universal coefficient relative to $D\log(1/D)$ lies between $1/2$
-and $3/2$. Proposition~\ref{prop:graph-spectrum} attains the lower
+universal coefficient relative to $D\log(1/D)$ is $1/2$ for two and
+three helpers. The four-helper coefficient is at most
+$(261-12\sqrt{13})/433$, approximately $0.502849$, and cannot be less
+than $1/2$. For arbitrary helper count the general upper coefficient
+remains $3/2$. Proposition~\ref{prop:graph-spectrum} attains the lower
 coefficient for every fixed nonempty helper graph and gives the exact
-normalized covariance spectrum. A universal upper coefficient $1/2$
-would settle the constant question. A quantum family exceeding $1/2$
-would refute that candidate and give a stronger lower bound.
+normalized covariance spectrum. Theorem~\ref{thm:regular-opening-half}
+proves the matching half coefficient at every fixed equality background
+along a regular path with positive first support deficit.
+Theorem~\ref{thm:pure-helper-half} is uniform over all pure helper
+resources and additionally determines the sharp logarithmic correction.
+The general case of four or more helpers remains open, especially
+zero-deficit tangents and simultaneously collapsing background spectra
+outside these proved classes. The four-helper certificate identifies a
+strict limitation of the stated positive-uncrossing frame method;
+it is not a quantum counterexample.
 
 The result isolates a quantitative mechanism. Near-minimum cut
 entropies control conditional-mutual-information defects on a larger
@@ -675,7 +712,11 @@ stable even though exact covariance rank can increase immediately.
 For the averaged theorem, one scalar conditional-information average
 controls the mean uncrossing defect, and Walsh coercivity transfers it
 to the entire fluctuation field without requiring the cut means to be
-nearly equal.
+nearly equal. At an equality state the new support operators obey a
+two-sided self-bounding estimate. Their Fourier energy shows why
+quadratic interactions can attain the maximal leakage, while higher
+interaction orders pay a larger entropy cost. The pure-helper theorem
+makes this statement uniform through a closest-product coordinate choice.
 
 Extending this statement to an operational approximation uniform in
 state, block length and helper count requires separate work on
@@ -684,6 +725,8 @@ paper proves the finite-state covariance statement and the Gaussian
 proxy bounds under their displayed hypotheses.
 
 \appendix
+
+\input{extensions/four-helper-certificate-appendix.tex}
 \section{Formalization and reproducibility scope}\label{sec:formal}
 
 The companion Lean development contains eleven implementation components
@@ -753,7 +796,8 @@ The finite representation, baseline shift and zero-helper bridges are
 now included in Lean. The general entropy-inequality fluctuation theorem,
 channel and mixed-state analysis, matrix differentiation, regularization,
 Glaeser descent, sign-sensitive asymptotics, the averaged conditional-information
-theorem and its Walsh coercivity lemma, the general Hilbert-space
+theorem and its Walsh coercivity lemma, all sharp averaged-compression
+and support-opening theorems, the general Hilbert-space
 Gram-tail argument, the five-pair parameterized minimax formula, and
 Gaussian coupling retain written-proof scope. The four-cycle ambient
 minimax interpretation is now formalized, including the zero-variance endpoint.
@@ -780,6 +824,14 @@ mixed states, including exact-zero products and noncommuting perturbations,
 and regenerates Figure~\ref{fig:averaged-compression}.
 The independent \texttt{tools/check\_uncrossing.py} checks the full
 Walsh quadratic form through eight helpers at two coupling parameters.
+The exact face identities in \texttt{tools/check\_three\_helper\_half.py}
+and the algebraic primal/dual certificate in
+\texttt{tools/check\_four\_helper\_certificate.py} are checked with SymPy.
+The former also checks 19 actual quantum states at five smoothing values.
+Direct Schmidt-matrix diagnostics in \texttt{tools/check\_markov\_rays.py}
+cover coherent cross-sector perturbations, unused terminal supports and
+a quantum product star, recording the Walsh error and optimal covariance
+tail separately. These new checks do not expand the Lean registry.
 These computations are error detectors
 supplementary to the proofs.
 
@@ -881,6 +933,37 @@ F. Chang and Y. Chen,
 submodular functions on the hypercube}, Journal of Combinatorial
 Theory, Series A \textbf{225} (2027), 106243, available online.
 \href{https://doi.org/10.1016/j.jcta.2026.106243}{doi:10.1016/j.jcta.2026.106243}.
+
+\bibitem{poulinhastings}
+D. Poulin and M. B. Hastings,
+\emph{Markov entropy decomposition: a variational dual for quantum belief propagation},
+Physical Review Letters \textbf{106} (2011), 080403.
+\href{https://doi.org/10.1103/PhysRevLett.106.080403}{doi:10.1103/PhysRevLett.106.080403}.
+\href{https://arxiv.org/abs/1012.2050}{arXiv:1012.2050}, Appendix A, Theorem 2.
+
+\bibitem{hjpw}
+P. Hayden, R. Jozsa, D. Petz and A. Winter,
+\emph{Structure of states which satisfy strong subadditivity of quantum entropy with equality},
+Communications in Mathematical Physics \textbf{246} (2004), 359--374.
+\href{https://arxiv.org/abs/quant-ph/0304007}{arXiv:quant-ph/0304007}, Theorem 6.
+
+\bibitem{vondrak2010}
+J. Vondr\'ak, \emph{A note on concentration of submodular functions},
+2010, \href{https://arxiv.org/abs/1005.2791}{arXiv:1005.2791}, Lemma 2.4.
+
+\bibitem{carterethiguchisudbery}
+H. A. Carteret, A. Higuchi and A. Sudbery,
+\emph{Multipartite generalisation of the Schmidt decomposition},
+Journal of Mathematical Physics \textbf{41} (2000), 7932--7939.
+\href{https://doi.org/10.1063/1.1319516}{doi:10.1063/1.1319516}.
+\href{https://arxiv.org/abs/quant-ph/0006125}{arXiv:quant-ph/0006125}.
+
+\bibitem{feldmanyurishchev}
+E. B. Fel'dman and M. A. Yurishchev,
+\emph{Fluctuations of Quantum Entanglement},
+JETP Letters \textbf{90} (2009), 70--74.
+\href{https://doi.org/10.1134/S0021364009130141}{doi:10.1134/S0021364009130141}.
+\href{https://arxiv.org/abs/0908.3771}{arXiv:0908.3771}.
 
 \end{thebibliography}
 \end{document}

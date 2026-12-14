@@ -4,7 +4,7 @@ An entropy inequality constrains mean information. This paper proves that a univ
 
 For all cuts of a network with `h` helpers, a single average of conditional mutual information controls the covariance outside `h+1` real directions. This allows substantial additive trends in the cut entropies, with no additional helper-count factor in the error bound. A separate uniform theorem handles cuts near the minimum entropy. For **two helpers**, its **optimal universal leading constant is 1/4**, attained by a five-pair network whose minimum-cut entropy stays fixed and positive.
 
-This is version 3, dated 14 December 2026, of the earlier *Fluctuation compression for nearly minimal quantum cuts*. The repository name is retained for continuity.
+This is version 4, dated 14 December 2026, of the earlier *Fluctuation compression for nearly minimal quantum cuts*. The repository name is retained for continuity.
 
 **Read:** [paper PDF](paper.pdf), [LaTeX source](manuscript.tex), [formal claim registry](formal-claims.json), [prior-art review](PRIOR_ART.md), [completion record](COMPLETION.md).
 
@@ -87,9 +87,43 @@ $$
 
 At `D=0`, every vector has the exact affine representation. The parameterized bound in the manuscript is valid for every `D`, covers pure and mixed states with singular marginals, and depends only on `D,d`. The dimension term can grow with the number of helpers; the theorem removes an additional explicit helper-count multiplier. It controls mean squared error over all cuts. A selected family of `m` cuts incurs the density factor `2^h/m`.
 
-The hypothesis does not require the cut entropies themselves to be almost equal. An asymmetric five-pair example has a fixed nonzero entropy range while `D` tends to zero. Its optimal normalized covariance tail has leading coefficient `1/2` relative to `D log(1/D)`. The optimal universal coefficient therefore remains between **1/2 and 3/2**. The logarithmic order is necessary, while the general constant is open.
+The hypothesis does not require the cut entropies themselves to be almost equal. An asymmetric five-pair example has a fixed nonzero entropy range while `D` tends to zero. Its optimal normalized covariance tail has leading coefficient `1/2` relative to `D log(1/D)`. The logarithmic order is necessary. The fourth research round closes the constant question in the following classes and narrows the unrestricted four-helper case.
 
 The proof combines scalar submodularity, a Hilbert-valued Walsh inequality for correlated random uncrossing, and the signed quantum rigidity bound with one common smoothing parameter. The classical unconditioned information measure is established as uniform intricacy; the proposed contribution is its quantitative control of quantum fluctuation geometry.
+
+## Sharp averaged compression and pairwise extremality
+
+The leading coefficients below multiply `D log(1/D)`. All asymptotic statements keep the stated finite dimensions fixed.
+
+| State class | Proved leading upper coefficient | Scope |
+| --- | ---: | --- |
+| Arbitrary pure or mixed states, two or three helpers | **1/2** | Uniform over all states and approaches to zero; optimal for both Walsh error and covariance tail |
+| Arbitrary pure or mixed states, four helpers | **(261-12 sqrt(13))/433 = 0.5028484634…** | Uniform; optimal within the stated positive uncrossing frame method; the quantum optimum remains between 1/2 and this value |
+| Arbitrary pure or mixed states, five or more helpers | **3/2** | General bound; lower coefficient 1/2 is attained by pair networks |
+| Any number of helpers, a fixed exact-equality background and a C² purification path with positive first support deficit | **1/2** | Covers noncommuting supports, coherent classical-sector perturbations and unused terminal supports; constants may depend on the fixed background |
+| Any number of helpers, a pure helper resource, optionally with an independent zero-deficit background | **1/2** | Uniform over all pure helper states, including moving directions and higher-order openings |
+
+For three helpers the proof uses the six square-face conditional mutual informations divided by four, with their correspondingly scaled modular vectors. These scaled gaps sum to `2D`, while their squared modular-vector defects sum to twice the pairwise Walsh energy plus six times the triple energy. Thus the same proof more strongly controls the triple coefficient:
+
+$$
+R_2+2\|\widehat v_{123}\|^2
+\le\left(\frac12+o_d(1)\right)D\log(1/D).
+$$
+
+For a pure resource shared only among the helpers, put `q=log(1/D)`. The stronger uniform result is
+
+$$
+\boxed{R_2\le\frac D2(q+\log q)+O_{\mathbf d}(D).}
+$$
+
+Both logarithmic coefficients are sharp. A weakly entangled pair has
+`R2=(D/2)[q+log q-1-log 2]+o(D)`. In closest-product coordinates, a leading excitation involving exactly `r` helpers contributes the ratio `2^(1-r)` to the entropy-weighted leading error: `1/2` for pairs, `1/4` for triples, `1/8` for four helpers. A sequence attaining `1/2` must concentrate its leading excitation weight on pairs. This is a statement about interaction support; the state need not factor into independent pair resources. A coherent single-excitation family illustrates a sharp opening at fourth order even though its first support deficit vanishes.
+
+The pure-resource theorem concerns the affine Walsh error. Its best covariance tail can be smaller, and is zero for a bare two-helper pair. Adding a fixed independent background with `h+1` nondegenerate affine fluctuation directions makes the same leading coefficient and logarithmic correction attainable by the optimal covariance tail.
+
+The all-background support theorem rests on the operator inequality `H <= G/2`, with `H` the higher-Walsh energy of double-kernel support projections and `G` their endpoint-adjusted mean. Its proof combines the established quantum Markov-star decomposition with an explicit operator self-bounding argument. The unresolved general case involves four or more helpers, including degenerate directions and simultaneously collapsing background spectra outside the uniform pure-resource class. The exact four-helper frame barrier is a limitation of that proof method, not a quantum counterexample.
+
+Complete proofs are in the [sharp averaged extension](extensions/sharp-averaged-compression.tex) and [four-helper certificate](extensions/four-helper-certificate.tex). The [discovery record](ROUND4_DISCOVERY.md) links the proof notes, checks, prior work and remaining question.
 
 ## Nearly minimal cuts
 
@@ -155,9 +189,9 @@ The final registry contains **149 declarations: 123 theorems and 26 authored def
 
 The dependency pins are Lean **4.33.1** and Mathlib **0df444a360eaa60ab8c11dca51a86af692955474**. [The registry](formal-claims.json) lists each audited declaration. [The verification receipt](evidence/receipt.json) records source hashes, build and axiom checks, and a fresh imported-environment kernel replay. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-**All final local gates passed:** strict build (2,389 jobs), all 149 registered axiom checks, and the full fresh imported-environment kernel replay. The replay took 346.593 seconds; all 18 recorded input hashes remained unchanged. [The geometric formalization report](ROUND3_FORMAL_REPORT.md) states the exact theorem interfaces.
+**The recorded Lean verification passed:** strict build (2,389 jobs), all 149 registered axiom checks, and the full fresh imported-environment kernel replay. The replay took 346.593 seconds. The fourth research round leaves all 18 recorded formal inputs unchanged. [The geometric formalization report](ROUND3_FORMAL_REPORT.md) states the exact theorem interfaces.
 
-The entropy calculus, Glaeser descent, general channel and mixed-state arguments, averaged-information theorem and its Walsh lemma, general covariance-tail principle, five-pair parameterized minimax formula, quantum-state realization and small-defect asymptotics retain written-proof scope. The Lean replay does not establish the analytic paper end to end. Separate AI mathematical reviews and numerical diagnostics are recorded as internal checks; no independent human peer review is claimed.
+The entropy calculus, Glaeser descent, general channel and mixed-state arguments, averaged-information theorem and its Walsh lemma, all new sharp averaged-compression and support-opening theorems, general covariance-tail principle, five-pair parameterized minimax formula, quantum-state realization and small-defect asymptotics retain written-proof scope. The Lean replay does not establish the analytic paper end to end. Separate AI mathematical reviews and numerical diagnostics are recorded as internal checks; no independent human peer review is claimed.
 
 ## Reproduce
 
@@ -191,6 +225,15 @@ The graph spectra additionally have an exact rational characteristic-polynomial 
 
 ```bash
 python3 tools/check_graphs.py
+python3 tools/check_three_helper_half.py
+python3 tools/check_four_helper_certificate.py
+```
+
+The support-opening and pure-resource diagnostics use NumPy; the latter also uses mpmath for the second logarithmic term:
+
+```bash
+python3 tools/check_markov_rays.py
+python3 tools/check_pure_helper_half.py
 ```
 
 These computations detect errors in examples and formulas; universal statements are proved in the manuscript. To typeset it with Tectonic, run `tectonic -X compile manuscript.tex`; an ordinary LaTeX installation with the declared packages also works.
@@ -201,6 +244,6 @@ The [certXiv configuration](certxiv.json) identifies the exact Python checker an
 
 The classical Glaeser inequality, entropy derivatives in amplitude coordinates, entropy regularity on the pure-state sphere, and modular identities at strong-subadditivity saturation are established ingredients. Boes, Ng and Wilming already imply a linear single-state varentropy bound near maximum entropy. Yang supplies an earlier CMI-specific logarithmic estimate. The cut closure uses the separator construction of Devanur and coauthors, and its bipartite obstruction occurs in Vondrak's work. The exact minimizing-cut result is earlier work in this research project. These sources are cited in the paper and discussed in [PRIOR_ART.md](PRIOR_ART.md).
 
-The contribution proposed here is the explicit general channel-entropy theorem, its sharp sign-sensitive leading coefficient, the conditioned covariance consequence, the averaged conditional-information compression theorem, and the sharp two-helper network theorem. The literature review is bounded and does not establish priority. The Gaussian statements are mathematical proxy bounds; operational distillation rates and changing-state central-limit limits require additional results.
+The contribution proposed here is the explicit general channel-entropy theorem, its sharp sign-sensitive leading coefficient, the conditioned covariance consequence, the averaged conditional-information compression theorem and its sharp subclasses, the all-Markov support-opening inequality, the pure-resource two-term law and pairwise extremality, and the sharp two-helper near-minimum theorem. The quantum Markov-star decomposition, closest-product stationarity, scalar self-bounding methods and Fourier identities are established ingredients with explicit attribution. The literature review is bounded and does not establish priority. The Gaussian statements are mathematical proxy bounds; operational distillation rates and changing-state central-limit limits require additional results.
 
 Willy Nilsson directed and coordinated the project. ChatGPT performed the mathematics, formalization, implementation, internal review and writing under his direction. The paper is offered under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). This paper license does not select a separate license for the proof or verification code.

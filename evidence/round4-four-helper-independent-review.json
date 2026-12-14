@@ -1,0 +1,30 @@
+{
+  "all_checks_passed": true,
+  "copied_original_checker_passed": true,
+  "independent_actual_group_orbits": [
+    4,
+    3,
+    24,
+    12,
+    12
+  ],
+  "independent_walsh_convention": "x_i=+1 for membership; odd sign opposite original checker, all certificates unchanged",
+  "independent_appendix_matrix_formulas_checked": [
+    "pair diagonal",
+    "shared edge",
+    "disjoint edge",
+    "pair-four coupling",
+    "four diagonal"
+  ],
+  "exact_scalar_balance_checked": true,
+  "exact_algebraic_weight_positivity_checked": true,
+  "exact_primal_root_and_mass_checked": true,
+  "exact_dual_identity_and_z_range_checked": true,
+  "Cstar": "261/433 - 12*sqrt(13)/433",
+  "scope": "Positive uncrossing Hilbert-frame method with exact scalar identity; no claim of optimal quantum constant",
+  "sources": {
+    "extensions/four-helper-certificate.tex": "18cfee634be8e9bab8f181cc1184965c888c396150269632d3d795a07d184baa",
+    "extensions/four-helper-certificate-appendix.tex": "c7e64e7ad0fc22e01680beb78ceff2cad0f83a0ea85044a9d8fc6bffd78200ea",
+    "tools/check_four_helper_certificate.py": "cd54c6f092e5dc4aa760dbabc55e6c43a56173e2f82dd9535839a46b07678156"
+  }
+}

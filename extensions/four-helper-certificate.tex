@@ -1,0 +1,125 @@
+\subsection{A nearly sharp universal bound for four helpers}
+\label{sec:four-helper-certificate}
+
+The six-face argument at three helpers extends to a positive combination
+of all uncrossing defects. At four helpers its optimal Hilbert-space
+certificate has an explicit algebraic constant, slightly above $1/2$.
+This gives a uniform bound without a regular-path assumption.
+
+\begin{theorem}[Four-helper uncrossing certificate]
+\label{thm:four-helper-certificate}
+Suppose $h=4$ and use $D,R_2,d$ from
+Section~\ref{sec:averaged-compression}. Put
+\[
+ C_4=\frac{261-12\sqrt{13}}{433}=0.5028484634\ldots,\qquad
+ \Delta=C_4-\frac12,\qquad
+ m_4=\frac38-\frac9{16}\Delta=\frac{21-18C_4}{32}.
+\]
+For either pure or mixed states, every $D\ge0$, and $0<\delta<1$,
+with $\alpha,B_\delta,H_\delta$ as in
+Theorem~\ref{thm:small-helper-half},
+\begin{equation}\label{eq:four-helper-finite}
+ \boxed{\sqrt{R_2}\le
+ \sqrt{\frac{2C_4H_\delta}{\alpha}D+
+                   \frac{32H_\delta B_\delta}{\alpha}m_4}
+       +4\sqrt{\frac{\delta m_4}{\alpha}}.}
+\end{equation}
+Consequently, uniformly in the state at fixed dimensions,
+\[
+ R_2\le\bigl(C_4+o_d(1)\bigr)D\log(1/D).
+\]
+The same upper bound holds for the normalized covariance tail beyond
+five directions. The exact coefficient $C_4$ is optimal within the
+positive uncrossing Hilbert-frame method defined below; optimality of
+the quantum coefficient itself is not asserted.
+\end{theorem}
+
+\begin{proof}
+For incomparable cuts $S,T$, write
+\[
+ u_{ST}=f(S)+f(T)-f(S\cap T)-f(S\cup T),\quad
+ e_{ST}=v_S+v_T-v_{S\cap T}-v_{S\cup T},
+\]
+and, for $|J|\ge2$,
+\[
+ b_{ST,J}=\chi_J(S)+\chi_J(T)
+                 -\chi_J(S\cap T)-\chi_J(S\cup T).
+\]
+Let $I=S\cap T$, $U=S\cup T$. Unordered incomparable pairs have five
+orbits under helper permutations and simultaneous complementation.
+Their labels are the two sorted pairs
+$(|I|,4-|U|)$ and $(|S\setminus T|,|T\setminus S|)$.
+Use uniform expectation within each orbit, with the following
+\emph{total} orbit weights:
+\[
+\begin{array}{c|c|c}
+ \text{orbit}&\text{number of pairs}&x_r\\ \hline
+ (0,0;1,3)&4&0\\
+ (0,0;2,2)&3&3\Delta/16\\
+ (0,1;1,2)&24&3\Delta/4\\
+ (0,2;1,1)&12&7/32-11\Delta/16\\
+ (1,1;1,1)&12&5/32-13\Delta/16
+\end{array}
+\]
+All weights are nonnegative and their sum is $m_4$.
+Their scalar and vector certificates are
+\begin{equation}\label{eq:four-helper-certificates}
+ 2\sum_rx_r\mathbb E_r u_{ST}=C_4D,\qquad
+ Q:=\sum_rx_r\mathbb E_r b_{ST}b_{ST}^{T}\succeq I
+\end{equation}
+on the eleven high-Walsh coordinates.
+The second inequality gives
+$R_2\le\sum_rx_r\mathbb E_r\norm{e_{ST}}^2$ for arbitrary
+Hilbert-valued fields.
+
+Here is the finite algebra behind the vector certificate.
+The pair-coordinate standard and harmonic subspaces, of dimensions
+three and two, have eigenvalue one. The triple-coordinate constant
+and contrast subspaces have eigenvalues
+$7/2+\Delta$ and $17/6-25\Delta/3$, respectively.
+On the normalized constant pair coordinate and the degree-four
+coordinate, $Q$ is
+\[
+ \begin{pmatrix}
+  1+12\Delta&\sqrt6\,C_4/3\\
+  \sqrt6\,C_4/3&6-24\Delta
+ \end{pmatrix}.
+\]
+The determinant after subtracting the identity is
+\[
+ \frac{356\Delta-1732\Delta^2-1}{6}=0.
+\]
+Both diagonal entries of that difference are positive. Since
+$0<\Delta<1/100$, the remaining eigenvalues exceed one.
+This proves \eqref{eq:four-helper-certificates}.
+The scalar identity follows by inspecting the degree-two and
+degree-four means; odd degrees cancel by complementation.
+
+Each raw conditional mutual information has absolute coefficient mass
+four and positive mass two. The common-$\delta$ signed bound and
+weighted Minkowski inequality therefore yield
+\[
+ \sqrt{R_2}\le
+ \sqrt{\frac{4H_\delta}{\alpha}
+       \left(\sum_rx_r\mathbb E_r u_{ST}
+                         +8B_\delta\sum_rx_r\right)}
+       +4\sqrt{\frac{\delta}{\alpha}\sum_rx_r}.
+\]
+Substituting \eqref{eq:four-helper-certificates} and the weight sum
+proves \eqref{eq:four-helper-finite}.
+Taking $\delta=D/\log^2(1/D)$ gives the leading coefficient $C_4$.
+At $D=0$, letting $\delta\downarrow0$ gives $R_2=0$.
+The covariance conclusion follows from
+\eqref{eq:averaged-tail}.
+\end{proof}
+
+The finite calculation also gives a precise limitation of this proof
+method. A positive uncrossing Hilbert-frame certificate requires
+nonnegative weights with $Q\succeq I$ and an exact scalar budget
+$2\sum x\,u=CD$ as a set-function identity.
+Appendix~\ref{app:four-helper-dual} proves that every such certificate
+has $C\ge C_4$, allowing all incomparable cut pairs and nonsymmetric
+weights before symmetrization. Thus improving this method to $1/2$
+requires information beyond its unrestricted Hilbert-frame inequality
+and positive scalar uncrossing budget. The certificate does not supply
+a quantum state with a coefficient larger than $1/2$.

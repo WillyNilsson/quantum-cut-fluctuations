@@ -1,0 +1,121 @@
+\section{An exact four-helper primal--dual certificate}
+\label{app:four-helper-dual}
+
+This appendix verifies the method-optimality assertion in
+Theorem~\ref{thm:four-helper-certificate}.
+Averaging a feasible certificate over helper permutations and
+complementation preserves positivity, the scalar budget and
+$Q\succeq I$. Hence the five orbit weights $x_1,\ldots,x_5\ge0$
+listed there include every possible certificate after symmetrization.
+
+Define the cost and balance forms
+\[
+ C(x)=\frac43(3x_1+4x_2+2x_3+x_4+x_5),\qquad
+ B(x)=3x_1-4x_2-2x_3+5x_4-7x_5.
+\]
+The scalar identity $2\sum_rx_r\mathbb E_r u_{ST}=CD$ is equivalent
+to $C=C(x)$ and $B(x)=0$.
+Indeed, the means of $b_{ST,J}$ in degree two are
+$-2,-8/3,-4/3,-2/3,-2/3$ across the five orbits; the degree-four
+means are $-4,0,0,-4,4$.
+
+For the degree-two block of $Q$, let $d,a,b$ denote its diagonal,
+shared-vertex and disjoint-edge entries. Let $c$ be its common
+coupling to degree four and let $d_4$ be the degree-four diagonal.
+Direct enumeration gives
+\[
+\begin{aligned}
+ d&=\tfrac83(3x_1+4x_2+2x_3+x_4+x_5),&
+ a&=\tfrac43(3x_1+4x_2+x_3),\\
+ b&=\tfrac{32}3x_2,&
+ c&=\tfrac83(3x_1+x_4-x_5),&
+ d_4&=16(x_1+x_4+x_5).
+\end{aligned}
+\]
+Its standard and harmonic eigenvalues are
+\[
+ e_s=d-b=\tfrac83(3x_1+2x_3+x_4+x_5),\qquad
+ e_h=d-2a+b=\tfrac83(4x_2+x_3+x_4+x_5).
+\]
+These subspaces have dimensions three and two. The pair-constant
+eigenvalue is
+\[
+ p=d+4a+b=\tfrac83(9x_1+16x_2+4x_3+x_4+x_5).
+\]
+The odd block has constant and contrast eigenvalues
+\[
+ o_0=16(x_3+x_4),\qquad
+ o_1=\tfrac{16}3(x_3+x_4+2x_5)
+\]
+of multiplicities one and three. The remaining even block is
+$\left(\begin{smallmatrix}p&\sqrt6\,c\\
+\sqrt6\,c&d_4\end{smallmatrix}\right)$.
+One can check this decomposition using the edge functions
+$a_{ij}=z_i+z_j$ with $\sum_i z_i=0$, and the edge functions
+whose sum at every vertex is zero. No numerical eigenvalue calculation
+is needed.
+
+For a short rational obstruction, let $u$ have entry five on each of
+the six pair coordinates, entry minus one on degree four, and zero
+on degree three. Then $\norm u^2=151$, and the exact identity
+\begin{equation}\label{eq:four-helper-rational-dual}
+ 5268C(x)=1332e_s+864e_h+3u^TQu+768x_1+80B(x)
+\end{equation}
+holds. A feasible certificate has $e_s,e_h\ge1$,
+$u^TQu\ge151$ and $B(x)=0$. Therefore
+\[
+ C\ge\frac{883}{1756}>\frac12.
+\]
+This already proves that one half is unattainable by the stated
+method.
+
+The exact matching dual is almost as short. Let $p_0$ have entry one
+on each pair coordinate and zero elsewhere, let $e_4$ be the
+degree-four unit vector, and put $v_z=p_0-ze_4$.
+For $0\le z<1$, set
+\[
+ D_z=18-z-6z^2,\quad
+ \mu_z=\frac{3(3-z^2)}{2D_z},\quad
+ \nu_z=\frac{3(1-z^2)}{D_z},\quad
+ \eta_z=\frac1{4D_z},\quad
+ r_z=\frac{16z(1-z)}{D_z}.
+\]
+These coefficients are nonnegative, and
+\[
+ C(x)=\mu_ze_s+\nu_ze_h+\eta_zv_z^TQv_z+r_zx_1
+                         +\frac{4z}{3D_z}B(x).
+\]
+Since $\norm{v_z}^2=6+z^2$, feasibility gives
+\[
+ C\ge\mu_z+\nu_z+\eta_z(6+z^2)
+      =\frac{36-17z^2}{4(18-z-6z^2)}.
+\]
+Choose
+\[
+ z_*=\frac{90-24\sqrt{13}}{17}\in(0,1).
+\]
+The last expression is exactly
+$(261-12\sqrt{13})/433=C_4$.
+The primal weights in Theorem~\ref{thm:four-helper-certificate}
+attain $C_4$, establishing exact method-optimality.
+
+A rational feasible alternative takes $\Delta=57/20000$ in those
+weights:
+\[
+ (x_1,\ldots,x_5)=
+ \left(0,\frac{171}{320000},\frac{171}{80000},
+       \frac{69373}{320000},\frac{49259}{320000}\right).
+\]
+It gives $C=10057/20000=0.50285$ and positive critical slack
+determinant $53183/600000000$.
+Its total weight is $119487/320000$.
+Thus both a strict rational obstruction above $1/2$ and a rational
+nearly matching feasible certificate are available independently of
+radical arithmetic.
+
+The companion exact checker reconstructs all 55 incomparable unordered
+pairs, their five orbits, the matrices and scalar means. It verifies
+an explicit rational change of basis for the invariant decomposition,
+the primal identities, both dual identities, and the matching
+algebraic value. These are exact SymPy checks and a written proof,
+with no claim of Lean verification.

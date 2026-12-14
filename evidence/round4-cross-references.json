@@ -1,0 +1,19 @@
+{
+  "files_read": [
+    "manuscript.tex",
+    "extensions/entropy-rigidity.tex",
+    "extensions/averaged-entropy-compression.tex",
+    "extensions/graph-covariance.tex",
+    "extensions/sharp-averaged-compression.tex",
+    "extensions/four-helper-certificate.tex",
+    "extensions/two-helper-sharp.tex",
+    "extensions/two-helper-cycle.tex",
+    "extensions/four-helper-certificate-appendix.tex"
+  ],
+  "duplicate_labels": {},
+  "undefined_references": [],
+  "undefined_citations": [],
+  "label_count": 118,
+  "reference_count": 131,
+  "bibliography_count": 20
+}

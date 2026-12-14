@@ -1,0 +1,7 @@
+{
+  "reviewed_sha256": "027f33e196ae0abe2805824fdb7f456a47925dab75dc4b5a59d49679183cf9a6",
+  "current_sha256": "6478725d83155677dcd492011f63148530b00929e43b88d656f9c885f8da3efa",
+  "path": "extensions/sharp-averaged-compression.tex",
+  "change": "Clarify that the six face gaps bounded by 2D are scaled F_ij,sigma. No formula or proof change.",
+  "requested_by": "Internal integration reviewer"
+}

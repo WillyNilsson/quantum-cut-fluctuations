@@ -1,16 +1,49 @@
 {
-  "pages": 21,
-  "sha256": "d177571d8d359fc2e1d7fcc1dafe0359d8e72abd7edf2bbbadf95122a24da763",
-  "size_bytes": 220488,
+  "built_at_utc": "2026-12-14T02:23:49.838393+00:00",
+  "pages": 42,
+  "sha256": "8c54ca45a1ea3e354108a9bd303d32496a36f8a3723d5f177f6ecb059f46b0d7",
+  "size_bytes": 360070,
   "engine": "Tectonic",
-  "source": "manuscript.tex",
+  "command": [
+    "tectonic",
+    "-X",
+    "compile",
+    "manuscript.tex",
+    "--outdir",
+    "<staging-directory>",
+    "--keep-logs"
+  ],
+  "exit_code": 0,
   "source_sha256": {
-    "manuscript.tex": "32e90e23a3de79a61227459302b6d1eab050cf793679829206ca127b6b089557",
+    "manuscript.tex": "3e2d06dc5f451362b0ad42260580c3648bbadb5fc74d224047c98de943d4b33d",
+    "extensions/averaged-entropy-compression.tex": "375f257844a9c8fcbfddf1a405f025756301d1724c6dcc9c4efcfed317d697cb",
     "extensions/entropy-rigidity.tex": "ca6e1b272ac36ca7408f34f3ba6402a0a655a4e8dc14c21f93e4c0a61f7c417c",
+    "extensions/four-helper-certificate-appendix.tex": "c7e64e7ad0fc22e01680beb78ceff2cad0f83a0ea85044a9d8fc6bffd78200ea",
+    "extensions/four-helper-certificate.tex": "18cfee634be8e9bab8f181cc1184965c888c396150269632d3d795a07d184baa",
+    "extensions/graph-covariance.tex": "a60d8c07ff50971d34d00760e1ef5f30a4acf6fe9e298609e47e0df6a6e80e5d",
+    "extensions/sharp-averaged-compression.tex": "6478725d83155677dcd492011f63148530b00929e43b88d656f9c885f8da3efa",
     "extensions/two-helper-cycle.tex": "478e06c682e97b8c6159ca68befea835b3f8ed2b6346491b5c69ae6cc8217c32",
     "extensions/two-helper-sharp.tex": "6cc5216eeb6199ebd6d4845ed26d08ab4d53f4914d78eccec2dafb512ae1fa18",
-    "references.bib": "787fe94e73a0c034bb2ad5fa84c5787623b291079ae99e42e1e35968cd1e70a0"
+    "references.bib": "9d258565dbfd0a0d4f9c70fbd5e15940d3ddacdfeb88bd2ba50af8f6fdba1a35"
   },
-  "undefined_reference_markers": false,
-  "visual_review": "All21pages inspected; appendix reviewed separately after the finite certificate was added."
+  "overfull_boxes": [],
+  "undefined_references": false,
+  "visual_review": {
+    "contact_sheets_all_pages": true,
+    "detail_pages": [
+      20,
+      23,
+      25,
+      27,
+      28,
+      30,
+      38,
+      40
+    ],
+    "result": "No clipped, overlapping or unreadable content observed."
+  },
+  "log": "evidence/round4-manuscript-build.log",
+  "log_sha256": "a61b99ca74b3abe50083a0da5fbe9bf578495cbcebbf9bc4cb00eb5e9f503edf",
+  "historical_build": "evidence/history/pdf-build-21-page-snapshot.json",
+  "bibliography_note": "The typeset bibliography is inline in manuscript.tex; references.bib is a synchronized reference export and is not read by this build."
 }

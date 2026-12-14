@@ -1,0 +1,437 @@
+{
+  "status": "all assertions passed",
+  "method": "actual pure states, direct partial-cut Schmidt SVDs, and double-kernel projections; no effective Boolean model substituted for state calculation",
+  "seed": 14042026,
+  "cases": [
+    {
+      "name": "off_diagonal_supported_sectors",
+      "description": "Coherent excitation between distinct supported A/B sector labels; arbitrary entangled helper amplitudes. Local support pairs are noncommuting.",
+      "dimensions": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "background_deficit": 0.0,
+      "background_high_energy": 1.6610193365608986e-29,
+      "schmidt_ranks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "support_deficit_d": 0.37419409770302037,
+      "support_high_energy_H": 0.08842316862805619,
+      "predicted_limit_H_over_d": 0.2363029485789307,
+      "samples": [
+        {
+          "t": 0.01,
+          "D": 0.000422307891213336,
+          "R2": 0.0009365244487331106,
+          "optimal_normalized_tail_after_h_plus_1": 0.0004939918046783594,
+          "D_over_t2_log": 0.4585149670453764,
+          "R2_over_t2_log2": 0.11039966598026135,
+          "ratio_R2_over_D_log1D": 0.28541804652591013
+        },
+        {
+          "t": 0.001,
+          "D": 5.946713087956468e-06,
+          "R2": 1.957069081595033e-05,
+          "optimal_normalized_tail_after_h_plus_1": 1.0231341880138463e-05,
+          "D_over_t2_log": 0.43043744659355687,
+          "R2_over_t2_log2": 0.10253503351349998,
+          "ratio_R2_over_D_log1D": 0.2735061492849594
+        },
+        {
+          "t": 0.0001,
+          "D": 7.669946444632814e-08,
+          "R2": 3.352565565819846e-07,
+          "optimal_normalized_tail_after_h_plus_1": 1.745987689567275e-07,
+          "D_over_t2_log": 0.416376927174687,
+          "R2_over_t2_log2": 0.0988020438612473,
+          "ratio_R2_over_D_log1D": 0.2667974532770258
+        },
+        {
+          "t": 1e-05,
+          "D": 9.393172906158043e-10,
+          "R2": 5.123108463641265e-09,
+          "optimal_normalized_tail_after_h_plus_1": 2.662686077133376e-09,
+          "D_over_t2_log": 0.40794031607075687,
+          "R2_over_t2_log2": 0.0966278181301941,
+          "ratio_R2_over_D_log1D": 0.26239350044481247
+        },
+        {
+          "t": 1e-06,
+          "D": 1.1116330078664305e-11,
+          "R2": 7.268699829563905e-11,
+          "optimal_normalized_tail_after_h_plus_1": 3.7732443613621555e-11,
+          "D_over_t2_log": 0.4023134010149208,
+          "R2_over_t2_log2": 0.0952056812445887,
+          "ratio_R2_over_D_log1D": 0.2592419898496776
+        }
+      ],
+      "extrapolated_support_deficit": 0.37418733855849984,
+      "extrapolated_high_energy": 0.08842316003772342,
+      "extrapolated_d_error": 6.759144520529503e-06,
+      "extrapolated_H_error": 8.590332764568664e-09
+    },
+    {
+      "name": "one_terminal_outside_support",
+      "description": "A is in its unused third level, B in supported sectors; tests one-sided blocks.",
+      "dimensions": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "background_deficit": 0.0,
+      "background_high_energy": 1.6610193365608986e-29,
+      "schmidt_ranks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "support_deficit_d": 0.22397807167510747,
+      "support_high_energy_H": 0.04219013198775202,
+      "predicted_limit_H_over_d": 0.1883672435976283,
+      "samples": [
+        {
+          "t": 0.01,
+          "D": 0.00027945933460293837,
+          "R2": 0.0004465287443249089,
+          "optimal_normalized_tail_after_h_plus_1": 0.00021022350855319386,
+          "D_over_t2_log": 0.3034191173360265,
+          "R2_over_t2_log2": 0.05263784014474133,
+          "ratio_R2_over_D_log1D": 0.19527049396402069
+        },
+        {
+          "t": 0.001,
+          "D": 3.826300491116541e-06,
+          "R2": 9.302612311921581e-06,
+          "optimal_normalized_tail_after_h_plus_1": 4.4873741996102564e-06,
+          "D_over_t2_log": 0.2769568648992694,
+          "R2_over_t2_log2": 0.04873837485535174,
+          "ratio_R2_over_D_log1D": 0.19490977150931627
+        },
+        {
+          "t": 0.0001,
+          "D": 4.8577610489708434e-08,
+          "R2": 1.59292438061293e-07,
+          "optimal_normalized_tail_after_h_plus_1": 7.78860693998107e-08,
+          "D_over_t2_log": 0.2637123522465737,
+          "R2_over_t2_log2": 0.04694440166227792,
+          "ratio_R2_over_D_log1D": 0.1947216608258259
+        },
+        {
+          "t": 1e-05,
+          "D": 5.889218002153029e-10,
+          "R2": 2.434537387755299e-09,
+          "optimal_normalized_tail_after_h_plus_1": 1.2006275466465778e-09,
+          "D_over_t2_log": 0.25576548810603533,
+          "R2_over_t2_log2": 0.04591822281427484,
+          "ratio_R2_over_D_log1D": 0.19451098785415116
+        },
+        {
+          "t": 1e-06,
+          "D": 6.920797268605838e-12,
+          "R2": 3.455100613813811e-11,
+          "optimal_normalized_tail_after_h_plus_1": 1.714043828579086e-11,
+          "D_over_t2_log": 0.2504720053438844,
+          "R2_over_t2_log2": 0.0452550270914786,
+          "ratio_R2_over_D_log1D": 0.19428119387763693
+        }
+      ],
+      "extrapolated_support_deficit": 0.22398956417079208,
+      "extrapolated_high_energy": 0.04219013058796746,
+      "extrapolated_d_error": 1.1492495684606308e-05,
+      "extrapolated_H_error": 1.3997845590973945e-09
+    },
+    {
+      "name": "mixed_supported_and_nonfaithful",
+      "description": "One coherent excitation spanning supported off-diagonal, one-sided, and both-unsupported terminal sectors.",
+      "dimensions": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "background_deficit": 0.0,
+      "background_high_energy": 1.6610193365608986e-29,
+      "schmidt_ranks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "support_deficit_d": 0.2709709311259759,
+      "support_high_energy_H": 0.05571694361814122,
+      "predicted_limit_H_over_d": 0.20561963376151995,
+      "samples": [
+        {
+          "t": 0.01,
+          "D": 0.00033764900442512236,
+          "R2": 0.0006332009938545023,
+          "optimal_normalized_tail_after_h_plus_1": 0.0004780069940605398,
+          "D_over_t2_log": 0.3665977486048932,
+          "R2_over_t2_log2": 0.07464319625021136,
+          "ratio_R2_over_D_log1D": 0.2346059037275507
+        },
+        {
+          "t": 0.001,
+          "D": 4.62480876417537e-06,
+          "R2": 1.2914627600659358e-05,
+          "optimal_normalized_tail_after_h_plus_1": 9.86712952025537e-06,
+          "D_over_t2_log": 0.3347548210231935,
+          "R2_over_t2_log2": 0.06766249522314971,
+          "ratio_R2_over_D_log1D": 0.22732417829744045
+        },
+        {
+          "t": 0.0001,
+          "D": 5.8727006035930174e-08,
+          "R2": 2.1859674632779835e-07,
+          "optimal_normalized_tail_after_h_plus_1": 1.6795558596850113e-07,
+          "D_over_t2_log": 0.31881018325129296,
+          "R2_over_t2_log2": 0.06442172388453644,
+          "ratio_R2_over_D_log1D": 0.22355379389981497
+        },
+        {
+          "t": 1e-05,
+          "D": 7.120569689433864e-10,
+          "R2": 3.316791430340308e-09,
+          "optimal_normalized_tail_after_h_plus_1": 2.556925432613289e-09,
+          "D_over_t2_log": 0.3092424124128678,
+          "R2_over_t2_log2": 0.06255856603100636,
+          "ratio_R2_over_D_log1D": 0.22114952678592845
+        },
+        {
+          "t": 1e-06,
+          "D": 8.368195025809655e-12,
+          "R2": 4.683939147043866e-11,
+          "optimal_normalized_tail_after_h_plus_1": 3.618862309414907e-11,
+          "D_over_t2_log": 0.3028550769332811,
+          "R2_over_t2_log2": 0.06135039661271355,
+          "ratio_R2_over_D_log1D": 0.21944574813972728
+        }
+      ],
+      "extrapolated_support_deficit": 0.2709483465027716,
+      "extrapolated_high_energy": 0.05571677932997675,
+      "extrapolated_d_error": 2.2584623204313647e-05,
+      "extrapolated_H_error": 1.6428816446839578e-07
+    },
+    {
+      "name": "both_terminals_outside_support",
+      "description": "Degenerate d=0 example: rare correlated helper state behind new orthogonal terminal flags. Its leading D is analytic, so the log-normalized ratio tends to zero.",
+      "dimensions": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "background_deficit": 0.0,
+      "background_high_energy": 1.6610193365608986e-29,
+      "schmidt_ranks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "support_deficit_d": 0.0,
+      "support_high_energy_H": 4.38850134767066e-34,
+      "predicted_limit_H_over_d": null,
+      "samples": [
+        {
+          "t": 0.01,
+          "D": 6.040202988877308e-05,
+          "R2": 2.7021957705384744e-05,
+          "optimal_normalized_tail_after_h_plus_1": 2.2124864986566804e-06,
+          "D_over_t2_log": 0.06558067069112358,
+          "R2_over_t2_log2": 0.0031854108121179203,
+          "ratio_R2_over_D_log1D": 0.0460516681786778
+        },
+        {
+          "t": 0.001,
+          "D": 6.040800969442373e-07,
+          "R2": 2.702538345356323e-07,
+          "optimal_normalized_tail_after_h_plus_1": 2.2213880610153537e-08,
+          "D_over_t2_log": 0.04372477545507728,
+          "R2_over_t2_log2": 0.001415917620990598,
+          "ratio_R2_over_D_log1D": 0.031242637759133194
+        },
+        {
+          "t": 0.0001,
+          "D": 6.0408069657569285e-09,
+          "R2": 2.70254177152209e-09,
+          "optimal_normalized_tail_after_h_plus_1": 2.2215959464634158e-10,
+          "D_over_t2_log": 0.032793614143386995,
+          "R2_over_t2_log2": 0.0007964546715180542,
+          "ratio_R2_over_D_log1D": 0.023640018155201118
+        },
+        {
+          "t": 1e-05,
+          "D": 6.0408011925972e-11,
+          "R2": 2.7025418057837926e-11,
+          "optimal_normalized_tail_after_h_plus_1": 2.2216016586196855e-12,
+          "D_over_t2_log": 0.026234866242195464,
+          "R2_over_t2_log2": 0.0005097309962337125,
+          "ratio_R2_over_D_log1D": 0.019013313448781582
+        },
+        {
+          "t": 1e-06,
+          "D": 6.040723476985477e-13,
+          "R2": 2.7025418061264065e-13,
+          "optimal_normalized_tail_after_h_plus_1": 2.220848051072919e-14,
+          "D_over_t2_log": 0.021862107272985147,
+          "R2_over_t2_log2": 0.0003539798585405095,
+          "ratio_R2_over_D_log1D": 0.015901396739945242
+        }
+      ],
+      "extrapolated_support_deficit": -8.036908122505401e-07,
+      "extrapolated_high_energy": -7.996920646818342e-11,
+      "extrapolated_d_error": 8.036908122505401e-07,
+      "extrapolated_H_error": 7.996920646818342e-11
+    },
+    {
+      "name": "quantum_product_star",
+      "description": "Four generic entangled Ai/Ei/Bi factors, arbitrary entangled global excitation; noncommuting marginal supports within a supported sector.",
+      "dimensions": [
+        16,
+        2,
+        2,
+        2,
+        2,
+        16
+      ],
+      "background_deficit": -4.440892098500626e-16,
+      "background_high_energy": 2.1248997977946566e-28,
+      "schmidt_ranks": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "support_deficit_d": 0.423547454023119,
+      "support_high_energy_H": 0.10114446637377143,
+      "predicted_limit_H_over_d": 0.23880315042160669,
+      "samples": [
+        {
+          "t": 0.01,
+          "D": 0.0004368543343331588,
+          "R2": 0.0008353659345800035,
+          "optimal_normalized_tail_after_h_plus_1": 0.0008327507730090416,
+          "D_over_t2_log": 0.4743085669910228,
+          "R2_over_t2_log2": 0.09847486659176705,
+          "ratio_R2_over_D_log1D": 0.2471887273743383
+        },
+        {
+          "t": 0.001,
+          "D": 6.319151491851471e-06,
+          "R2": 1.8764376905810824e-05,
+          "optimal_normalized_tail_after_h_plus_1": 1.8763232375869777e-05,
+          "D_over_t2_log": 0.4573954372036326,
+          "R2_over_t2_log2": 0.09831058254362547,
+          "ratio_R2_over_D_log1D": 0.24803408779883346
+        },
+        {
+          "t": 0.0001,
+          "D": 8.269632312263298e-08,
+          "R2": 3.346631768023366e-07,
+          "optimal_normalized_tail_after_h_plus_1": 3.3466284111046383e-07,
+          "D_over_t2_log": 0.4489319600730974,
+          "R2_over_t2_log2": 0.09862717141247888,
+          "ratio_R2_over_D_log1D": 0.24815247495587978
+        },
+        {
+          "t": 1e-05,
+          "D": 1.0220135848726386e-09,
+          "R2": 5.245854359536677e-09,
+          "optimal_normalized_tail_after_h_plus_1": 5.245854380156184e-09,
+          "D_over_t2_log": 0.44385486034034755,
+          "R2_over_t2_log2": 0.09894294930279855,
+          "ratio_R2_over_D_log1D": 0.24794647208520343
+        },
+        {
+          "t": 1e-06,
+          "D": 1.2170708885150816e-11,
+          "R2": 7.574087163399075e-11,
+          "optimal_normalized_tail_after_h_plus_1": 7.57407993800346e-11,
+          "D_over_t2_log": 0.4404726424726565,
+          "R2_over_t2_log2": 0.09920565508351256,
+          "ratio_R2_over_D_log1D": 0.24762105174750962
+        }
+      ],
+      "extrapolated_support_deficit": 0.4235530143951394,
+      "extrapolated_high_energy": 0.1011454302330938,
+      "extrapolated_d_error": 5.560372020430027e-06,
+      "extrapolated_H_error": 9.638593223698644e-07
+    }
+  ]
+}

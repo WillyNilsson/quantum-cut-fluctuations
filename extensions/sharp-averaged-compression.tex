@@ -1,0 +1,767 @@
+\section{Sharp averaged bounds and support-opening geometry}
+\label{sec:sharp-averaged}
+
+The coefficient $1/2$ forced by the graph examples is also an upper
+bound in three complementary settings. With two or three helpers it
+holds uniformly over all states and all approaches to $D=0$. With
+arbitrarily many helpers it holds along every fixed twice
+continuously differentiable purification path that opens a positive
+amount of the averaged support deficit at first order in amplitude.
+The second assertion follows from an operator inequality at every
+exact equality state, including singular marginals and coherent
+perturbations between its classical sectors.
+Finally, every pure resource distributed only among the helpers
+obeys a uniform bound along arbitrary sequences, with the additional
+sharp term $\tfrac12D\log\log(1/D)$ and an $O(D)$ remainder.
+
+\subsection{The universal coefficient for at most three helpers}
+
+\begin{theorem}[Sharp averaged bound for two and three helpers]
+\label{thm:small-helper-half}
+Use $D,R_2,d$ from Section~\ref{sec:averaged-compression}, for either
+a pure or a mixed state. For $0<\delta<1$ put
+\[
+ \alpha=1-\delta,\qquad
+ B_\delta=\delta\log d+h_2(\delta),\qquad
+ H_\delta=\log d+\frac12\log(1/\delta)+1-\frac12\log\alpha.
+\]
+If $h=3$, then for every $D\ge0$,
+\begin{equation}\label{eq:three-helper-finite}
+ \boxed{\sqrt{R_2+2\norm{\widehat v_E}^2}
+ \le
+ \sqrt{\frac{H_\delta}{\alpha}(D+6B_\delta)}
+       +\sqrt{\frac{3\delta}{\alpha}}.}
+\end{equation}
+If $h=2$, then
+\begin{equation}\label{eq:two-helper-finite}
+ \boxed{\sqrt{R_2}
+ \le
+ \sqrt{\frac{H_\delta}{\alpha}(D+2B_\delta)}
+       +\sqrt{\frac{\delta}{\alpha}}.}
+\end{equation}
+Consequently, for $h=2,3$,
+\begin{equation}\label{eq:small-helper-half-leading}
+ R_2\le\left(\frac12+o_d(1)\right)D\log(1/D)
+ \qquad(D\downarrow0).
+\end{equation}
+For $h=3$ the stronger left side is
+$\sum_{|J|=2}\norm{\widehat v_J}^2+
+3\norm{\widehat v_E}^2$.
+The remainder is uniform in the state at fixed dimensions.
+The leading coefficient $1/2$ is optimal both for $R_2$ and for the
+normalized covariance tail in \eqref{eq:averaged-tail}.
+For $h=0,1$, $R_2=0$ identically.
+\end{theorem}
+
+\begin{proof}
+For $h=3$, fix an unordered pair $i,j$, and fix the remaining
+coordinate $k$ at $\sigma\in\{-1,1\}$. Let $u_{ij,\sigma}$ be the
+conditional mutual information on that two-dimensional face. Its
+scaled entropy functional and centered modular vector are
+\[
+ F_{ij,\sigma}=\frac14u_{ij,\sigma}
+      =-\widehat f_{\{i,j\}}-\sigma\widehat f_E,\qquad
+ z_{ij,\sigma}=-\widehat v_{\{i,j\}}-\sigma\widehat v_E.
+\]
+Each $F_{ij,\sigma}$ is universally nonnegative and has four entropy
+coefficients of magnitude $1/4$. Thus its absolute coefficient mass
+is one and its positive coefficient mass is $1/2$.
+Corollary~\ref{cor:signed-rigidity}, with the same $\delta$ on all
+six faces, gives
+\[
+ \norm{z_{ij,\sigma}}
+ \le\sqrt{\frac{H_\delta}{\alpha}
+                   (F_{ij,\sigma}+2B_\delta)}
+        +\sqrt{\frac{\delta}{\alpha}}.
+\]
+The two endpoint values retain only the even Fourier degrees, so
+$D=-\sum_{i<j}\widehat f_{\{i,j\}}$. Hence
+\[
+ \sum_{i<j,\sigma}F_{ij,\sigma}=2D,\qquad
+ \sum_{i<j,\sigma}\norm{z_{ij,\sigma}}^2
+ =2\sum_{i<j}\norm{\widehat v_{\{i,j\}}}^2
+          +6\norm{\widehat v_E}^2.
+\]
+Minkowski's inequality in the six-dimensional sum gives
+\[
+ \left(\sum_{i<j,\sigma}\norm{z_{ij,\sigma}}^2\right)^{1/2}
+ \le
+ \sqrt{\frac{H_\delta}{\alpha}(2D+12B_\delta)}
+       +\sqrt{\frac{6\delta}{\alpha}}.
+\]
+Dividing by $\sqrt2$ proves \eqref{eq:three-helper-finite}.
+For $h=2$ there is one face:
+$D=u_{12}/4=-\widehat f_E$ and $z=-\widehat v_E$.
+The same signed bound directly gives \eqref{eq:two-helper-finite}.
+
+For small $D>0$, set $L=\log(1/D)$ and $\delta=D/L^2$.
+Then $B_\delta/D=O_d(1/L)$,
+$H_\delta/L\to1/2$, and
+$\sqrt{\delta/\alpha}=o(\sqrt{DL})$.
+These estimates prove the leading bounds with a remainder depending
+only on $D,d$. At $D=0$, let $\delta\downarrow0$ directly;
+$H_\delta B_\delta=O_d(\delta\log^2(1/\delta))$.
+All applications of the signed theorem are valid for mixed states.
+Finally, Proposition~\ref{prop:graph-spectrum} with one weak
+helper-helper edge and a nondegenerate fixed affine background gives
+leading coefficient $1/2$ for both quantities, for either helper count.
+\end{proof}
+
+The weighted three-helper conclusion also gives the leading bound
+$\norm{\widehat v_E}^2\le(1/6+o_d(1))D\log(1/D)$.
+For a simple closed-form estimate, the constant-18 entropy bound and
+Jensen's inequality yield, when $h=3$ and $0<D\le1/4$,
+\[
+ R_2+2\norm{\widehat v_E}^2
+ \le18D\left(1+\log d+\log\frac3D\right).
+\]
+Indeed, each of the six scaled face gaps $F_{ij,\sigma}$ is at most $2D\le1/2$, and their
+sum is $2D$. The parameterized bound above has no such small-gap
+restriction.
+
+\subsection{An operator inequality for product supports}
+
+We next prove the structural estimate used for arbitrary helper count.
+Its two groups of positive drops parallel the established scalar
+two-self-bounding property of nonnegative submodular functions
+\cite[Lemma~2.4]{vondrak2010}. The operator conclusion below requires
+the explicit support products and adjacent commutation; it is not
+deduced by replacing scalar positive parts with operator positive parts.
+
+\begin{lemma}[Product-support Fourier energy]\label{lem:product-support-half}
+On $\HH=\bigotimes_{i=1}^h\HH_i$, let $\Pi_i^+,\Pi_i^-$ be
+arbitrary orthogonal projections on the $i$th factor. No commutation
+is required between the two projections at the same factor. Define
+\[
+ A_S=\prod_{i\in S}\Pi_i^+,\qquad
+ B_S=\prod_{i\notin S}\Pi_i^-,\qquad
+ Q_S=(I-A_S)(I-B_S).
+\]
+Empty products are the identity. Write
+$\widehat Q_J=\E_S\chi_J(S)Q_S$ and $M=\E_SQ_S$.
+Then
+\begin{equation}\label{eq:product-support-energy}
+ \sum_J |J|\widehat Q_J^{\,2}\preceq M,\qquad
+ \sum_{|J|\ge2}\widehat Q_J^{\,2}\preceq\frac12M.
+\end{equation}
+Both assertions permit an additional spectator factor and arbitrary
+entangled vectors in the ambient space.
+The coefficient $1/2$ is sharp.
+\end{lemma}
+
+\begin{proof}
+Fix coordinate $i$ and all the other memberships. Write $A$ for the
+product of the selected other $\Pi_j^+$ and $B$ for the product of
+the unselected other $\Pi_j^-$. The two adjacent projections are
+\[
+ Q_0=(I-A)(I-B\Pi_i^-),\qquad
+ Q_1=(I-A\Pi_i^+)(I-B).
+\]
+The commuting projections $A,B$ act away from $i$. On their joint
+$(0,0),(0,1),(1,0),(1,1)$ sectors, respectively, the pairs
+$(Q_0,Q_1)$ are
+\[
+ (I,I),\qquad (I-\Pi_i^-,0),\qquad
+ (0,I-\Pi_i^+),\qquad (0,0).
+\]
+In particular, neighboring $Q_0,Q_1$ commute even when
+$\Pi_i^+,\Pi_i^-$ do not. Their positive drops are projections:
+\[
+ (Q_1-Q_0)_+=A(I-B)(I-\Pi_i^+),\qquad
+ (Q_0-Q_1)_+=(I-A)B(I-\Pi_i^-).
+\]
+
+For a fixed $S$, put
+$D_i(S)=(Q_S-Q_{S\triangle\{i\}})_+$.
+If $i\in S$, then
+\[
+ D_i(S)=
+ \left(\prod_{j\in S\setminus\{i\}}\Pi_j^+\right)
+ (I-\Pi_i^+)(I-B_S).
+\]
+The first two factors, for distinct selected $i$, are mutually
+orthogonal projections: their product contains both $\Pi_i^+$ and
+$I-\Pi_i^+$. Their sum is at most $I-A_S$, so
+$\sum_{i\in S}D_i(S)\preceq Q_S$.
+The same argument for the unselected coordinates gives
+$\sum_{i\notin S}D_i(S)\preceq Q_S$.
+Thus
+\[
+ \sum_iD_i(S)\preceq2Q_S.
+\]
+For commuting projections, the squared difference is the sum of its
+two positive drops. Averaging over the cube, which is invariant under
+each coordinate flip, gives
+\[
+ \E_S\sum_i(Q_S-Q_{S\triangle\{i\}})^2
+   =2\E_S\sum_iD_i(S)\preceq4M.
+\]
+The operator-valued Walsh identity is
+\[
+ \E_S\sum_i(Q_S-Q_{S\triangle\{i\}})^2
+       =4\sum_J|J|\widehat Q_J^{\,2}.
+\]
+Character orthogonality removes every cross term; no commutation
+between different Walsh coefficient operators is needed.
+This proves the first inequality in
+\eqref{eq:product-support-energy}. Every $\widehat Q_J$ is
+self-adjoint, so its square is positive. Dropping degree one and
+using $|J|\ge2$ gives the second inequality.
+
+For sharpness, take $\Pi_i^+=\Pi_i^-=0$ at two active coordinates
+and take all other projections to be the identity. Then
+$Q_S=(I-x_1x_2 I)/2$, so $M=I/2$ and the high-degree energy
+is $I/4$.
+\end{proof}
+
+\subsection{Every exact entropy-equality background}
+
+Let $\psi_0$ be a fixed pure state with $D(\psi_0)=0$.
+For every cut let $P_S^L$ and $P_S^R$ denote the support projections
+of its reduced states on $AS$ and $B(E\setminus S)$, extended to the
+full space. Define
+\begin{equation}\label{eq:markov-support-operators}
+ Q_S=(I-P_S^L)(I-P_S^R),\qquad
+ \mathsf G=\E_SQ_S-\frac{Q_\varnothing+Q_E}{2},\qquad
+ \mathsf H=\sum_{|J|\ge2}\widehat Q_J^{\,2}.
+\end{equation}
+The two factors of $Q_S$ act on opposite sides of its cut, so $Q_S$
+is an orthogonal projection. It is the simultaneous kernel projection
+at that cut, rather than a single marginal kernel projection.
+
+\begin{theorem}[Support geometry at Markov equality]
+\label{thm:markov-support-half}
+For every finite-dimensional $\psi_0$ with $D(\psi_0)=0$,
+\begin{equation}\label{eq:markov-support-half}
+ 0\preceq\mathsf H\preceq\frac12\mathsf G.
+\end{equation}
+Thus $\mathsf G$ is positive semidefinite. The constant $1/2$ is
+sharp. The result includes nonfaithful terminal marginals and coherent
+excitations between distinct classical sectors of the equality state.
+\end{theorem}
+
+\begin{proof}
+For zero helpers all fields are constant, and for one helper they
+are affine; the operator assertion is immediate. Suppose $h\ge2$.
+Every split conditional mutual information in
+\eqref{eq:averaged-deficit} vanishes. The chain rule therefore gives
+the Markov-tree conditions for the star centered at $A$.
+The root-splitting theorem of Poulin and Hastings
+\cite[Appendix~A, Theorem~2]{poulinhastings}, extending the
+Hayden--Jozsa--Petz--Winter structure theorem
+\cite[Theorem~6]{hjpw}, gives, after restricting each occupied
+marginal factor to its support,
+\begin{equation}\label{eq:markov-star-splitting}
+ \HH_A^0=\operatorname{supp}\rho_A^0
+      =\bigoplus_j\bigotimes_i\HH_{A_i^j},\qquad
+ \rho_{AE}^0=\bigoplus_jp_j\bigotimes_i\rho_{A_i^jE_i}^j,
+ \quad p_j>0.
+\end{equation}
+Every $\rho_{A_i^j}$ is faithful on its restricted factor.
+Purifying each local state minimally gives, up to a fixed isometry
+on the occupied support of $B$,
+\[
+ \HH_B^0=\operatorname{supp}\rho_B^0
+      =\bigoplus_j\bigotimes_i\HH_{B_i^j},\qquad
+ \psi_0=\sum_j\sqrt{p_j}\bigotimes_i\omega_i^j,
+ \quad \omega_i^j\in A_i^jE_iB_i^j.
+\]
+Each $\rho_{B_i^j}$ is faithful on the chosen purification factor.
+Keep the unused terminal complements
+$\HH_A^\perp,\HH_B^\perp$ in the ambient space.
+
+All cut support projections preserve the joint terminal blocks
+$(j,k)$, $(\perp,k)$, $(j,\perp)$ and $(\perp,\perp)$.
+The two occupied sector labels $j,k$ need not coincide.
+On the $(j,k)$ block, group the factors as
+$A_i^j\otimes E_i\otimes B_i^k$.
+Let $\Pi_i^+$ be the support of $\rho_{A_i^jE_i}^j$, with
+identity on $B_i^k$, and let $\Pi_i^-$ be the support of
+$\rho_{E_iB_i^k}^k$, with identity on $A_i^j$.
+Then
+\[
+ P_S^L=\prod_{i\in S}\Pi_i^+,\qquad
+ P_S^R=\prod_{i\notin S}\Pi_i^-.
+\]
+The same-site pair may fail to commute, while different sites commute.
+Here $Q_\varnothing=Q_E=0$, so
+Lemma~\ref{lem:product-support-half} gives
+$\mathsf H\preceq\mathsf G/2$.
+
+On $(\perp,k)$, every left support vanishes and
+$Q_S=I-\prod_{i\notin S}\Pi_i^-$.
+Simultaneously diagonalize these different-site projections.
+On a joint eigenspace with $r$ failed projections, the field is zero
+if $r=0$. If $r\ge1$, it is
+$q_S=1-\one_{\{F\subseteq S\}}$, where $F$ is the failed set.
+Its mean is $1-2^{-r}$, and its endpoints are one and zero.
+Its nonconstant Walsh coefficients on subsets of $F$ have magnitude
+$2^{-r}$. Hence, on this eigenspace,
+\begin{equation}\label{eq:one-sided-support-energy}
+ \mathsf G=\frac12-2^{-r},\qquad
+ \mathsf H=\frac{2^r-r-1}{4^r}.
+\end{equation}
+For $r=1$, both vanish. More usefully, the weighted high-degree
+energy satisfies
+\[
+ \mathsf K:=\sum_{|J|\ge2}|J|\widehat Q_J^{\,2}
+   =\frac{r(2^{r-1}-1)}{4^r}
+   =\frac{r}{2^r}\mathsf G
+   \le\frac12\mathsf G.
+\]
+The last step uses $r\le2^{r-1}$. Thus
+$\mathsf H\le\mathsf K/2\le\mathsf G/4$.
+The $(j,\perp)$ block is the reflected version, with the same bound.
+On $(\perp,\perp)$, $Q_S=I$ for every cut, so
+$\mathsf G=\mathsf H=0$.
+The blocks exhaust the excitation space and reduce every
+$\widehat Q_J$ and its square. Their direct sum proves
+\eqref{eq:markov-support-half}; an arbitrary coherent superposition
+of blocks is therefore included.
+Sharpness is realized by a rare helper-helper pair at its product
+boundary, as in the graph examples.
+\end{proof}
+
+This proof uses the established Markov-star structure theorem.
+Its additional conclusions are the support-projection inequality and
+the fluctuation consequences below.
+
+\begin{corollary}[Near equality concentrates the opening at degree two]
+\label{cor:opening-quadratic}
+Let $\mathsf G_{\rm one}$ be the restriction of $\mathsf G$ to the
+joint terminal sectors outside exactly one of
+$\operatorname{supp}\rho_A^0$ and $\operatorname{supp}\rho_B^0$,
+extended by zero on the other sectors. Put
+\[
+ \mathsf W=\sum_{|J|\ge3}(|J|-2)\widehat Q_J^{\,2}.
+\]
+Then
+\begin{equation}\label{eq:opening-quadratic-remainder}
+ \frac12\mathsf G-\mathsf H
+      \succeq\frac14\mathsf G_{\rm one}+\frac12\mathsf W.
+\end{equation}
+For an excitation $\phi$ with
+$d_\phi=\inner{\phi}{\mathsf G\phi}>0$, if
+\[
+ \inner{\phi}{\mathsf H\phi}\ge
+             \left(\frac12-\tau\right)d_\phi,
+ \qquad 0\le\tau\le\frac12,
+\]
+then
+\[
+ \inner{\phi}{\mathsf G_{\rm one}\phi}\le4\tau d_\phi,\qquad
+ \sum_{|J|\ge3}(|J|-2)\norm{\widehat Q_J\phi}^2
+                                      \le2\tau d_\phi.
+\]
+The first bound concerns deficit weight, not raw excitation norm.
+\end{corollary}
+
+\begin{proof}
+On an occupied $(j,k)$ block,
+Lemma~\ref{lem:product-support-half} gives the positive decomposition
+\[
+ \frac12\mathsf G-\mathsf H
+ =\frac12\left(\mathsf G-\sum_J|J|\widehat Q_J^{\,2}\right)
+   +\frac12\sum_{|J|=1}\widehat Q_J^{\,2}
+   +\frac12\mathsf W
+ \succeq\frac12\mathsf W.
+\]
+On a one-sided block,
+$\mathsf H=(\mathsf K-\mathsf W)/2$ and the preceding proof gives
+$\mathsf K\preceq\mathsf G/2$. Consequently
+$\mathsf G/2-\mathsf H\succeq\mathsf G/4+\mathsf W/2$.
+All terms vanish on the block outside both terminal supports.
+Taking their direct sum proves
+\eqref{eq:opening-quadratic-remainder}, and evaluating it on
+$\phi$ proves the stated estimates.
+A one-sided single-failure direction has
+$\mathsf G=\mathsf H=0$ and can carry arbitrary affine amplitude;
+this is why the conclusion cannot control its norm.
+\end{proof}
+
+\subsection{The singular amplitude expansion}
+
+The next lemma identifies the simultaneous kernel block as the
+coefficient of the leading entropy and modular-vector singularities.
+The statement and proof use finite-dimensional spectral calculus.
+
+\begin{lemma}[Opening a Schmidt support]\label{lem:amplitude-opening}
+Let $M(s)$ be a normalized $C^2$ matrix-amplitude curve,
+$M(s)=M_0+sN+O(s^2)$ and $\norm{M(s)}_{\rm HS}=1$.
+Let $P_L,P_R$ be the left and right singular support projections of
+$M_0$, put $Q_L=I-P_L$, $Q_R=I-P_R$, and set
+$T=Q_LNQ_R$ and $L_s=\log(1/s^2)$.
+With $\rho(s)=M(s)M(s)^*$ and $K(s)=-\log\rho(s)$ on the support,
+one has
+\begin{align}
+ S(\rho(s))
+  &=S(\rho(0))+s\ell+s^2L_s\norm T_{\rm HS}^2+O(s^2),
+       \label{eq:opening-entropy}\\
+ [K(s)-S(\rho(s))I]M(s)
+  &=[K(0)-S(\rho(0))I]M_0+sL_sT+O(s).
+       \label{eq:opening-modular}
+\end{align}
+Here $\ell$ is the entropy first variation; the second remainder
+is in Hilbert--Schmidt norm. The right singular space is conjugate
+to the physical right subsystem: a physical action by $A\otimes B$
+sends $M$ to $AMB^T$.
+\end{lemma}
+
+\begin{proof}
+Separate the positive spectrum of $M_0M_0^*$ from zero by a fixed
+spectral contour. The large-singular-value projections
+$P_L(s),P_R(s)$ and their complements $Q_L(s),Q_R(s)$ are $C^2$.
+Functional calculus on the separated positive spectrum gives a
+$C^2$ entropy contribution and a $C^1$ modular-amplitude contribution.
+The small amplitude block satisfies
+\[
+ B(s)=Q_L(s)M(s)=M(s)Q_R(s),\qquad
+ Q_L(s)M(s)P_R(s)=0.
+\]
+Differentiating the second identity at zero gives
+$Q_L'(0)M_0+Q_LNP_R=0$. Thus
+\[
+ B(0)=0,\qquad B'(0)=Q_L'(0)M_0+Q_LN=Q_LNQ_R=T,
+\]
+so $B(s)=sC(s)$ with $C(s)=T+O(s)$.
+The entropy of this small singular block is exactly
+\[
+ -\tr BB^*\log(BB^*)
+   =s^2L_s\norm{C(s)}_{\rm HS}^2
+           -s^2\tr C(s)C(s)^*\log(C(s)C(s)^*).
+\]
+The last trace is bounded because $x\log x$ extends continuously
+at zero on bounded intervals. Since
+$\norm{C(s)}_{\rm HS}^2=\norm T_{\rm HS}^2+O(s)$ and
+$s^3L_s=O(s^2)$, adding the regular contribution proves
+\eqref{eq:opening-entropy}.
+
+The small-block modular amplitude is
+\[
+ -\log(BB^*)B
+   =sL_sC(s)-s\log(C(s)C(s)^*)C(s)
+   =sL_sT+O(s).
+\]
+The matrix map $C\mapsto\log(CC^*)C$, defined as zero on its
+kernel, is bounded on bounded sets: its singular-value factors
+are $2\sigma\log\sigma$, continuous at zero. This also follows
+from continuous functional calculus on the Hermitian dilation.
+The large block varies by $O(s)$. Centering changes only $O(s)$,
+because \eqref{eq:opening-entropy} gives
+$S(\rho(s))=S(\rho(0))+O(s)$.
+This proves \eqref{eq:opening-modular}.
+\end{proof}
+
+A single-sided kernel projection is insufficient in this lemma.
+An amplitude component in only one marginal kernel may rotate the
+old Schmidt support without creating small Schmidt values at first
+order. The double block $Q_LNQ_R$ removes that rotation.
+
+\begin{theorem}[Sharp coefficient along regular support-opening paths]
+\label{thm:regular-opening-half}
+Fix a normalized pure state $\psi_0$ with $D(\psi_0)=0$ and the
+operators \eqref{eq:markov-support-operators}. Let $\psi(s)$ be a
+normalized $C^2$ path with
+\[
+ \psi(s)=\psi_0+s\phi+O(s^2),\qquad
+ d_\phi=\inner{\phi}{\mathsf G\phi}>0.
+\]
+Set $h_\phi=\inner{\phi}{\mathsf H\phi}$.
+For any helper count, as $s\downarrow0$,
+\begin{align}
+ D(\psi(s))&=s^2L_s d_\phi+O(s^2),\label{eq:path-deficit}\\
+ R_2(\psi(s))&=s^2L_s^2h_\phi+O(s^2L_s),\label{eq:path-walsh}
+\end{align}
+where $L_s=\log(1/s^2)$. In particular,
+\begin{equation}\label{eq:path-half-limit}
+ \boxed{\lim_{s\downarrow0}
+ \frac{R_2(\psi(s))}
+ {D(\psi(s))\log(1/D(\psi(s)))}
+       =\frac{h_\phi}{d_\phi}\le\frac12.}
+\end{equation}
+The same upper limsup holds for the normalized covariance tail.
+The coefficient is sharp. The result also applies to a mixed-state
+path admitting a $C^2$ purification, with the purifying system
+absorbed into terminal $B$.
+\end{theorem}
+
+\begin{proof}
+Flatten the amplitude at each cut. With the transpose convention
+in Lemma~\ref{lem:amplitude-opening}, its matrix $T$ unflattens to
+$Q_S\phi$. Thus
+\[
+ f_S(\psi(s))=f_S(\psi_0)+s\ell_S
+              +s^2L_s\norm{Q_S\phi}^2+O(s^2),
+\]
+and
+\[
+ v_S(\psi(s))=v_S(\psi_0)+sL_sQ_S\phi+O(s).
+\]
+The function $D$ is differentiable on the normalized pure-state
+sphere and is everywhere nonnegative. Its first variation vanishes
+at $\psi_0$, so the linear combination of the $\ell_S$ defining
+$D$ is zero. Since $Q_S^2=Q_S$, its quadratic logarithmic
+coefficient is exactly $\inner{\phi}{\mathsf G\phi}$.
+This proves \eqref{eq:path-deficit}.
+
+Theorem~\ref{thm:averaged-compression} at $D=0$ makes the base
+modular-vector field affine. Taking high Walsh coefficients yields
+$\widehat v_J(\psi(s))=sL_s\widehat Q_J\phi+O(s)$ for $|J|\ge2$.
+There are finitely many cuts, so squaring and summing proves
+\eqref{eq:path-walsh}.
+For $d_\phi>0$,
+\[
+ \log(1/D(\psi(s)))=L_s-\log L_s-\log d_\phi+o(1).
+\]
+The quotient therefore tends to $h_\phi/d_\phi$, which is at
+most $1/2$ by Theorem~\ref{thm:markov-support-half}.
+The covariance tail is at most $R_2$.
+For mixed states, any chosen purification gives the same covariance
+Gram matrix and Walsh residual at each parameter, so the pure-state
+argument applies after enlarging $B$.
+
+For sharpness, a rare helper-helper pure pair with Schmidt
+probability $t=s^2$ has $D=h_2(t)/2$ and $R_2=V(t)/4$,
+where $V(t)\sim t\log^2(1/t)$.
+Their quotient tends to $1/2$. A fixed nondegenerate affine
+background gives the same leading coefficient for the optimal
+covariance tail, by Proposition~\ref{prop:graph-spectrum}.
+\end{proof}
+
+The constants hidden in \eqref{eq:path-deficit}--\eqref{eq:path-walsh}
+may depend on the fixed background and path. They are not claimed
+uniform as the background moves. A linear mixture of two fixed
+states, for example, has an analytic flagged purification in
+$s=\sqrt t$; the theorem applies whenever its $d_\phi$ is positive.
+It does not require the canonical square root of an arbitrary
+density-matrix path to be $C^2$ in its original parameter.
+
+The new operator theorem resolves all fixed-background
+support configurations, including terminal kernels and classical
+sector coherences. It does not settle paths with $d_\phi=0$,
+moving equality backgrounds or several changing spectral scales.
+If $d_\phi=0$, it implies $h_\phi=0$, but the displayed expansions
+then provide only $D=O(s^2)$ and $R_2=O(s^2)$.
+No sharp quotient follows from those estimates alone.
+Corollary~\ref{cor:opening-quadratic} describes the necessary
+concentration near degree two for rays approaching the coefficient
+$1/2$; it does not classify the state as a product of graph-pair
+resources. These are bounds on average Walsh error and covariance
+tail, not new maximum-over-cuts bounds.
+
+\subsection{Uniform bounds for pure helper resources}
+
+There is a broad class in which the restriction $d_\phi>0$ and the
+fixed-path hypothesis can both be removed. The product vector used
+as reference is allowed to move with the state. Its maximizing
+property eliminates the tangent directions that would have zero
+opening deficit. This closest-product stationarity is part of the
+established multipartite Schmidt construction
+\cite[proofs of Theorems~1 and~2]{carterethiguchisudbery};
+we use it here to obtain uniform control of the modular-vector
+remainder.
+
+\begin{theorem}[Uniform two-term bound for pure helper resources]
+\label{thm:pure-helper-half}
+Fix finite-dimensional helper spaces
+$\HH_{E_1},\ldots,\HH_{E_h}$, with dimension list $\mathbf d$.
+Let $\xi$ be an arbitrary pure state on their tensor product, with
+trivial terminals. Thus
+$D(\xi)=\E_SS(\rho_S^\xi)$.
+There are constants $C_{\mathbf d}$ and $D_{\mathbf d}>0$ such that
+\begin{equation}\label{eq:pure-helper-two-term}
+ \boxed{R_2(\xi)\le
+ \frac{D(\xi)}2\left[
+       \log\frac1{D(\xi)}+\log\log\frac1{D(\xi)}\right]
+        +C_{\mathbf d}D(\xi)}
+\end{equation}
+whenever $0<D(\xi)<D_{\mathbf d}$.
+In particular, the leading coefficient is $1/2$, uniformly over
+all pure helper states in these spaces. Both logarithmic
+coefficients in \eqref{eq:pure-helper-two-term} are optimal when
+the remainder is $O_{\mathbf d}(D)$ and at least two helpers
+have dimension at least two. If $D=0$, then $\xi$ is a product
+vector and $R_2=0$.
+
+The same estimate holds after tensoring $\xi$ with any independent
+state $\beta$ on terminals and additional helper factors such that
+$D(\beta)=0$: one has exactly
+\begin{equation}\label{eq:independent-background-invariance}
+ D(\beta\otimes\xi)=D(\xi),\qquad
+ R_2(\beta\otimes\xi)=R_2(\xi).
+\end{equation}
+The background may be mixed or may vary with $\xi$. The estimate
+then depends only on the fixed resource dimensions $\mathbf d$.
+The normalized covariance tail inherits the upper bound.
+\end{theorem}
+
+\begin{proof}
+The cases with at most one nontrivial helper factor are immediate,
+so assume there are at least two.
+Choose a unit product vector $\eta=\bigotimes_i\eta_i$ maximizing
+$|\inner{\eta}{\xi}|^2$, and fix its phase so that the overlap
+$a>0$ is real. For every $i$ and every $\zeta_i\perp\eta_i$, vary
+that factor as
+$(\eta_i+z\zeta_i)/(1+|z|^2\norm{\zeta_i}^2)^{1/2}$.
+Stationarity in both real directions of $z$ implies
+\[
+ \inner{\eta_1\otimes\cdots\otimes\zeta_i\otimes\cdots
+                 \otimes\eta_h}{\xi}=0.
+\]
+After local unitaries send $\eta$ to $|0\cdots0\rangle$,
+\begin{equation}\label{eq:closest-product-gauge}
+ \xi=\sqrt{1-\gamma}\,|0\cdots0\rangle+\sqrt\gamma\,\phi,
+ \qquad \norm\phi=1,\qquad \gamma=1-a^2,
+\end{equation}
+where $\phi$ has no vacuum component and no component exciting
+only one helper. Both $D$ and $R_2$ are invariant under these
+local unitaries.
+
+Small $D$ forces $\gamma$ to be small uniformly. Let $\lambda_i$
+be the largest eigenvalue of $\rho_{E_i}$ and let $\Pi_i$ be a
+corresponding rank-one projector. Since
+$1-\lambda_i\le-\log\lambda_i\le S(\rho_{E_i})$ and the local
+projections commute,
+\[
+ I-\prod_i\Pi_i\preceq\sum_i(I-\Pi_i).
+\]
+The maximizing product vector does at least as well as this
+particular choice, so
+\begin{equation}\label{eq:product-distance-control}
+ \gamma\le\sum_iS(\rho_{E_i})\le h2^hD.
+\end{equation}
+Here every cut entropy is nonnegative and appears in $D$ with
+weight $2^{-h}$. This also proves the assertion at $D=0$.
+
+We require uniform versions of the amplitude estimates, rather
+than pointwise bounds for fixed directions. For any cut, flatten
+\[
+ \xi_\phi(s)=\sqrt{1-s^2}\,|0\cdots0\rangle+s\phi,
+ \qquad s=\sqrt\gamma.
+\]
+Its base amplitude has one singular value equal to one. For
+$|s|\le1/16$, the operator norm of the reduced-state difference
+from its rank-one base is at most $4|s|\le1/4$.
+The circle $|z-1|=1/2$ therefore isolates the large eigenvalue
+and has resolvent norm at most four, uniformly in every unit
+$\phi$ and every cut. The amplitude and its first two
+derivatives are uniformly bounded. Differentiating the resolvent
+formula once and twice gives uniform bounds for the separated
+spectral projections and their derivatives.
+Thus the small-block identity in
+Lemma~\ref{lem:amplitude-opening} has a uniform $O(s^2)$
+remainder.
+The remaining bounds use only boundedness of
+$x\log x$ and $\sigma\log\sigma$ on fixed bounded intervals,
+with matrix sizes bounded by the fixed resource dimension.
+The regular entropy first variation at the rank-one base is
+zero. Consequently, with $L=\log(1/\gamma)$,
+\begin{equation}\label{eq:pure-helper-uniform-expansion}
+ f_S=\gamma L\norm{Q_S\phi}^2+O_{\mathbf d}(\gamma),
+ \qquad
+ v_S=\sqrt\gamma LQ_S\phi+O_{\mathbf d}(\sqrt\gamma),
+\end{equation}
+uniformly over all such $\phi$ and cuts.
+Here $Q_S$ is the projection onto excitations on both sides of
+the cut at the product vacuum. This uniformity follows from
+the common gap and resolvent estimates, not from an upgrade of
+arbitrary pointwise remainder estimates.
+
+Decompose $\phi=\sum_{|I|\ge2}\phi_I$ into its mutually
+orthogonal excitation-support sectors and put
+$w_I=\norm{\phi_I}^2$, so $\sum_Iw_I=1$.
+On the sector $I$, $Q_S$ acts as the scalar indicator that
+$S$ separates $I$:
+\[
+ q_I(S)=1-\one_{\{I\subseteq S\}}-\one_{\{I\subseteq E\setminus S\}}.
+\]
+If $r=|I|$, its mean is
+$\mu_r=1-2^{1-r}$. Global complement symmetry makes every
+odd Walsh coefficient vanish, so its high-degree energy is
+its variance $\mu_r(1-\mu_r)$.
+Hence
+\begin{equation}\label{eq:pure-helper-direction}
+ d_\phi=\sum_Iw_I\mu_{|I|},\qquad
+ b_\phi=\sum_Iw_I\mu_{|I|}(1-\mu_{|I|}),\qquad
+ \frac12\le d_\phi\le1,\quad b_\phi\le\frac12d_\phi.
+\end{equation}
+Averaging and applying Parseval to
+\eqref{eq:pure-helper-uniform-expansion} gives uniformly
+\begin{equation}\label{eq:pure-helper-deficit-residual}
+ D=\gamma Ld_\phi+O_{\mathbf d}(\gamma),\qquad
+ R_2=\gamma L^2b_\phi+O_{\mathbf d}(\gamma L).
+\end{equation}
+In particular,
+$R_2\le\tfrac12DL+O_{\mathbf d}(D)$.
+Since $d_\phi\in[1/2,1]$,
+\[
+ \log(1/D)=L-\log L-\log d_\phi+O_{\mathbf d}(1/L),
+\]
+and therefore
+$L=\log(1/D)+\log\log(1/D)+O_{\mathbf d}(1)$.
+This proves \eqref{eq:pure-helper-two-term}.
+
+For optimality, take a pure pair between two helpers with
+Schmidt probabilities $(1-p,p)$ and put all other helpers in
+pure product states. Then
+\[
+ D=\frac12h_2(p),\qquad R_2=\frac14V(p),\qquad
+ V(p)=p(1-p)\left[\log\frac{1-p}{p}\right]^2.
+\]
+Writing $q=\log(1/D)$ gives
+\begin{equation}\label{eq:pair-two-term}
+ R_2=\frac D2\,[q+\log q-1-\log2]+o(D).
+\end{equation}
+Neither logarithmic coefficient in
+\eqref{eq:pure-helper-two-term} can be decreased while
+retaining an $O(D)$ remainder.
+
+Finally, purify $\beta$ into the excluded terminal if needed.
+Entropies add under the tensor product and the centered modular
+vectors satisfy
+\[
+ v_S(\beta\otimes\xi)
+       =v_S(\beta)\otimes\xi+\beta\otimes v_S(\xi),
+\]
+where $\beta$ denotes the chosen purified vector in this
+identity. The first field is affine by exact equality in
+Theorem~\ref{thm:averaged-compression}. Its high Walsh
+coefficients vanish, proving
+\eqref{eq:independent-background-invariance}.
+The covariance-tail conclusion follows from
+\eqref{eq:averaged-tail}.
+\end{proof}
+
+The excitation formula also describes near equality in this class.
+For the state-dependent closest-product gauge,
+$b_\phi/d_\phi$ is a weighted mean of $2^{1-r}$, with weights
+proportional to $w_I\mu_r$. Thus
+\[
+ \frac12-\frac{b_\phi}{d_\phi}
+       \ge\frac3{16}\sum_{|I|\ge3}w_I.
+\]
+In combination with \eqref{eq:pure-helper-deficit-residual},
+this shows that an asymptotically extremizing sequence must
+concentrate its excitation weight on two-helper supports.
+Conversely, that concentration gives the leading coefficient
+$1/2$. This identifies the leading interaction support and
+does not assert factorization into independent physical pairs.
+
+The sharpness statement for the bare helper resource concerns $R_2$:
+its best covariance tail beyond $h+1$ can be smaller, and is zero
+for an isolated two-helper pair. For the pair example, adding
+the fixed terminal-helper background of
+Proposition~\ref{prop:graph-spectrum} makes the optimal tail
+attain the same two-term expansion. With one weak edge that
+proposition gives the tail as $V(p)/4+O(V(p)^2)$.
+Since $V(p)^2=O(D^2\log^2(1/D))=o(D)$, the correction does
+not change \eqref{eq:pair-two-term}.
+
+Theorem~\ref{thm:pure-helper-half} includes arbitrary sequences,
+moving closest product vectors, nonanalytic approaches, and
+directions whose first support-opening coefficient in an
+arbitrarily fixed gauge vanishes. It does not cover coherent
+perturbations of arbitrary Markov backgrounds with collapsing
+occupied marginal spectra. Such a state need not split into an
+independent pure helper resource and an exact-equality background.
+

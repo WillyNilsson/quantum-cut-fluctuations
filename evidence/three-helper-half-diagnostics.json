@@ -1,0 +1,584 @@
+{
+  "status": "all checks passed",
+  "seed": 2026121404,
+  "exact_checks": [
+    "six normalized face deficits sum to 2D",
+    "face Gram is diag(0,0,0,2,0,2,2,6) in Walsh coordinates",
+    "each normalized face has positive coefficient mass 1/2"
+  ],
+  "analytic_scope": "the finite matrix identities are exact; state samples are diagnostics",
+  "states_checked": 19,
+  "finite_delta_checks": 95,
+  "results": [
+    {
+      "case": "random_rank1_0",
+      "D": 0.3799545864695604,
+      "R2": 0.07910369468879798,
+      "degree_three_energy": 0.004039460253266611,
+      "weighted_energy": 0.0871826151953312,
+      "minimum_face_deficit": 0.1113739479720694,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 3.3115139845271475
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 4.074946400268999
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 11.62388248885289
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 50.93651912042717
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 154.9490188170408
+        }
+      ]
+    },
+    {
+      "case": "random_rank1_1",
+      "D": 0.3837677323525752,
+      "R2": 0.07724168295156676,
+      "degree_three_energy": 0.004499464875899934,
+      "weighted_energy": 0.08624061270336664,
+      "minimum_face_deficit": 0.10959115061485414,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 3.3437692652433046
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 4.101749193043832
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 11.647800808292109
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 50.96195435917369
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 154.98858022513622
+        }
+      ]
+    },
+    {
+      "case": "random_rank1_2",
+      "D": 0.37386838047757176,
+      "R2": 0.06513654129083828,
+      "degree_three_energy": 0.0047925229176637475,
+      "weighted_energy": 0.07472158712616578,
+      "minimum_face_deficit": 0.09773489803949267,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 3.2600278228722237
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 4.032157114050439
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 11.585701178289742
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 50.895919825963006
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 154.8858727071843
+        }
+      ]
+    },
+    {
+      "case": "random_rank2_0",
+      "D": 0.34218651863152916,
+      "R2": 0.07922790785375175,
+      "degree_three_energy": 0.011387135902472645,
+      "weighted_energy": 0.10200217965869704,
+      "minimum_face_deficit": 0.0664823709293085,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 2.9919497554159875
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 3.809230055845783
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 11.386846975345499
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 50.684543214765775
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 154.55713077577983
+        }
+      ]
+    },
+    {
+      "case": "random_rank2_1",
+      "D": 0.30931267010616903,
+      "R2": 0.08431295604198272,
+      "degree_three_energy": 0.009628329266872598,
+      "weighted_energy": 0.10356961457572791,
+      "minimum_face_deficit": 0.0642722532656812,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 2.7136565734912046
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 3.5775614371779856
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 11.180328777470887
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 50.46514929265292
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 154.2159605387103
+        }
+      ]
+    },
+    {
+      "case": "random_rank2_2",
+      "D": 0.37040660449945406,
+      "R2": 0.06577974192339894,
+      "degree_three_energy": 0.008969174324822844,
+      "weighted_energy": 0.08371809057304463,
+      "minimum_face_deficit": 0.06263997020254375,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 3.2307412334793053
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 4.007813955471083
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 11.563981255499275
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 50.8728263360757
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 154.84995487313557
+        }
+      ]
+    },
+    {
+      "case": "random_rank8_0",
+      "D": 0.12941433459475293,
+      "R2": 0.03670086849305802,
+      "degree_three_energy": 0.004785310028472129,
+      "weighted_energy": 0.04627148855000228,
+      "minimum_face_deficit": 0.01471030639209231,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 1.1870278969330164
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 2.301314895629292
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 10.046626955509256
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 49.263355287478376
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 152.34785613432948
+        }
+      ]
+    },
+    {
+      "case": "random_rank8_1",
+      "D": 0.11548623324566187,
+      "R2": 0.03705775945314663,
+      "degree_three_energy": 0.004110629273842761,
+      "weighted_energy": 0.04527901800083215,
+      "minimum_face_deficit": 0.01659733330342772,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 1.0683935273088083
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 2.2017063685403264
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 9.958583437636577
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 49.17022479430937
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 152.20314608097175
+        }
+      ]
+    },
+    {
+      "case": "random_rank8_2",
+      "D": 0.1532262673873963,
+      "R2": 0.04056857321189266,
+      "degree_three_energy": 0.005526936015622749,
+      "weighted_energy": 0.05162244524313816,
+      "minimum_face_deficit": 0.01461023488614166,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 1.3896339353994416
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 2.4712807172226343
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 10.19705436575931
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 49.42254551862613
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 152.5952311516319
+        }
+      ]
+    },
+    {
+      "case": "random_rank32_0",
+      "D": 0.035460058767930125,
+      "R2": 0.013462730333942241,
+      "degree_three_energy": 0.0016246825538948932,
+      "weighted_energy": 0.01671209544173203,
+      "minimum_face_deficit": 0.003881260866925057,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 0.3835288027883419
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 1.625977188348332
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 9.451889465319056
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 48.63488626947568
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 151.3714725778948
+        }
+      ]
+    },
+    {
+      "case": "random_rank32_1",
+      "D": 0.03225528304158276,
+      "R2": 0.01246514588905938,
+      "degree_three_energy": 0.00144746400610809,
+      "weighted_energy": 0.01536007390127556,
+      "minimum_face_deficit": 0.004371424803798485,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 0.35588961384593487
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 1.602774085983126
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 9.431567764057808
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 48.61343913043121
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 151.33815911136566
+        }
+      ]
+    },
+    {
+      "case": "random_rank32_2",
+      "D": 0.032038992398205846,
+      "R2": 0.011669839459522754,
+      "degree_three_energy": 0.0016236200640908924,
+      "weighted_energy": 0.01491707958770454,
+      "minimum_face_deficit": 0.002925330430493145,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 0.35402312586662493
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 1.6012076185948962
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 9.430196163602469
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 48.611991636646145
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 151.3359107604422
+        }
+      ]
+    },
+    {
+      "case": "degenerate_product_tangent_0.03",
+      "D": 1.732757960145323e-05,
+      "R2": 0.00010740585344042255,
+      "degree_three_energy": 5.4750252731987125e-31,
+      "weighted_energy": 0.00010740585344042255,
+      "minimum_face_deficit": 5.77585986714713e-06,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 0.07457277374746211
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 1.3685477313120746
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 9.227009114420582
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 48.39765747799522
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 151.0030138858131
+        }
+      ]
+    },
+    {
+      "case": "degenerate_product_tangent_0.01",
+      "D": 2.807535298455605e-07,
+      "R2": 2.3555012998451253e-06,
+      "degree_three_energy": 2.8289419401778234e-31,
+      "weighted_energy": 2.3555012998451253e-06,
+      "minimum_face_deficit": 9.358450990681076e-08,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 0.07442026594869121
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 1.3684234443704328
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 9.22690088152225
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 48.397543358652854
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 151.00283665118027
+        }
+      ]
+    },
+    {
+      "case": "degenerate_product_tangent_0.003",
+      "D": 2.860378293926616e-09,
+      "R2": 3.087171751525739e-08,
+      "degree_three_energy": 3.7635075801004e-31,
+      "weighted_energy": 3.087171751525739e-08,
+      "minimum_face_deficit": 9.534594173489643e-10,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 0.07441777971651804
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 1.3684214182712504
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 9.226899117135668
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 48.397541498307326
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 151.00283376194486
+        }
+      ]
+    },
+    {
+      "case": "multiple_scales_0.03",
+      "D": 0.005252748292050247,
+      "R2": 0.015953277413639402,
+      "degree_three_energy": 1.0207720484351238e-34,
+      "weighted_energy": 0.015953277413639402,
+      "minimum_face_deficit": 0.0003021562507713252,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 0.12103027355908835
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 1.4066954794670667
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 9.260246258068145
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 48.432704902238605
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 151.05744537363398
+        }
+      ]
+    },
+    {
+      "case": "multiple_scales_0.01",
+      "D": 0.0007517112292307684,
+      "R2": 0.0031007210863887528,
+      "degree_three_energy": 6.397016268288433e-36,
+      "weighted_energy": 0.0031007210863887528,
+      "minimum_face_deficit": 2.8088835285136962e-05,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 0.08113327461964251
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 1.3739015865950683
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 9.231671761045668
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 48.40257376382906
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 151.01064920395
+        }
+      ]
+    },
+    {
+      "case": "multiple_scales_0.003",
+      "D": 8.396384543818067e-05,
+      "R2": 0.0004465721310920684,
+      "degree_three_energy": 3.557354298474038e-36,
+      "weighted_energy": 0.0004465721310920684,
+      "minimum_face_deficit": 2.2781414074218853e-06,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 0.07516882771800122
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 1.3690335658049597
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 9.227432197555451
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 48.39810357181205
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 151.00370669814473
+        }
+      ]
+    },
+    {
+      "case": "exact_zero_product",
+      "D": 0.0,
+      "R2": 0.0,
+      "degree_three_energy": 0.0,
+      "weighted_energy": 0.0,
+      "minimum_face_deficit": 0.0,
+      "bounds": [
+        {
+          "delta": 0.0001,
+          "upper_bound_for_weighted_energy": 0.07441775412550017
+        },
+        {
+          "delta": 0.003,
+          "upper_bound_for_weighted_energy": 1.3684213974164352
+        },
+        {
+          "delta": 0.03,
+          "upper_bound_for_weighted_energy": 9.226899098974684
+        },
+        {
+          "delta": 0.2,
+          "upper_bound_for_weighted_energy": 48.39754147915863
+        },
+        {
+          "delta": 0.5,
+          "upper_bound_for_weighted_energy": 151.00283373220572
+        }
+      ]
+    }
+  ]
+}

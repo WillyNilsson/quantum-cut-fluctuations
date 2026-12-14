@@ -1,0 +1,16 @@
+{
+  "pages": 21,
+  "sha256": "d177571d8d359fc2e1d7fcc1dafe0359d8e72abd7edf2bbbadf95122a24da763",
+  "size_bytes": 220488,
+  "engine": "Tectonic",
+  "source": "manuscript.tex",
+  "source_sha256": {
+    "manuscript.tex": "32e90e23a3de79a61227459302b6d1eab050cf793679829206ca127b6b089557",
+    "extensions/entropy-rigidity.tex": "ca6e1b272ac36ca7408f34f3ba6402a0a655a4e8dc14c21f93e4c0a61f7c417c",
+    "extensions/two-helper-cycle.tex": "478e06c682e97b8c6159ca68befea835b3f8ed2b6346491b5c69ae6cc8217c32",
+    "extensions/two-helper-sharp.tex": "6cc5216eeb6199ebd6d4845ed26d08ab4d53f4914d78eccec2dafb512ae1fa18",
+    "references.bib": "787fe94e73a0c034bb2ad5fa84c5787623b291079ae99e42e1e35968cd1e70a0"
+  },
+  "undefined_reference_markers": false,
+  "visual_review": "All21pages inspected; appendix reviewed separately after the finite certificate was added."
+}
