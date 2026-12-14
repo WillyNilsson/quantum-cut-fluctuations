@@ -2,9 +2,9 @@
 
 An entropy inequality constrains mean information. This paper proves that a universally valid inequality close to equality also constrains the fluctuations of its associated information observable. Several independent inequalities therefore force several directions of the joint covariance to become small. The result applies to finite quantum channels, permits singular output states and has explicit constants.
 
-The network application concerns many cuts with almost the same minimum entropy. With `h` helper laboratories, their centered modular vectors admit a simultaneous approximation in at most `h+1` real directions. At fixed laboratory dimensions the squared error has order `epsilon log(1/epsilon)`. For **two helpers**, we determine the **optimal universal leading constant, 1/4**, and give a five-pair network attaining it while its minimum-cut entropy stays fixed and positive.
+For all cuts of a network with `h` helpers, a single average of conditional mutual information controls the covariance outside `h+1` real directions. This allows substantial additive trends in the cut entropies, with no additional helper-count factor in the error bound. A separate uniform theorem handles cuts near the minimum entropy. For **two helpers**, its **optimal universal leading constant is 1/4**, attained by a five-pair network whose minimum-cut entropy stays fixed and positive.
 
-This is the strengthened 14 December 2026 version of the earlier *Fluctuation compression for nearly minimal quantum cuts*. The repository name is retained for continuity.
+This is version 3, dated 14 December 2026, of the earlier *Fluctuation compression for nearly minimal quantum cuts*. The repository name is retained for continuity.
 
 **Read:** [paper PDF](paper.pdf), [LaTeX source](manuscript.tex), [formal claim registry](formal-claims.json), [prior-art review](PRIOR_ART.md), [completion record](COMPLETION.md).
 
@@ -61,6 +61,35 @@ $$
 $$
 
 At simultaneous exact saturation, the covariance has rank at most `m-r`. The singular-value factor quantifies independence of the constraints. Nearly redundant inequalities cannot be counted as well-separated fluctuation constraints.
+
+## Averaged conditional information controls fluctuation geometry
+
+For each subset `S` of the `h` helpers, let `f(S)=S(rho_AS)` and let `v_S` be its centered modular vector. Write `d=dim H_AE`. Define
+
+$$
+D=2^{-h}\sum_{S\subseteq E}f(S)-\frac{f(\varnothing)+f(E)}2
+ =\frac12\,\mathbb E_S I(S:E\setminus S\mid A)\ge0.
+$$
+
+The constant-and-linear Walsh approximation `w_S` lies in one real space of dimension at most `h+1`. Its mean squared residual satisfies
+
+$$
+R_2:=2^{-h}\sum_S\|v_S-w_S\|^2
+\le54D\left(1+\log d+\log\frac3D\right),\qquad0<D\le3/2,
+$$
+
+and the sharper asymptotic estimate is
+
+$$
+\boxed{\frac1{2^h}\sum_{j>h+1}\lambda_j(C)\le R_2
+ \le\left(\frac32+o_d(1)\right)D\log(1/D).}
+$$
+
+At `D=0`, every vector has the exact affine representation. The parameterized bound in the manuscript is valid for every `D`, covers pure and mixed states with singular marginals, and depends only on `D,d`. The dimension term can grow with the number of helpers; the theorem removes an additional explicit helper-count multiplier. It controls mean squared error over all cuts. A selected family of `m` cuts incurs the density factor `2^h/m`.
+
+The hypothesis does not require the cut entropies themselves to be almost equal. An asymmetric five-pair example has a fixed nonzero entropy range while `D` tends to zero. Its optimal normalized covariance tail has leading coefficient `1/2` relative to `D log(1/D)`. The optimal universal coefficient therefore remains between **1/2 and 3/2**. The logarithmic order is necessary, while the general constant is open.
+
+The proof combines scalar submodularity, a Hilbert-valued Walsh inequality for correlated random uncrossing, and the signed quantum rigidity bound with one common smoothing parameter. The classical unconditioned information measure is established as uniform intricacy; the proposed contribution is its quantitative control of quantum fluctuation geometry.
 
 ## Nearly minimal cuts
 
@@ -122,13 +151,13 @@ A four-pair cycle gives a second explicit example, using only two qubits per lab
 
 The finite Lean development constructs the membership-class partial order **from the actual generated set family**, proves its order isomorphism with the lower-set lattice, and establishes the common-space theorem directly for that family. It also checks the baseline shift, the empty-ground case, the submodular closure bound, vector reconstruction, dimension bounds and exact finite covariance certificates.
 
-The final registry contains **105 declarations: 92 theorems and 13 authored definitions, abbreviations or structures**, across eight finite implementation modules. The four-cycle extension checks graph incidence, the Gram matrix and its inverse, a real lower bound of 1/7 and an attaining unit normal. Its characteristic polynomial is checked by exact Python arithmetic.
+The final registry contains **149 declarations: 123 theorems and 26 authored definitions, abbreviations or structures**, across eleven implementation modules. The new geometric layer constructs the quarter-defect common subspace and proves actual point-to-subspace distance bounds. It also proves the cycle's exact minimax value `V/7` over every ambient finite-dimensional competitor of dimension at most three, including attainment, arbitrary real isometric embeddings, and `V=0`. The cycle characteristic polynomial is checked by exact Python arithmetic.
 
 The dependency pins are Lean **4.33.1** and Mathlib **0df444a360eaa60ab8c11dca51a86af692955474**. [The registry](formal-claims.json) lists each audited declaration. [The verification receipt](evidence/receipt.json) records source hashes, build and axiom checks, and a fresh imported-environment kernel replay. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-**All final local gates passed:** strict build (1,865 jobs), all 105 registered axiom checks, and the full fresh imported-environment kernel replay. The replay took 315.956 seconds; every recorded input hash remained unchanged.
+**All final local gates passed:** strict build (2,389 jobs), all 149 registered axiom checks, and the full fresh imported-environment kernel replay. The replay took 346.593 seconds; all 18 recorded input hashes remained unchanged. [The geometric formalization report](ROUND3_FORMAL_REPORT.md) states the exact theorem interfaces.
 
-The entropy calculus, Glaeser descent, general channel and mixed-state arguments, general covariance-tail principle, subspace minimax interpretation, quantum-state realization and small-defect asymptotics retain written-proof scope. The finite Lean replay does not establish the analytic paper end to end. Separate AI mathematical reviews and numerical diagnostics are recorded as internal checks; no independent human peer review is claimed.
+The entropy calculus, Glaeser descent, general channel and mixed-state arguments, averaged-information theorem and its Walsh lemma, general covariance-tail principle, five-pair parameterized minimax formula, quantum-state realization and small-defect asymptotics retain written-proof scope. The Lean replay does not establish the analytic paper end to end. Separate AI mathematical reviews and numerical diagnostics are recorded as internal checks; no independent human peer review is claimed.
 
 ## Reproduce
 
@@ -154,16 +183,24 @@ Optional matrix diagnostics, with NumPy and Matplotlib installed, are:
 python3 tools/quantum_diagnostics.py
 python3 tools/check_entropy_rigidity.py
 python3 tools/check_five_pair.py --quantum
+python3 tools/check_averaged_compression.py
+python3 tools/check_uncrossing.py
+```
+
+The graph spectra additionally have an exact rational characteristic-polynomial checker, requiring SymPy and NumPy:
+
+```bash
+python3 tools/check_graphs.py
 ```
 
 These computations detect errors in examples and formulas; universal statements are proved in the manuscript. To typeset it with Tectonic, run `tectonic -X compile manuscript.tex`; an ordinary LaTeX installation with the declared packages also works.
 
-The [certXiv configuration](certxiv.json) identifies the exact Python checker and Lean project. Publication, venue replay and review outcomes require their actual receipts. A source configuration alone does not establish those outcomes.
+The [certXiv configuration](certxiv.json) identifies the exact Python checker and Lean project for possible future use. CertXiv activity is paused at the user's direction. This revision is a GitHub research release; no venue publication or venue verification is claimed.
 
 ## Prior work, scope and credit
 
 The classical Glaeser inequality, entropy derivatives in amplitude coordinates, entropy regularity on the pure-state sphere, and modular identities at strong-subadditivity saturation are established ingredients. Boes, Ng and Wilming already imply a linear single-state varentropy bound near maximum entropy. Yang supplies an earlier CMI-specific logarithmic estimate. The cut closure uses the separator construction of Devanur and coauthors, and its bipartite obstruction occurs in Vondrak's work. The exact minimizing-cut result is earlier work in this research project. These sources are cited in the paper and discussed in [PRIOR_ART.md](PRIOR_ART.md).
 
-The contribution proposed here is the explicit general channel-entropy theorem, its sharp sign-sensitive leading coefficient, the conditioned covariance consequence, and the sharp two-helper network theorem. The literature review is bounded and does not establish priority. The Gaussian statements are mathematical proxy bounds; operational distillation rates and changing-state central-limit limits require additional results.
+The contribution proposed here is the explicit general channel-entropy theorem, its sharp sign-sensitive leading coefficient, the conditioned covariance consequence, the averaged conditional-information compression theorem, and the sharp two-helper network theorem. The literature review is bounded and does not establish priority. The Gaussian statements are mathematical proxy bounds; operational distillation rates and changing-state central-limit limits require additional results.
 
 Willy Nilsson directed and coordinated the project. ChatGPT performed the mathematics, formalization, implementation, internal review and writing under his direction. The paper is offered under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). This paper license does not select a separate license for the proof or verification code.

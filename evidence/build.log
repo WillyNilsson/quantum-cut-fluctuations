@@ -1,21 +1,4 @@
-ℹ [1858/1865] Replayed NearMinimum.CovarianceWitness
-info: NearMinimum/CovarianceWitness.lean:158:0: 'NearCut.CovarianceWitness.gram_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: NearMinimum/CovarianceWitness.lean:159:0: 'NearCut.CovarianceWitness.eigenvectors_left_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: NearMinimum/CovarianceWitness.lean:160:0: 'NearCut.CovarianceWitness.eigenvectors_right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: NearMinimum/CovarianceWitness.lean:161:0: 'NearCut.CovarianceWitness.complete_diagonalization' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: NearMinimum/CovarianceWitness.lean:162:0: 'NearCut.CovarianceWitness.eigenvector_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: NearMinimum/CovarianceWitness.lean:163:0: 'NearCut.CovarianceWitness.eigenbasis_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: NearMinimum/CovarianceWitness.lean:164:0: 'NearCut.CovarianceWitness.eigenbasis_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: NearMinimum/CovarianceWitness.lean:165:0: 'NearCut.CovarianceWitness.interaction_eigenvalue' depends on axioms: [propext, Quot.sound]
-info: NearMinimum/CovarianceWitness.lean:166:0: 'NearCut.CovarianceWitness.interaction_superposition' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: NearMinimum/CovarianceWitness.lean:167:0: 'NearCut.CovarianceWitness.eigenvalue_four_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: NearMinimum/CovarianceWitness.lean:168:0: 'NearCut.CovarianceWitness.eigenvalue_ten_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: NearMinimum/CovarianceWitness.lean:169:0: 'NearCut.CovarianceWitness.eigenvalue_forty_three_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: NearMinimum/CovarianceWitness.lean:170:0: 'NearCut.CovarianceWitness.positive_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: NearMinimum/CovarianceWitness.lean:171:0: 'NearCut.CovarianceWitness.descendingMode_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: NearMinimum/CovarianceWitness.lean:172:0: 'NearCut.CovarianceWitness.descending_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: NearMinimum/CovarianceWitness.lean:173:0: 'NearCut.CovarianceWitness.seven_direction_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1863/1865] Built NearMinimum.CycleCertificate (35s)
+ℹ [1857/1987] Replayed NearMinimum.CycleCertificate
 info: NearMinimum/CycleCertificate.lean:167:0: 'NearCut.CycleCertificate.incidence_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: NearMinimum/CycleCertificate.lean:168:0: 'NearCut.CycleCertificate.actual_cycle_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: NearMinimum/CycleCertificate.lean:169:0: 'NearCut.CycleCertificate.every_lab_degree_two' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -34,5 +17,28 @@ info: NearMinimum/CycleCertificate.lean:181:0: 'NearCut.CycleCertificate.optimal
 info: NearMinimum/CycleCertificate.lean:182:0: 'NearCut.CycleCertificate.small_spectral_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: NearMinimum/CycleCertificate.lean:183:0: 'NearCut.CycleCertificate.large_spectral_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: NearMinimum/CycleCertificate.lean:184:0: 'NearCut.CycleCertificate.spectral_order' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [1864/1865] Built NearMinimum (39s)
-Build completed successfully (1865 jobs).
+✔ [2381/2389] Built NearMinimum.Closure (1.9s)
+✔ [2382/2389] Built NearMinimum.Valuation (2.1s)
+✔ [2383/2389] Built NearMinimum.Compression (2.9s)
+ℹ [2384/2389] Built NearMinimum.CovarianceWitness (7.1s)
+info: NearMinimum/CovarianceWitness.lean:158:0: 'NearCut.CovarianceWitness.gram_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CovarianceWitness.lean:159:0: 'NearCut.CovarianceWitness.eigenvectors_left_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CovarianceWitness.lean:160:0: 'NearCut.CovarianceWitness.eigenvectors_right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CovarianceWitness.lean:161:0: 'NearCut.CovarianceWitness.complete_diagonalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CovarianceWitness.lean:162:0: 'NearCut.CovarianceWitness.eigenvector_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CovarianceWitness.lean:163:0: 'NearCut.CovarianceWitness.eigenbasis_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CovarianceWitness.lean:164:0: 'NearCut.CovarianceWitness.eigenbasis_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CovarianceWitness.lean:165:0: 'NearCut.CovarianceWitness.interaction_eigenvalue' depends on axioms: [propext, Quot.sound]
+info: NearMinimum/CovarianceWitness.lean:166:0: 'NearCut.CovarianceWitness.interaction_superposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CovarianceWitness.lean:167:0: 'NearCut.CovarianceWitness.eigenvalue_four_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CovarianceWitness.lean:168:0: 'NearCut.CovarianceWitness.eigenvalue_ten_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CovarianceWitness.lean:169:0: 'NearCut.CovarianceWitness.eigenvalue_forty_three_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CovarianceWitness.lean:170:0: 'NearCut.CovarianceWitness.positive_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CovarianceWitness.lean:171:0: 'NearCut.CovarianceWitness.descendingMode_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CovarianceWitness.lean:172:0: 'NearCut.CovarianceWitness.descending_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMinimum/CovarianceWitness.lean:173:0: 'NearCut.CovarianceWitness.seven_direction_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2385/2389] Built NearMinimum.MembershipClasses (3.8s)
+✔ [2386/2389] Built NearMinimum.LatticeBridge (1.6s)
+✔ [2387/2389] Built NearMinimum.GeneratedCompression (1.5s)
+✔ [2388/2389] Built NearMinimum (2.7s)
+Build completed successfully (2389 jobs).

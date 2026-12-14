@@ -1,0 +1,108 @@
+\subsection{Exact spectra of independent pair networks}
+
+A general graph construction gives the same lower coefficient $1/2$
+for the averaged-deficit theorem and connects the near-minimum
+normalization to a classical maximum cut.
+Let $G$ be a nonempty simple graph on the $h\ge2$ helpers, with
+$m$ edges and maximum cut size $M$. Give every helper two independent
+fixed biased pure pairs, one to $A$ and one to $B$, each of entropy
+$t>0$ and variance $T>0$. Give every helper edge a weak pure pair
+with Schmidt probabilities $(p,1-p)$, entropy $w=h_2(p)$ and variance
+\[
+ V=p(1-p)\left(\log\frac{1-p}{p}\right)^2,
+ \qquad 0<p<1/2.
+\]
+Resources at a shared laboratory occupy distinct tensor factors.
+Exactly one fixed pair per helper crosses every terminal cut, so
+\begin{equation}\label{eq:graph-entropies}
+ f(S)=ht+w\,\operatorname{cut}_G(S),\qquad
+ \eps=wM,\qquad D=mw/2.
+\end{equation}
+Thus all cuts are $\eps$-near-minimal, and their dimensions stay fixed
+as $p$ tends to zero for a fixed graph.
+
+\begin{proposition}[Graph covariance spectrum]\label{prop:graph-spectrum}
+Put $L=T/2$, $C_0=hT/2$ and $s=V/4$. The normalized real covariance
+$2^{-h}C$ of all cuts has eigenvalues
+\[
+ L\quad(h\text{ times}),\qquad s\quad(m-1\text{ times}),
+ \qquad \lambda_+,\lambda_-,
+\]
+and $2^h-h-m-1$ zero eigenvalues, where
+\[
+ \lambda_\pm=\frac{C_0+(m+1)s
+          \pm\sqrt{[C_0+(m+1)s]^2-4C_0s}}2.
+\]
+When $s<L$, the optimal mean squared error over real subspaces of
+dimension at most $h+1$ is
+\[
+ E_{\rm av}=(m-1)s+\lambda_-
+       =ms-\frac m{C_0}s^2+O(s^3).
+\]
+The optimal uniform squared error satisfies
+\[
+ E_{\rm av}\le E_{\rm unif}\le ms.
+\]
+For every fixed nonempty graph,
+\begin{equation}\label{eq:graph-limits}
+ \frac{E_{\rm av}}{D\log(1/D)},\quad
+ \frac{E_{\rm unif}}{D\log(1/D)}\longrightarrow\frac12,
+ \qquad
+ \frac{E_{\rm av}}{\eps\log(1/\eps)},\quad
+ \frac{E_{\rm unif}}{\eps\log(1/\eps)}\longrightarrow\frac m{4M}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $a_i,b_i$ be the centered vectors for the two fixed pairs at
+helper $i$, and $r_e$ those for weak pairs. Distinct resource vectors
+are orthogonal because their centered expectations factor and vanish.
+Their squared norms are respectively $T,T,V$. Set
+\[
+ c=\frac12\sum_i(a_i+b_i),\qquad
+ l_i=(b_i-a_i)/2,\qquad q_e=-r_e/2,\qquad
+ a_0=c-\sum_e q_e.
+\]
+Then $c,l_i,q_e$ are mutually orthogonal with squared norms
+$C_0,L,s$. The cut vector has the exact Walsh expansion
+\[
+ v(x)=a_0+\sum_i x_i l_i+
+              \sum_{e=\{i,j\}}x_ix_jq_e.
+\]
+Consequently its affine Walsh residual is exactly $ms$.
+An orthogonal Walsh change of basis turns the normalized covariance
+into the Gram matrix of these coefficients and zero rows. The linear
+coefficients supply $h$ copies of $L$. The remaining block is
+\[
+ \begin{pmatrix}
+ C_0+ms&-s\mathbf1^T\\
+ -s\mathbf1&sI_m
+ \end{pmatrix}.
+\]
+Edge coordinates orthogonal to $\mathbf1$ give $m-1$ copies of $s$.
+The two remaining eigenvalues have sum $C_0+(m+1)s$ and product
+$C_0s$, giving the formula. When $s<L$, the top $h+1$ eigenvalues
+are $\lambda_+$ and the $h$ copies of $L$. The covariance-tail
+principle gives $E_{\rm av}$, including for competing subspaces
+outside the resource span. Expansion at $s=0$ gives the stated series.
+
+Every uniform error is at least the optimal average error. For the
+upper bound use $W=\operatorname{span}\{a_0,l_1,\ldots,l_h\}$.
+Orthogonal projection gives the exact pointwise formula
+\[
+ \operatorname{dist}(v(x),W)^2
+  =ms-\frac{s^2}{C_0+ms}
+                  \left(\sum_{\{i,j\}\in G}x_ix_j\right)^2
+  \le ms.
+\]
+Finally $V\sim w\log(1/w)$ and \eqref{eq:graph-entropies} prove
+\eqref{eq:graph-limits}.
+\end{proof}
+
+A random cut crosses each edge with probability $1/2$, so $M\ge m/2$
+and $m/(4M)\le1/2$. Complete graphs approach $1/2$: the coefficient
+is $(h-1)/(2h)$ for even $h$ and $h/[2(h+1)]$ for odd $h$.
+These are successive fixed-graph small-$p$ limits, not a claim of
+uniformity when graph size and $p$ vary together. The full covariance
+spectrum in this construction depends only on $h,m,T,V$; graphs with
+the same helper and edge counts therefore have the same spectrum,
+although their near-minimum tolerance can differ through $M$.

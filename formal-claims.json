@@ -1,5 +1,5 @@
 {
-  "scope": "Finite near-minimum submodular closure from an attained minimum, including the baseline shift and empty ground set; an explicit order isomorphism between any nonempty binary-union/intersection-closed finite set family and ideals of its variable membership-class poset; direct approximate and exact common-space theorems for the actual generated set family with dimension at most helper count plus one; exact rational nine-cut incidence Gram matrix, complete eigenbasis, and arithmetic spectral tail. Quantum-state realization and logarithms, the analytic modular-vector bound, the general real covariance spectral-tail principle, Gaussian coupling, and small-probability asymptotics remain written arguments. The four-cycle extension also checks actual graph incidence, laboratory degree, Gram and inverse identities, the real 1/7 uniform-error lower bound and an attaining unit normal. Its characteristic polynomial and determinant values are exact Python checks; the quantum realization and ambient-subspace interpretation remain written.",
+  "scope": "Finite near-minimum submodular closure from an attained minimum, including the baseline shift and empty ground set; an explicit order isomorphism between any nonempty binary-union/intersection-closed finite set family and ideals of its variable membership-class poset; direct approximate and exact common-space theorems for the actual generated set family with dimension at most helper count plus one; exact rational nine-cut incidence Gram matrix, complete eigenbasis, and arithmetic spectral tail. Quantum-state realization and logarithms, the analytic modular-vector bound, the general real covariance spectral-tail principle, Gaussian coupling, and small-probability asymptotics remain written arguments. The four-cycle extension also checks actual graph incidence, laboratory degree, Gram and inverse identities, the real 1/7 uniform-error lower bound and an attaining unit normal. Its characteristic polynomial and determinant values are exact Python checks; the quantum realization remains written. The real Hilbert-space approximation layer now constructs the signed quarter-defect common subspace of dimension at most three with actual point-to-subspace distance bounds; proves unit-normal existence for arbitrary finite-dimensional ambient competitors via orthogonal projection and rank-nullity; and proves the exact cycle infimum of maximum squared distances V/7, including attainment, V = 0, and arbitrary real linear-isometric ambient embeddings. The general covariance-tail principle and the quantum and entropy-analytic applications remain written.",
   "declarations": [
     {
       "name": "NearMinimum.Generated.separator",
@@ -483,6 +483,226 @@
     {
       "name": "NearCut.CycleCertificate.spectral_order",
       "file": "Proof/NearMinimum/CycleCertificate.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.FourVectorCompression.defect",
+      "file": "Proof/NearMinimum/FourVectorCompression.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearCut.FourVectorCompression.sign",
+      "file": "Proof/NearMinimum/FourVectorCompression.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearCut.FourVectorCompression.corrected",
+      "file": "Proof/NearMinimum/FourVectorCompression.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearCut.FourVectorCompression.commonSpace",
+      "file": "Proof/NearMinimum/FourVectorCompression.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearCut.FourVectorCompression.corrected_relation",
+      "file": "Proof/NearMinimum/FourVectorCompression.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.FourVectorCompression.commonSpace_finite",
+      "file": "Proof/NearMinimum/FourVectorCompression.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.FourVectorCompression.commonSpace_dimension",
+      "file": "Proof/NearMinimum/FourVectorCompression.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.FourVectorCompression.corrected_mem",
+      "file": "Proof/NearMinimum/FourVectorCompression.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.FourVectorCompression.corrected_error",
+      "file": "Proof/NearMinimum/FourVectorCompression.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.FourVectorCompression.commonSpace_distance",
+      "file": "Proof/NearMinimum/FourVectorCompression.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.FourVectorCompression.simultaneous_compression",
+      "file": "Proof/NearMinimum/FourVectorCompression.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.AmbientNormal.exists_unit_normal",
+      "file": "Proof/NearMinimum/AmbientNormal.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.AmbientNormal.exists_unit_normal_of_four_independent",
+      "file": "Proof/NearMinimum/AmbientNormal.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.AmbientNormal.abs_inner_le_distance",
+      "file": "Proof/NearMinimum/AmbientNormal.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.AmbientNormal.distance_to_unit_normal_hyperplane",
+      "file": "Proof/NearMinimum/AmbientNormal.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.Resource",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "abbrev"
+    },
+    {
+      "name": "NearCut.CycleGeometry.cutVector",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearCut.CycleGeometry.inner_cutVector",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.coordinate_lower_bound",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.exists_coordinate_unit_normal",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.uniform_distance_lower_bound",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.attainingNormal",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearCut.CycleGeometry.attainingNormal_unit",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.attainingSpace",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearCut.CycleGeometry.attainingSpace_dimension",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.attainingSpace_distance",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.embeddedAttainingSpace",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearCut.CycleGeometry.embeddedAttainingSpace_finite",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.embeddedAttainingSpace_dimension",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.embeddedAttainingSpace_distance",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.feasibleSquaredErrors",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearCut.CycleGeometry.minimax_isLeast",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.minimax_value",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.scaled_attaining_distance",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.scaled_uniform_distance_lower_bound",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.scaledFeasibleSquaredErrors",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearCut.CycleGeometry.scaled_minimax_isLeast",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.scaled_minimax_value",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.variance_minimax_value",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.maximumSquaredDistance",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearCut.CycleGeometry.maximumSquaredDistance_le_iff",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.attainedSquaredErrors",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "def"
+    },
+    {
+      "name": "NearCut.CycleGeometry.exact_minimax_isLeast",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "NearCut.CycleGeometry.exact_variance_minimax",
+      "file": "Proof/NearMinimum/CycleGeometry.lean",
       "kind": "theorem"
     }
   ]

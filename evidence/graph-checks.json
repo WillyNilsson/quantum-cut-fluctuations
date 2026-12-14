@@ -1,0 +1,110 @@
+{
+  "status": "all assertions passed",
+  "method": "exact rational row-Gram characteristic polynomials, plus direct finite projection checks",
+  "cases": [
+    {
+      "name": "single_edge",
+      "helpers": 2,
+      "edges": 1,
+      "maxcut": 1,
+      "epsilon_leading_coefficient": "1/4",
+      "exact_charpoly_verified": true,
+      "normalized_tail": 0.03920031974425525,
+      "tail_formula": 0.03920031974425571,
+      "max_residual_of_explicit_subspace": 0.039215686274509824,
+      "uniform_upper": 0.04
+    },
+    {
+      "name": "path4",
+      "helpers": 4,
+      "edges": 3,
+      "maxcut": 3,
+      "epsilon_leading_coefficient": "1/4",
+      "exact_charpoly_verified": true,
+      "normalized_tail": 0.11882386845230715,
+      "tail_formula": 0.1188238684523082,
+      "max_residual_of_explicit_subspace": 0.11961165048543693,
+      "uniform_upper": 0.12
+    },
+    {
+      "name": "star4",
+      "helpers": 4,
+      "edges": 3,
+      "maxcut": 3,
+      "epsilon_leading_coefficient": "1/4",
+      "exact_charpoly_verified": true,
+      "normalized_tail": 0.11882386845230739,
+      "tail_formula": 0.1188238684523082,
+      "max_residual_of_explicit_subspace": 0.11961165048543694,
+      "uniform_upper": 0.12
+    },
+    {
+      "name": "cycle4",
+      "helpers": 4,
+      "edges": 4,
+      "maxcut": 4,
+      "epsilon_leading_coefficient": "1/4",
+      "exact_charpoly_verified": true,
+      "normalized_tail": 0.15844718719117099,
+      "tail_formula": 0.15844718719116974,
+      "max_residual_of_explicit_subspace": 0.16000000000000003,
+      "uniform_upper": 0.16
+    },
+    {
+      "name": "complete5",
+      "helpers": 5,
+      "edges": 10,
+      "maxcut": 6,
+      "epsilon_leading_coefficient": "5/12",
+      "exact_charpoly_verified": true,
+      "normalized_tail": 0.3970165859625595,
+      "tail_formula": 0.39701658596255945,
+      "max_residual_of_explicit_subspace": 0.39881481481481496,
+      "uniform_upper": 0.4
+    }
+  ],
+  "weighted_check": {
+    "tail": 0.09411044753046263,
+    "lower": 0.09409166666666667,
+    "upper": 0.095,
+    "secular_residual": -2.3950025990204793e-16
+  },
+  "ghz_checks": [
+    {
+      "size": 2,
+      "mean": "1/2",
+      "high_walsh_energy": "1/4",
+      "energy_per_mean": "1/2"
+    },
+    {
+      "size": 3,
+      "mean": "3/4",
+      "high_walsh_energy": "3/16",
+      "energy_per_mean": "1/4"
+    },
+    {
+      "size": 4,
+      "mean": "7/8",
+      "high_walsh_energy": "7/64",
+      "energy_per_mean": "1/8"
+    },
+    {
+      "size": 5,
+      "mean": "15/16",
+      "high_walsh_energy": "15/256",
+      "energy_per_mean": "1/16"
+    },
+    {
+      "size": 6,
+      "mean": "31/32",
+      "high_walsh_energy": "31/1024",
+      "energy_per_mean": "1/32"
+    },
+    {
+      "size": 7,
+      "mean": "63/64",
+      "high_walsh_energy": "63/4096",
+      "energy_per_mean": "1/64"
+    }
+  ]
+}

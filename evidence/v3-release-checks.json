@@ -1,0 +1,40 @@
+{
+  "checked_at_utc": "2026-12-14T01:16:25.213296+00:00",
+  "version": 3,
+  "paper_pages": 28,
+  "source_sha256": {
+    "manuscript.tex": "827a464609a30df0e2a0735e08d637985e948e6ec5aa3ada0ea9f7a3046eae06",
+    "extensions/averaged-entropy-compression.tex": "375f257844a9c8fcbfddf1a405f025756301d1724c6dcc9c4efcfed317d697cb",
+    "extensions/graph-covariance.tex": "a60d8c07ff50971d34d00760e1ef5f30a4acf6fe9e298609e47e0df6a6e80e5d",
+    "README.md": "c87d9ff257c03cd684e3ef905e97e4ec4403f773b33c730d6dd3bc7b857474a6",
+    "formal-claims.json": "660c973323c3038d9d26a0fbc2bec0f9c266cf059fee9ac9495959569df05366",
+    "paper.pdf": "0115602e6529daf120be478598d26d1b7085e0d0c1dac345f30715f89dd2402b",
+    "tools/check_averaged_compression.py": "b87b3d4e447501860e55b313578f7ba2efb1465ad265c00dd64d1fe7f3c7fffd",
+    "tools/check_uncrossing.py": "03cd0582620240e90a9417e0b0ff140e69bb0db78727cb8ac826c3736e8a5c4b",
+    "tools/check_graphs.py": "d7c1fa8553dbc2735be3617d487a279769697cdbd8c252a89ffa9203e26ac471",
+    "tools/review_averaged_diagnostics.py": "8debac222371331177c53cf4a14d7fb8d2ff3faf38fba49c31d2b4dd13448506",
+    "tools/review_graph_spectrum.py": "6fdb3e02a6651a3740885d8f3eba8f6d3f56ae6e6c9ab27aa0ed3a999ae2cf6a"
+  },
+  "formal_verification": {
+    "receipt": "evidence/receipt.json",
+    "registered_declarations": 149,
+    "theorems": 123,
+    "other_authored_declarations": 26,
+    "implementation_modules": 11,
+    "identical_replayed_inputs": 18,
+    "fresh_kernel_seconds": 346.593,
+    "all_stages_passed": true
+  },
+  "new_checks": {
+    "pure_and_mixed_quantum_states": 19,
+    "independent_basis_index_quantum_cases": 5,
+    "full_uncrossing_operators": 14,
+    "exact_rational_graph_charpolys": 5,
+    "independent_graph_incidence_cases": 11,
+    "exact_GHZ_Walsh_cases": 6
+  },
+  "pdf_review": "All pages visually inspected; final changed pagination rechecked. No clipped or overlapping content. One harmless underfull code-identifier paragraph remains.",
+  "mathematical_review": "evidence/final-v3-integration-review.md",
+  "remaining_scope": "Entropy calculus, averaged-information/Walsh theorem, quantum realization, general covariance-tail principle, five-pair parameterized minimax, and asymptotics retain written-proof scope.",
+  "publication": "GitHub research release authorized; certXiv paused by user instruction."
+}

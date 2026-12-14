@@ -1,0 +1,308 @@
+\section{Compression from averaged conditional information}
+\label{sec:averaged-compression}
+
+An average over all separating cuts admits a bound with no additional
+helper-count factor. In fact, the entropies need not all be close to the
+same minimum. Only their departure from modularity, measured by one
+averaged conditional mutual information, needs to be small.
+
+Use the laboratories $A,B,E$ and centered modular vectors $v_S$ defined
+above, and put $h=|E|$ and $d=\dim\HH_{A\cup E}$. The state may be
+pure or mixed; in the latter case use the Hilbert--Schmidt vectors.
+Define
+\begin{equation}\label{eq:averaged-deficit}
+ D=2^{-h}\sum_{S\subseteq E}f(S)
+       -\frac{f(\varnothing)+f(E)}2
+   =\frac12\,2^{-h}\sum_{S\subseteq E}
+                  I(S:E\setminus S\mid A)\ge0.
+\end{equation}
+Every affine set function has zero contribution to $D$.
+
+Identify $S\subseteq E$ with its sign vector $x\in\{-1,1\}^E$, where
+$x_i=1$ means $i\in S$. For $J\subseteq E$, put
+\[
+ \widehat v_J=2^{-h}\sum_x\left(\prod_{i\in J}x_i\right)v_x,
+ \qquad
+ w_x=\widehat v_\varnothing+
+                  \sum_{i\in E}x_i\widehat v_{\{i\}}.
+\]
+The $w_x$ lie in a real subspace of dimension at most $h+1$. By
+orthogonality of the Walsh characters,
+\begin{equation}\label{eq:walsh-residual}
+ R_2:=2^{-h}\sum_x\norm{v_x-w_x}^2
+       =\sum_{|J|\ge2}\norm{\widehat v_J}^2.
+\end{equation}
+
+\begin{theorem}[Averaged entropy compression]\label{thm:averaged-compression}
+If $D=0$, then $v_x=w_x$ for every cut. If $0<D\le3/2$, then
+\begin{equation}\label{eq:averaged-explicit}
+ \boxed{R_2\le54D\left(1+\log d+\log\frac3D\right).}
+\end{equation}
+For every $D\ge0$ and every $0<\delta<1$, put
+\[
+ \alpha=1-\delta,\qquad
+ B_\delta=\delta\log d+h_2(\delta),\qquad
+ H_\delta=\log d+\frac12\log(1/\delta)+1-\frac12\log\alpha.
+\]
+Then the stronger parameterized bound
+\begin{equation}\label{eq:averaged-parameterized}
+ \boxed{\sqrt{R_2}\le\frac34
+  \left[
+    \sqrt{\frac{4H_\delta}{\alpha}
+                    \left(\frac43D+8B_\delta\right)}
+      +4\sqrt{\frac\delta\alpha}
+  \right]}
+\end{equation}
+holds. In particular,
+\begin{equation}\label{eq:averaged-leading}
+ R_2\le\left(\frac32+o_d(1)\right)D\log(1/D)
+ \qquad(D\downarrow0).
+\end{equation}
+The remainder in this statement is uniform at fixed $d$ and has no
+additional dependence on $h$, the state, or its minimum eigenvalue.
+For the real Gram matrix $C$ of all $2^h$ cut vectors,
+\begin{equation}\label{eq:averaged-tail}
+ 2^{-h}\sum_{j>h+1}\lambda_j(C)\le R_2.
+\end{equation}
+No individual conditional mutual information or cut entropy is assumed
+small. The coefficient $3/2$ is not asserted optimal.
+\end{theorem}
+
+\subsection{Scalar uncrossing and vector Walsh energy}
+
+We first record the scalar part of the proof. For a submodular function
+$f:2^E\to\mathbb R$, let
+\[
+ g(t)=\E_{S\sim\mathrm{Bernoulli}(t)^{\otimes E}}f(S).
+\]
+The diagonal multilinear extension $g$ is concave. Indeed,
+\[
+ g''(t)=2\sum_{i<j}\E_R
+ \bigl[f(R\cup\{i,j\})-f(R\cup\{i\})
+                   -f(R\cup\{j\})+f(R)\bigr]\le0,
+\]
+where $R\subseteq E\setminus\{i,j\}$ uses independent
+Bernoulli-$t$ coordinates.
+
+For $0<q<1$, couple two cuts $S,T$ independently across coordinates,
+with probabilities
+\[
+ \Prb(0,0)=\Prb(1,1)=\frac{1-q}2,
+ \qquad
+ \Prb(0,1)=\Prb(1,0)=\frac q2.
+\]
+Both marginals are uniform. The intersection and union have independent
+coordinate probabilities $(1-q)/2$ and $(1+q)/2$, respectively.
+Consequently their mean submodularity defect is
+\[
+ \overline u
+ =\E[f(S)+f(T)-f(S\cap T)-f(S\cup T)]
+ =2g(1/2)-g((1-q)/2)-g((1+q)/2).
+\]
+Concavity separately on $[0,1/2]$ and $[1/2,1]$ gives
+\[
+ g((1-q)/2)\ge(1-q)g(1/2)+qg(0),\qquad
+ g((1+q)/2)\ge(1-q)g(1/2)+qg(1).
+\]
+Thus, with $D=g(1/2)-[g(0)+g(1)]/2$,
+\begin{equation}\label{eq:mean-uncrossing}
+ 0\le\overline u\le2qD.
+\end{equation}
+
+The vector part is independent of submodularity.
+\begin{lemma}[Walsh coercivity for uncrossing]\label{lem:walsh-uncrossing}
+Let $v$ be any function from $\{-1,1\}^E$ to a real Hilbert space.
+For the preceding coupling, set
+$e=v_S+v_T-v_{S\cap T}-v_{S\cup T}$. Then
+\begin{equation}\label{eq:walsh-coercivity}
+ \E\norm e^2\ge
+ \sum_{|J|\ge2}\ell_{|J|}(q)\norm{\widehat v_J}^2,
+ \qquad
+ \ell_k(q)=2[1+(1-2q)^k-2(1-q)^k].
+\end{equation}
+In particular, at $q=2/3$,
+\begin{equation}\label{eq:walsh-gap}
+ \sum_{|J|\ge2}\norm{\widehat v_J}^2
+      \le\frac9{16}\E\norm e^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write the signs of $S,T$ as $X,Y$, and put coordinatewise
+\[
+ Z_i=(X_i+Y_i)/2,\qquad
+ \Delta_i=(X_i-Y_i)/2,\qquad M_i=|\Delta_i|.
+\]
+Coordinates are independent, $Z_i\Delta_i=0$, both $Z_i$ and
+$\Delta_i$ have mean zero, and
+$\E Z_i^2=1-q$, $\E\Delta_i^2=q$.
+The signs of the four cuts are $Z+\Delta$, $Z-\Delta$, $Z-M$,
+and $Z+M$. The contribution of a Walsh character indexed by $J$
+to their uncrossing combination is
+\[
+ 2\sum_{\substack{B\subseteq J\\ |B|\text{ even},\ |B|\ge2}}
+       (\Delta_B-M_B)Z_{J\setminus B},
+\]
+where subscripts denote coordinate products.
+
+The monomials $\Delta_BZ_{J\setminus B}$ in this sum are mutually
+orthogonal for distinct pairs $(J,B)$. If the $B$ sets differ, one
+coordinate has an odd $\Delta_i$ factor. If $B$ agrees but $J$
+differs, one coordinate has a lone zero-mean $Z_i$ factor. Moreover,
+every such monomial is orthogonal to the entire part of the expression
+which is a function only of $Z,M$: a nonempty $\Delta_i$ sign can
+be reversed while those variables remain fixed. Retaining only these
+orthogonal components of $e$ gives, for $k=|J|$, the coefficient
+\[
+ 4\sum_{\substack{2\le b\le k\\ b\text{ even}}}
+ {k\choose b}q^b(1-q)^{k-b}
+ =2[1+(1-2q)^k-2(1-q)^k],
+\]
+which proves \eqref{eq:walsh-coercivity}.
+At $q=2/3$ this coefficient is $2(1-3^{-k})$ for even $k$,
+and $2(1-3^{1-k})$ for odd $k$. It is at least $16/9$ for all
+$k\ge2$, proving \eqref{eq:walsh-gap}.
+\end{proof}
+
+\subsection{Averaging the quantum bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:averaged-compression}]
+Fix $q=2/3$. For each pair of cuts, its scalar uncrossing defect $u$
+is conditional mutual information, with absolute coefficient mass four,
+positive coefficient mass two, and output dimensions at most $d$.
+Its centered modular vector is $e$ from
+Lemma~\ref{lem:walsh-uncrossing}.
+Apply Corollary~\ref{cor:signed-rigidity} with the same arbitrary
+$\delta$ for every pair. Its parameterized bound gives
+\[
+ \norm e\le
+ \sqrt{\frac{4H_\delta}{\alpha}(u+8B_\delta)}
+        +4\sqrt{\frac\delta\alpha}.
+\]
+This estimate is valid for all $u\ge0$. Minkowski's inequality in
+the probability space of the pair $(S,T)$ gives
+\begin{equation}\label{eq:mean-modular-rigidity}
+ (\E\norm e^2)^{1/2}
+ \le\sqrt{\frac{4H_\delta}{\alpha}
+                   (\overline u+8B_\delta)}
+       +4\sqrt{\frac\delta\alpha}.
+\end{equation}
+Using $\overline u\le4D/3$ from \eqref{eq:mean-uncrossing} and
+the factor $9/16$ in \eqref{eq:walsh-gap} proves
+\eqref{eq:averaged-parameterized}. Averaging this parameterized
+estimate avoids any requirement that each individual $u$ lie in the
+small-defect range of the simplified explicit bound.
+
+For the latter bound, use instead the unspecialized parameterized
+estimate \eqref{eq:parameterized-rigidity}, with coefficient mass four,
+and repeat the same Minkowski step. This gives
+\[
+ (\E\norm e^2)^{1/2}
+ \le\sqrt{\frac8\alpha[\log(d/\delta)+2]
+                    (\overline u+8B_\delta)}
+       +4\sqrt{\frac\delta\alpha}.
+\]
+The expression is exactly the one in the constant-18 calculation with
+coefficient mass four and deficit $\overline u$. Namely, set
+$f=\overline u/4$, $L=1+\log d+\log(1/f)$ and
+$\delta=f/(16L)$. For $0<\overline u\le2$, that calculation gives
+\[
+ \E\norm e^2\le72\overline u
+          [1+\log d+\log(4/\overline u)].
+\]
+If $\overline u=0$, let $\delta\downarrow0$ in the preceding
+parameterized estimate instead; its right side tends to zero, so the
+desired bound already holds without dividing by $\overline u$.
+When $0<D\le3/2$, use $\overline u\le4D/3\le2$ and the
+monotonicity of the displayed scalar expression on $(0,2]$.
+Multiplication by $9/16$ gives \eqref{eq:averaged-explicit}.
+
+If $D=0$, then $\overline u=0$. Letting $\delta\downarrow0$ in
+\eqref{eq:mean-modular-rigidity} gives zero, since
+$H_\delta B_\delta=O_d(\delta\log^2(1/\delta))$.
+Then \eqref{eq:walsh-gap} gives $R_2=0$, and the finite sum in
+\eqref{eq:walsh-residual} gives exact reconstruction at every cut.
+
+For \eqref{eq:averaged-leading}, choose
+$L=\log(1/D)$ and $\delta=D/L^2$ for sufficiently small $D>0$.
+Then
+\[
+ B_\delta/D=O_d(1/L),\qquad H_\delta/L\longrightarrow1/2,
+ \qquad \sqrt{\delta/\alpha}=o(\sqrt{DL}).
+\]
+The leading coefficient in the square of
+\eqref{eq:mean-modular-rigidity} is at most
+$4\cdot(1/2)\cdot(4/3)=8/3$. The Walsh factor $9/16$ gives
+$3/2$. Every remainder is bounded in terms of $D,d,\delta$ alone.
+
+Projection onto the span of the $w_x$ proves
+\eqref{eq:averaged-tail} by the real Gram-matrix principle.
+For mixed inputs, apply the mixed-state form of
+Corollary~\ref{cor:signed-rigidity}, or purify into the excluded
+terminal $B$. The output cut-side dimensions do not increase.
+\end{proof}
+
+\subsection{Consequences, an example and the remaining constant gap}
+
+If all separating cuts are $\eps$-near-minimal, then $D\le\eps$.
+For $0<\eps\le1$, Theorem~\ref{thm:averaged-compression} therefore
+gives
+\[
+ 2^{-h}\sum_{j>h+1}\lambda_j(C)\le R_2
+ \le54\eps[1+\log d+\log(3/\eps)],
+\]
+and a leading upper coefficient $3/2$ at fixed $d$. This conclusion
+concerns the average over the full cube. For a selected nonempty
+family $\Cuts$ of $m$ cuts, the same subspace only guarantees
+\[
+ \frac1m\sum_{S\in\Cuts}\operatorname{dist}(v_S,W)^2
+       \le\frac{2^h}{m}R_2.
+\]
+Thus dense families inherit a bound with their reciprocal density.
+Neither a constant-factor bound for a sparse selected family nor a
+helper-independent maximum-error bound is inferred here.
+
+The assumption on $D$ permits a large entropy range. For example,
+take two helpers $P,Q$, fixed independent pairs on $AP,AQ$ with
+entropy $t_A>0$, and fixed pairs on $PB,QB$ with entropy $t_B>0$,
+where $t_A\ne t_B$. Add a weak $PQ$ pair with entropy $w=h_2(p)$
+and variance $V\sim w\log(1/w)$. Then
+\[
+ f(S)=2t_A+(t_B-t_A)|S|+w\one_{\{|S|=1\}},
+ \qquad D=w/2.
+\]
+The entropy range tends to $2|t_A-t_B|>0$ as $p\downarrow0$,
+whereas $D\to0$. All laboratories have fixed dimensions. Concrete
+fixed Schmidt probabilities are $1/4$ and $1/10$.
+
+In this example the nonlinear Walsh term is precisely
+$-\sqrt V\,x_Px_Q e_{PQ}/2$, where $e_{PQ}$ is the normalized
+weak-pair surprisal direction. Consequently $R_2=V/4$ exactly, and
+\[
+ \frac{R_2}{D\log(1/D)}\longrightarrow\frac12.
+\]
+This also gives a lower bound for the optimal covariance-tail constant.
+Indeed the four fixed biased pairs give a positive definite covariance
+matrix on the three-dimensional constant-and-linear Walsh space.
+Writing this matrix as $B_0>0$, the normalized four-cut Gram matrix
+in the Walsh basis has the block form
+\[
+ \begin{pmatrix}
+ B_0+(V/4)e_0e_0^T&-(V/4)e_0\\
+ -(V/4)e_0^T&V/4
+ \end{pmatrix},
+\]
+where $e_0$ is its constant coordinate. Its one small eigenvalue is
+$V/4+O(V^2)$, by the Schur complement, while the other three stay
+bounded away from zero. The normalized tail therefore has the same
+leading ratio $1/2$. On present evidence the optimal universal
+coefficient in a bound using $D$ lies between $1/2$ and $3/2$.
+
+The choice $q=2/3$ optimizes the proved diagonal coercivity estimate
+uniformly over all degrees: degree two gives $\ell_2(q)=4q^2$ and
+degree three gives $\ell_3(q)=12q^2(1-q)$. Since the scalar estimate
+costs a factor $q$, these two degrees already force
+$\sup_q\inf_{k\ge2}\ell_k(q)/q\le8/3$, attained at $q=2/3$.
+The full uncrossing quadratic form contains additional nonnegative
+energy discarded in Lemma~\ref{lem:walsh-uncrossing}. No optimality
+claim for that full operator, or for the coefficient $3/2$, follows
+from this calculation.

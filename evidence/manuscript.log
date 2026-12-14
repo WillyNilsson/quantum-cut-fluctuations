@@ -450,34 +450,42 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 
 ] (extensions/entropy-rigidity.tex
 [2] [3] [4] [5] [6] [7]) [8] [9] [10] [11] [12]
-(extensions/two-helper-sharp.tex [13] [14])
+(extensions/averaged-entropy-compression.tex [13] [14]
+
+Package amsmath Warning: Foreign command \atopwithdelims;
+(amsmath)                \frac or \genfrac should be used instead
+(amsmath)                 on input line 157.
+
+[15] [16])
+File: figures/averaged_compression.pdf Graphic file (type pdf)
+<use figures/averaged_compression.pdf>
+ (extensions/graph-covariance.tex [17] [18])
+(extensions/two-helper-sharp.tex [19] [20])
 File: figures/two_helper_sharpness.pdf Graphic file (type pdf)
 <use figures/two_helper_sharpness.pdf>
  (extensions/two-helper-cycle.tex
-[15] [16])
+[21] [22])
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmss' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [17]
+ [23]
 File: figures/covariance_sharpness.pdf Graphic file (type pdf)
 <use figures/covariance_sharpness.pdf>
- [18]
+ [24]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [19]
-Underfull \hbox (badness 4279) in paragraph at lines 665--672
+ [25]
+Underfull \hbox (badness 4279) in paragraph at lines 718--725
 [][][][][][][] [] [][][][][] [] [][][][][] [] [][][][][]$ \TU/lmr/m/n/10.95 and
  $[][][][][][][] [] [][][][][][][][][][][][][][][][] [] [][][][][][][] [] [][][
 ][][][] []
  []
 
-[20] [21
-
-] (manuscript.aux)
+[26] [27] [28] (manuscript.aux)
 Package rerunfilecheck Info: File `manuscript.out' has not changed.
-(rerunfilecheck)             Checksum: 8D87E64CC8237F8024F1D116B0ECA107;4588.
+(rerunfilecheck)             Checksum: B195183B13DDBC1EA46A76874215F4A3;6007.
  )
-Output written on manuscript.xdv (21 pages, 470044 bytes).
+Output written on manuscript.xdv (28 pages, 629236 bytes).

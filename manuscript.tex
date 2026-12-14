@@ -45,16 +45,23 @@ under validity on all density operators. Independent supporting entropy
 inequalities become approximate null directions of the joint covariance,
 with a quantified conditioning factor. The proof combines regularized
 matrix-amplitude entropy calculus with the classical Glaeser inequality.
-As an application, cuts within $\eps$ of a quantum network's minimum
-entropy admit a simultaneous approximation in at most $h+1$ real
-fluctuation directions for $h$ helpers. Their normalized covariance
-tail is $O_{h,d}(\eps\log(1/\eps))$. For two helpers we determine
+For all cuts of a quantum network with $h$ helpers, let $D$ be half
+the average conditional mutual information between complementary
+helper groups given the terminal. The normalized covariance tail
+beyond $h+1$ directions is at most
+$(3/2+o_d(1))D\log(1/D)$, with an explicit finite-defect bound and
+no additional helper-count factor. This allows arbitrary modular
+entropy trends; pair networks force a leading coefficient at least
+$1/2$. Cuts within $\eps$ of the minimum also admit a uniform
+approximation with squared error $O_{h,d}(\eps\log(1/\eps))$.
+For two helpers we determine
 the optimal universal leading constant $1/4$, attained by a five-pair
 network with a positive fixed bottleneck entropy. A four-pair cycle
 also has an explicit exact uniform approximation error. The application improves the explicit bound and permitted
 defect range of the earlier cut-specific argument. Companion Lean
 proofs check the finite cut-lattice representation, submodular closure,
-vector reconstruction, span bounds and rational covariance certificate.
+vector reconstruction, span bounds, covariance certificates, and the
+cycle's exact minimax error over arbitrary ambient subspaces.
 The general quantum-analytic theorem and its asymptotic statements
 retain written-proof scope.
 \end{abstract}
@@ -102,6 +109,24 @@ For two helpers the upper and lower bounds have the same leading
 constant, and their examples use four or five pair resources. We retain
 the larger explicit covariance family to exhibit its complete spectrum
 and the growth of extra directions.
+
+An average over all cuts permits a stronger conclusion with a weaker
+entropy hypothesis. The quantity $D$ in
+Section~\ref{sec:averaged-compression} discards every additive trend
+in the cut entropy. Small $D$ controls the higher-order Walsh energy
+of the modular vectors and hence their covariance outside $h+1$
+directions. The proof combines scalar submodularity, a correlated
+random uncrossing identity, and the signed entropy bound. The
+classical unconditioned version of $2D$ is the uniform intricacy
+studied by Buzzi and Zambotti \cite{buzzizambotti}. We do not claim
+the averaged information measure itself as new; the contribution
+here is its quantitative control of quantum modular-vector geometry.
+Scalar approximate modularity and Fourier concentration have established
+stability theories \cite{feigefeldman,feldmanvondrak}; second-difference
+methods also control higher Fourier levels in scalar correlation
+inequalities \cite{changchen}. Here the approximated object is the
+Hilbert-space-valued field of centered entropy gradients, and its error
+is controlled by a small averaged quantum information deficit.
 
 All logarithms in the paper are natural.
 
@@ -465,6 +490,22 @@ only the quantitative bound \eqref{eq:imag}. A central-limit statement
 for changing input states or growing helper families requires additional
 uniform estimates. No such operational statement is inferred here.
 
+\input{extensions/averaged-entropy-compression.tex}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/averaged_compression.pdf}
+\caption{The asymmetric five-pair example has a fixed entropy trend
+while its averaged conditional-information deficit $D$ tends to zero.
+The fixed pair probabilities are $1/4$ on $AP,AQ$ and $1/10$ on
+$PB,QB$. The weak $PQ$ probability varies. Its exact nonlinear Walsh
+energy divided by $D\log(1/D)$ tends to $1/2$; convergence is
+logarithmically slow. The curves use the analytic formulas in the text.}
+\label{fig:averaged-compression}
+\end{figure}
+
+\input{extensions/graph-covariance.tex}
+
 \section{Sharp two-helper networks}\label{sec:two-helper}
 
 \input{extensions/two-helper-sharp.tex}
@@ -609,20 +650,32 @@ the entropy constraints. These conclusions concern pulled-back
 observables when the entropy coordinates are channel outputs.
 
 For the network application, Theorem~\ref{thm:two-helper-sharp}
-determines the optimal leading constant at two helpers. The general
-upper bound has $\eps\log(1/\eps)$ order at fixed helper count and
-dimensions. The six-helper family in Theorem~\ref{thm:lower} excludes
-a uniform improvement of that order; no separate sharpness theorem
-for every helper count is asserted.
-The general helper dependence in the upper bound is not claimed optimal:
-the closure coefficient is sharp, while vector telescoping and Gaussian
-union bounds can be coarse.
+determines the optimal leading constant at two helpers. For arbitrary
+near-minimum families the uniform upper bound has
+$\eps\log(1/\eps)$ order at fixed helper count and dimensions.
+The closure coefficient is sharp, while vector telescoping and Gaussian
+union bounds can leave nonoptimal helper dependence.
+
+For the full cut cube, Theorem~\ref{thm:averaged-compression} uses
+the weaker averaged-deficit hypothesis and removes an additional
+helper-count factor from the mean squared error estimate. The dimension
+term remains, and can itself grow with the number of helpers. The optimal
+universal coefficient relative to $D\log(1/D)$ lies between $1/2$
+and $3/2$. Proposition~\ref{prop:graph-spectrum} attains the lower
+coefficient for every fixed nonempty helper graph and gives the exact
+normalized covariance spectrum. A universal upper coefficient $1/2$
+would settle the constant question. A quantum family exceeding $1/2$
+would refute that candidate and give a stronger lower bound.
 
 The result isolates a quantitative mechanism. Near-minimum cut
 entropies control conditional-mutual-information defects on a larger
 lattice; those defects control vector modularity; vector modularity
 compresses the joint real covariance. Approximate low dimension is
 stable even though exact covariance rank can increase immediately.
+For the averaged theorem, one scalar conditional-information average
+controls the mean uncrossing defect, and Walsh coercivity transfers it
+to the entire fluctuation field without requiring the cut means to be
+nearly equal.
 
 Extending this statement to an operational approximation uniform in
 state, block length and helper count requires separate work on
@@ -633,8 +686,8 @@ proxy bounds under their displayed hypotheses.
 \appendix
 \section{Formalization and reproducibility scope}\label{sec:formal}
 
-The companion Lean development contains eight finite components and a
-registry of 105 declarations (92 theorems and 13 authored definitions,
+The companion Lean development contains eleven implementation components
+and a registry of 149 declarations (123 theorems and 26 authored definitions,
 abbreviations or structures). Its principal conclusions are:
 \begin{itemize}
 \item \texttt{Closure}: the separator representation and the uniform
@@ -669,6 +722,20 @@ errors of real unit normals and an attaining unit normal. The principal declarat
 \nolinkurl{NearCut.CycleCertificate.optimal_normal_error}.
 The characteristic polynomial is checked by exact Python arithmetic,
 not by this Lean module.
+\item \texttt{FourVectorCompression}: the signed quarter-defect
+correction constructs an actual common subspace of dimension at most
+three and proves point-to-subspace distance bounds, in
+\nolinkurl{NearCut.FourVectorCompression.simultaneous_compression}.
+\item \texttt{AmbientNormal}: restricting orthogonal projection to
+a larger finite-dimensional resource span and applying rank-nullity
+produces a unit normal to any smaller ambient competitor. No containment
+of the competitor in the resource span is assumed.
+\item \texttt{CycleGeometry}: the exact infimum of the maximum of the
+four squared distances is $V/7$ for every $V\ge0$, with an explicit
+attaining subspace, in
+\nolinkurl{NearCut.CycleGeometry.exact_variance_minimax}.
+The theorem permits any real linear-isometric ambient embedding and
+all finite-dimensional competitors of dimension at most three.
 \end{itemize}
 
 The development pins Lean to version 4.33.1 and Mathlib to the commit
@@ -685,9 +752,11 @@ only Lean's standard \texttt{propext}, \texttt{Classical.choice}, and
 The finite representation, baseline shift and zero-helper bridges are
 now included in Lean. The general entropy-inequality fluctuation theorem,
 channel and mixed-state analysis, matrix differentiation, regularization,
-Glaeser descent, sign-sensitive asymptotics, the general Hilbert-space
-Gram-tail argument, the interpretation as approximation by arbitrary
-ambient real subspaces, and Gaussian coupling retain written-proof scope.
+Glaeser descent, sign-sensitive asymptotics, the averaged conditional-information
+theorem and its Walsh coercivity lemma, the general Hilbert-space
+Gram-tail argument, the five-pair parameterized minimax formula, and
+Gaussian coupling retain written-proof scope. The four-cycle ambient
+minimax interpretation is now formalized, including the zero-variance endpoint.
 The rational covariance certificate does not formalize the construction
 of quantum density operators from pair resources or the small-$p$
 asymptotics. A successful finite replay therefore does not certify
@@ -705,10 +774,15 @@ the new incidence matrices, inverse quadratic forms and rational spectral
 identities. The latter also records scalar limit diagnostics; its optional
 \texttt{--quantum} mode directly constructs three five-pair states.
 The optional \texttt{tools/check\_entropy\_rigidity.py} checks 43
-entropy/channel cases. These computations are error detectors
+entropy/channel cases. The new
+\texttt{tools/check\_averaged\_compression.py} checks 19 pure and
+mixed states, including exact-zero products and noncommuting perturbations,
+and regenerates Figure~\ref{fig:averaged-compression}.
+The independent \texttt{tools/check\_uncrossing.py} checks the full
+Walsh quadratic form through eight helpers at two coupling parameters.
+These computations are error detectors
 supplementary to the proofs.
 
-\clearpage
 \section*{Contribution statement}
 
 Willy Nilsson directed and coordinated this project. ChatGPT performed
@@ -779,6 +853,34 @@ E. H. Lieb and M. B. Ruskai, \emph{Proof of the strong subadditivity
 of quantum-mechanical entropy}, Journal of Mathematical Physics
 \textbf{14} (1973), 1938--1941.
 \href{https://doi.org/10.1063/1.1666274}{doi:10.1063/1.1666274}.
+
+\bibitem{buzzizambotti}
+J. Buzzi and L. Zambotti, \emph{Mean mutual information and symmetry
+breaking for finite random fields}, Annales de l'Institut Henri Poincar\'e,
+Probabilit\'es et Statistiques \textbf{48} (2012), 343--367.
+\href{https://doi.org/10.1214/11-AIHP416}{doi:10.1214/11-AIHP416}.
+Earlier manuscript: \emph{A probabilistic study of neural complexity},
+\href{https://arxiv.org/abs/0908.1006v3}{arXiv:0908.1006v3}.
+
+\bibitem{feigefeldman}
+U. Feige, M. Feldman and I. Talgam-Cohen,
+\emph{Approximate Modularity Revisited}, SIAM Journal on Computing
+\textbf{49} (2020).
+\href{https://doi.org/10.1137/18M1173873}{doi:10.1137/18M1173873}.
+\href{https://arxiv.org/abs/1612.02034v2}{arXiv:1612.02034v2}.
+
+\bibitem{feldmanvondrak}
+V. Feldman and J. Vondr\'ak,
+\emph{Tight Bounds on Low-degree Spectral Concentration of Submodular
+and XOS Functions}, 2015,
+\href{https://arxiv.org/abs/1504.03391v2}{arXiv:1504.03391v2}.
+
+\bibitem{changchen}
+F. Chang and Y. Chen,
+\emph{Talagrand-type correlation inequalities for supermodular and
+submodular functions on the hypercube}, Journal of Combinatorial
+Theory, Series A \textbf{225} (2027), 106243, available online.
+\href{https://doi.org/10.1016/j.jcta.2026.106243}{doi:10.1016/j.jcta.2026.106243}.
 
 \end{thebibliography}
 \end{document}

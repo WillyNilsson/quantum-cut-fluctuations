@@ -1,0 +1,118 @@
+{
+  "reviewed_proof_sha256": "60a048ad56bcde1b2548b60496db3b166bd2d694559583ff4b175059b0f20517",
+  "cases": 11,
+  "all_passed": true,
+  "scope": "Independent graph crossing-incidence matrices; full normalized spectra, weighted tail sandwich and pointwise ambient projection formula. Floating-point error detectors, not proofs.",
+  "results": [
+    {
+      "name": "K2",
+      "helpers": 2,
+      "edges": 1,
+      "weighted": false,
+      "spectrum_error": 2.220446049250313e-16,
+      "projection_formula_error": 1.734723475976807e-18,
+      "optimal_normalized_tail": 0.004466805085085853,
+      "uniform_candidate_error": 0.004467046379170059
+    },
+    {
+      "name": "K3",
+      "helpers": 3,
+      "edges": 3,
+      "weighted": false,
+      "spectrum_error": 2.220446049250313e-16,
+      "projection_formula_error": 5.204170427930421e-18,
+      "optimal_normalized_tail": 0.013434257924264434,
+      "uniform_candidate_error": 0.013478190630048466
+    },
+    {
+      "name": "P4",
+      "helpers": 4,
+      "edges": 3,
+      "weighted": false,
+      "spectrum_error": 3.3306690738754696e-16,
+      "projection_formula_error": 1.214306433183765e-17,
+      "optimal_normalized_tail": 0.01345057155668882,
+      "uniform_candidate_error": 0.013483583299554118
+    },
+    {
+      "name": "star4",
+      "helpers": 4,
+      "edges": 3,
+      "weighted": false,
+      "spectrum_error": 1.6653345369377348e-16,
+      "projection_formula_error": 1.214306433183765e-17,
+      "optimal_normalized_tail": 0.013450571556689475,
+      "uniform_candidate_error": 0.013483583299554118
+    },
+    {
+      "name": "C4",
+      "helpers": 4,
+      "edges": 4,
+      "weighted": false,
+      "spectrum_error": 2.220446049250313e-16,
+      "projection_formula_error": 2.7755575615628914e-17,
+      "optimal_normalized_tail": 0.01793433669369226,
+      "uniform_candidate_error": 0.018000000000000002
+    },
+    {
+      "name": "matching4",
+      "helpers": 4,
+      "edges": 2,
+      "weighted": false,
+      "spectrum_error": 4.440892098500626e-16,
+      "projection_formula_error": 3.469446951953614e-18,
+      "optimal_normalized_tail": 0.008966926168949108,
+      "uniform_candidate_error": 0.009000000000000001
+    },
+    {
+      "name": "K4",
+      "helpers": 4,
+      "edges": 6,
+      "weighted": false,
+      "spectrum_error": 2.220446049250313e-16,
+      "projection_formula_error": 1.0408340855860843e-17,
+      "optimal_normalized_tail": 0.026902220974436723,
+      "uniform_candidate_error": 0.027000000000000003
+    },
+    {
+      "name": "K5",
+      "helpers": 5,
+      "edges": 10,
+      "weighted": false,
+      "spectrum_error": 4.996003610813204e-16,
+      "projection_formula_error": 4.163336342344337e-17,
+      "optimal_normalized_tail": 0.044870659041254674,
+      "uniform_candidate_error": 0.044948407643312135
+    },
+    {
+      "name": "P4",
+      "helpers": 4,
+      "edges": 3,
+      "weighted": true,
+      "spectrum_error": 2.220446049250313e-16,
+      "projection_formula_error": 3.469446951953614e-18,
+      "optimal_normalized_tail": 0.01344580456535664,
+      "uniform_candidate_error": 0.013500000000000002
+    },
+    {
+      "name": "C4",
+      "helpers": 4,
+      "edges": 4,
+      "weighted": true,
+      "spectrum_error": 2.220446049250313e-16,
+      "projection_formula_error": 6.938893903907228e-18,
+      "optimal_normalized_tail": 0.01792971275065575,
+      "uniform_candidate_error": 0.018000000000000002
+    },
+    {
+      "name": "K5",
+      "helpers": 5,
+      "edges": 10,
+      "weighted": true,
+      "spectrum_error": 2.220446049250313e-16,
+      "projection_formula_error": 1.3877787807814457e-17,
+      "optimal_normalized_tail": 0.04486597498693329,
+      "uniform_candidate_error": 0.04499940119760479
+    }
+  ]
+}

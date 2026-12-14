@@ -1,0 +1,68 @@
+{
+  "scope": "Targeted primary-source comparison; no claim of exhaustive priority clearance.",
+  "sources": [
+    {
+      "key": "buzzi_zambotti2012",
+      "authors": "Jérôme Buzzi and Lorenzo Zambotti",
+      "title": "Mean mutual information and symmetry breaking for finite random fields",
+      "journal": "Annales de l’Institut Henri Poincaré, Probabilités et Statistiques",
+      "year": 2012,
+      "volume": 48,
+      "number": 2,
+      "pages": "343–367",
+      "doi": "10.1214/11-AIHP416",
+      "url": "https://www.numdam.org/articles/10.1214/11-AIHP416/",
+      "pdf": "https://www.numdam.org/item/10.1214/11-AIHP416.pdf",
+      "web_refs": [
+        "turn199324790view0",
+        "turn956396576view1",
+        "turn908480127view0"
+      ],
+      "inspected": "Journal metadata and PDF definition of uniform intricacy, section 3.3, page 355 (PDF page 13).",
+      "supports": "2D with trivial A and classical variables is the established uniform intricacy. Original neural-complexity weights are different. Conditional quantum D is an analogue, not a new measure claim."
+    },
+    {
+      "key": "feldman_vondrak2015",
+      "authors": "Vitaly Feldman and Jan Vondrák",
+      "title": "Tight Bounds on Low-degree Spectral Concentration of Submodular and XOS Functions",
+      "year": 2015,
+      "arxiv": "1504.03391",
+      "url": "https://arxiv.org/abs/1504.03391",
+      "pdf": "https://vtaly.net/papers/FV_SubmodL2.0815.pdf",
+      "web_refs": [
+        "turn199324790view1",
+        "turn956396576view0"
+      ],
+      "inspected": "Primary abstract and full-paper introductory statement of low-degree approximation and self-bounding background.",
+      "supports": "Scalar bounded submodular functions have established Fourier low-degree concentration results. This is methodological background; it does not state the quantum modular-gradient covariance theorem."
+    },
+    {
+      "key": "feige_feldman_talgamcohen",
+      "authors": "Uriel Feige, Michal Feldman, and Inbal Talgam-Cohen",
+      "title": "Approximate Modularity Revisited",
+      "arxiv": "1612.02034",
+      "doi": "10.1137/18M1173873",
+      "url": "https://arxiv.org/abs/1612.02034",
+      "web_refs": [
+        "turn199324790view2",
+        "turn273064685search1"
+      ],
+      "inspected": "Primary abstract and publisher metadata.",
+      "supports": "Scalar approximate modularity implies closeness to a modular set function, with earlier Kalton–Roberts provenance; their learning algorithm uses a Hadamard transform. Do not frame approximate modularity or use of Walsh transforms as new."
+    },
+    {
+      "key": "chang_chen2026",
+      "authors": "Fan Chang and Yu Chen",
+      "title": "Talagrand-type correlation inequalities for supermodular and submodular functions on the hypercube",
+      "year": 2026,
+      "doi": "10.1016/j.jcta.2026.106243",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0097316526000865",
+      "web_refs": [
+        "turn761320345search0",
+        "turn761320345search1"
+      ],
+      "inspected": "Primary publisher search extraction of abstract, theorem descriptions and related-work section. Direct full-page open failed; no claim of full-proof review.",
+      "supports": "Scalar correlations and higher Fourier levels are controlled using second-order differences and semigroup identities. Related to the combinatorial method, but distinct from entropy-gradient fluctuation stability."
+    }
+  ]
+}

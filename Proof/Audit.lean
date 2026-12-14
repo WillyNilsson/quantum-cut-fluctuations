@@ -212,3 +212,93 @@ import NearMinimum
 #print axioms NearCut.CycleCertificate.large_spectral_root
 #check NearCut.CycleCertificate.spectral_order
 #print axioms NearCut.CycleCertificate.spectral_order
+
+-- Real Hilbert-space approximation and exact ambient cycle minimax.
+#check NearCut.FourVectorCompression.defect
+#print axioms NearCut.FourVectorCompression.defect
+#check NearCut.FourVectorCompression.sign
+#print axioms NearCut.FourVectorCompression.sign
+#check NearCut.FourVectorCompression.corrected
+#print axioms NearCut.FourVectorCompression.corrected
+#check NearCut.FourVectorCompression.commonSpace
+#print axioms NearCut.FourVectorCompression.commonSpace
+#check NearCut.FourVectorCompression.corrected_relation
+#print axioms NearCut.FourVectorCompression.corrected_relation
+#check NearCut.FourVectorCompression.commonSpace_finite
+#print axioms NearCut.FourVectorCompression.commonSpace_finite
+#check NearCut.FourVectorCompression.commonSpace_dimension
+#print axioms NearCut.FourVectorCompression.commonSpace_dimension
+#check NearCut.FourVectorCompression.corrected_mem
+#print axioms NearCut.FourVectorCompression.corrected_mem
+#check NearCut.FourVectorCompression.corrected_error
+#print axioms NearCut.FourVectorCompression.corrected_error
+#check NearCut.FourVectorCompression.commonSpace_distance
+#print axioms NearCut.FourVectorCompression.commonSpace_distance
+#check NearCut.FourVectorCompression.simultaneous_compression
+#print axioms NearCut.FourVectorCompression.simultaneous_compression
+#check NearCut.AmbientNormal.exists_unit_normal
+#print axioms NearCut.AmbientNormal.exists_unit_normal
+#check NearCut.AmbientNormal.exists_unit_normal_of_four_independent
+#print axioms NearCut.AmbientNormal.exists_unit_normal_of_four_independent
+#check NearCut.AmbientNormal.abs_inner_le_distance
+#print axioms NearCut.AmbientNormal.abs_inner_le_distance
+#check NearCut.AmbientNormal.distance_to_unit_normal_hyperplane
+#print axioms NearCut.AmbientNormal.distance_to_unit_normal_hyperplane
+#check NearCut.CycleGeometry.Resource
+#print axioms NearCut.CycleGeometry.Resource
+#check NearCut.CycleGeometry.cutVector
+#print axioms NearCut.CycleGeometry.cutVector
+#check NearCut.CycleGeometry.inner_cutVector
+#print axioms NearCut.CycleGeometry.inner_cutVector
+#check NearCut.CycleGeometry.coordinate_lower_bound
+#print axioms NearCut.CycleGeometry.coordinate_lower_bound
+#check NearCut.CycleGeometry.exists_coordinate_unit_normal
+#print axioms NearCut.CycleGeometry.exists_coordinate_unit_normal
+#check NearCut.CycleGeometry.uniform_distance_lower_bound
+#print axioms NearCut.CycleGeometry.uniform_distance_lower_bound
+#check NearCut.CycleGeometry.attainingNormal
+#print axioms NearCut.CycleGeometry.attainingNormal
+#check NearCut.CycleGeometry.attainingNormal_unit
+#print axioms NearCut.CycleGeometry.attainingNormal_unit
+#check NearCut.CycleGeometry.attainingSpace
+#print axioms NearCut.CycleGeometry.attainingSpace
+#check NearCut.CycleGeometry.attainingSpace_dimension
+#print axioms NearCut.CycleGeometry.attainingSpace_dimension
+#check NearCut.CycleGeometry.attainingSpace_distance
+#print axioms NearCut.CycleGeometry.attainingSpace_distance
+#check NearCut.CycleGeometry.embeddedAttainingSpace
+#print axioms NearCut.CycleGeometry.embeddedAttainingSpace
+#check NearCut.CycleGeometry.embeddedAttainingSpace_finite
+#print axioms NearCut.CycleGeometry.embeddedAttainingSpace_finite
+#check NearCut.CycleGeometry.embeddedAttainingSpace_dimension
+#print axioms NearCut.CycleGeometry.embeddedAttainingSpace_dimension
+#check NearCut.CycleGeometry.embeddedAttainingSpace_distance
+#print axioms NearCut.CycleGeometry.embeddedAttainingSpace_distance
+#check NearCut.CycleGeometry.feasibleSquaredErrors
+#print axioms NearCut.CycleGeometry.feasibleSquaredErrors
+#check NearCut.CycleGeometry.minimax_isLeast
+#print axioms NearCut.CycleGeometry.minimax_isLeast
+#check NearCut.CycleGeometry.minimax_value
+#print axioms NearCut.CycleGeometry.minimax_value
+#check NearCut.CycleGeometry.scaled_attaining_distance
+#print axioms NearCut.CycleGeometry.scaled_attaining_distance
+#check NearCut.CycleGeometry.scaled_uniform_distance_lower_bound
+#print axioms NearCut.CycleGeometry.scaled_uniform_distance_lower_bound
+#check NearCut.CycleGeometry.scaledFeasibleSquaredErrors
+#print axioms NearCut.CycleGeometry.scaledFeasibleSquaredErrors
+#check NearCut.CycleGeometry.scaled_minimax_isLeast
+#print axioms NearCut.CycleGeometry.scaled_minimax_isLeast
+#check NearCut.CycleGeometry.scaled_minimax_value
+#print axioms NearCut.CycleGeometry.scaled_minimax_value
+#check NearCut.CycleGeometry.variance_minimax_value
+#print axioms NearCut.CycleGeometry.variance_minimax_value
+#check NearCut.CycleGeometry.maximumSquaredDistance
+#print axioms NearCut.CycleGeometry.maximumSquaredDistance
+#check NearCut.CycleGeometry.maximumSquaredDistance_le_iff
+#print axioms NearCut.CycleGeometry.maximumSquaredDistance_le_iff
+#check NearCut.CycleGeometry.attainedSquaredErrors
+#print axioms NearCut.CycleGeometry.attainedSquaredErrors
+#check NearCut.CycleGeometry.exact_minimax_isLeast
+#print axioms NearCut.CycleGeometry.exact_minimax_isLeast
+#check NearCut.CycleGeometry.exact_variance_minimax
+#print axioms NearCut.CycleGeometry.exact_variance_minimax

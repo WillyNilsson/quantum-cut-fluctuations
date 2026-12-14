@@ -1,0 +1,43 @@
+{
+  "reviewed_source_sha256": "b87b3d4e447501860e55b313578f7ba2efb1465ad265c00dd64d1fe7f3c7fffd",
+  "independent_cases": 5,
+  "all_passed": true,
+  "results": [
+    {
+      "h": 0,
+      "rank": 2,
+      "entropy_error": 0.0,
+      "vector_error": 3.1031676915590914e-17,
+      "walsh_residual": 0.0
+    },
+    {
+      "h": 1,
+      "rank": 3,
+      "entropy_error": 2.220446049250313e-16,
+      "vector_error": 7.023038222575547e-16,
+      "walsh_residual": 2.9631861595528224e-33
+    },
+    {
+      "h": 2,
+      "rank": 1,
+      "entropy_error": 2.220446049250313e-16,
+      "vector_error": 6.206335383118183e-16,
+      "walsh_residual": 0.05089334956198986
+    },
+    {
+      "h": 2,
+      "rank": 3,
+      "entropy_error": 4.440892098500626e-16,
+      "vector_error": 1.2634552115003968e-15,
+      "walsh_residual": 0.029363556913663526
+    },
+    {
+      "h": 3,
+      "rank": 2,
+      "entropy_error": 4.440892098500626e-16,
+      "vector_error": 9.028448283637287e-16,
+      "walsh_residual": 0.0744504803716358
+    }
+  ],
+  "scope": "Basis-index density partial traces, embedded modular operators and paper-sign Walsh projection; no mathematical source changes."
+}

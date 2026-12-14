@@ -3,3 +3,5 @@ import NearMinimum.Compression
 import NearMinimum.CovarianceWitness
 import NearMinimum.GeneratedCompression
 import NearMinimum.CycleCertificate
+import NearMinimum.FourVectorCompression
+import NearMinimum.CycleGeometry

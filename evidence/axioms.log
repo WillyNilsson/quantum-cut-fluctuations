@@ -367,3 +367,156 @@ NearCut.CycleCertificate.large_spectral_root : (4 + 2 * √3) ^ 2 - 8 * (4 + 2 *
 'NearCut.CycleCertificate.large_spectral_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 NearCut.CycleCertificate.spectral_order : 0 < 4 - 2 * √3 ∧ 4 - 2 * √3 < 1 ∧ 1 < 4 + 2 * √3
 'NearCut.CycleCertificate.spectral_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.FourVectorCompression.defect.{u_1} {E : Type u_1} [NormedAddCommGroup E] (v : Fin 4 → E) : E
+'NearCut.FourVectorCompression.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.FourVectorCompression.sign : Fin 4 → ℝ
+'NearCut.FourVectorCompression.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.FourVectorCompression.corrected.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (v : Fin 4 → E)
+  (i : Fin 4) : E
+'NearCut.FourVectorCompression.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.FourVectorCompression.commonSpace.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (v : Fin 4 → E) : Submodule ℝ E
+'NearCut.FourVectorCompression.commonSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.FourVectorCompression.corrected_relation.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (v : Fin 4 → E) :
+  NearCut.FourVectorCompression.corrected v 0 - NearCut.FourVectorCompression.corrected v 1 -
+        NearCut.FourVectorCompression.corrected v 2 +
+      NearCut.FourVectorCompression.corrected v 3 =
+    0
+'NearCut.FourVectorCompression.corrected_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.FourVectorCompression.commonSpace_finite.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (v : Fin 4 → E) : Module.Finite ℝ ↥(NearCut.FourVectorCompression.commonSpace v)
+'NearCut.FourVectorCompression.commonSpace_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.FourVectorCompression.commonSpace_dimension.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (v : Fin 4 → E) : Module.finrank ℝ ↥(NearCut.FourVectorCompression.commonSpace v) ≤ 3
+'NearCut.FourVectorCompression.commonSpace_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.FourVectorCompression.corrected_mem.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (v : Fin 4 → E) (i : Fin 4) :
+  NearCut.FourVectorCompression.corrected v i ∈ NearCut.FourVectorCompression.commonSpace v
+'NearCut.FourVectorCompression.corrected_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.FourVectorCompression.corrected_error.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (v : Fin 4 → E) (i : Fin 4) :
+  ‖v i - NearCut.FourVectorCompression.corrected v i‖ = ‖NearCut.FourVectorCompression.defect v‖ / 4
+'NearCut.FourVectorCompression.corrected_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.FourVectorCompression.commonSpace_distance.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (v : Fin 4 → E) (i : Fin 4) :
+  Metric.infDist (v i) ↑(NearCut.FourVectorCompression.commonSpace v) ≤ ‖NearCut.FourVectorCompression.defect v‖ / 4
+'NearCut.FourVectorCompression.commonSpace_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.FourVectorCompression.simultaneous_compression.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (v : Fin 4 → E) :
+  ∃ W,
+    Module.Finite ℝ ↥W ∧
+      Module.finrank ℝ ↥W ≤ 3 ∧ ∀ (i : Fin 4), Metric.infDist (v i) ↑W ≤ ‖NearCut.FourVectorCompression.defect v‖ / 4
+'NearCut.FourVectorCompression.simultaneous_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.AmbientNormal.exists_unit_normal.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (U W : Submodule ℝ E) [FiniteDimensional ℝ ↥U] [FiniteDimensional ℝ ↥W]
+  (hdim : Module.finrank ℝ ↥W < Module.finrank ℝ ↥U) : ∃ n ∈ U, n ∈ Wᗮ ∧ ‖n‖ = 1
+'NearCut.AmbientNormal.exists_unit_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.AmbientNormal.exists_unit_normal_of_four_independent.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (v : Fin 4 → E) (hv : LinearIndependent ℝ v) (W : Submodule ℝ E) [FiniteDimensional ℝ ↥W]
+  (hdim : Module.finrank ℝ ↥W ≤ 3) : ∃ n ∈ Submodule.span ℝ (Set.range v), n ∈ Wᗮ ∧ ‖n‖ = 1
+'NearCut.AmbientNormal.exists_unit_normal_of_four_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+NearCut.AmbientNormal.abs_inner_le_distance.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (W : Submodule ℝ E) {n : E} (hn : ‖n‖ = 1) (horth : n ∈ Wᗮ) (v : E) : |inner ℝ n v| ≤ Metric.infDist v ↑W
+'NearCut.AmbientNormal.abs_inner_le_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.AmbientNormal.distance_to_unit_normal_hyperplane.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] {n : E} (hn : ‖n‖ = 1) (v : E) : Metric.infDist v ↑(ℝ ∙ n)ᗮ = |inner ℝ n v|
+'NearCut.AmbientNormal.distance_to_unit_normal_hyperplane' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.Resource : Type
+'NearCut.CycleGeometry.Resource' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.cutVector (i : Fin 4) : NearCut.CycleGeometry.Resource
+'NearCut.CycleGeometry.cutVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.inner_cutVector (n : NearCut.CycleGeometry.Resource) (i : Fin 4) :
+  inner ℝ n (NearCut.CycleGeometry.cutVector i) = NearCut.CycleCertificate.realImage (fun j => n.ofLp j) i
+'NearCut.CycleGeometry.inner_cutVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.coordinate_lower_bound (n : NearCut.CycleGeometry.Resource) (hn : ‖n‖ = 1) (R : ℝ)
+  (hR : ∀ (i : Fin 4), inner ℝ n (NearCut.CycleGeometry.cutVector i) ^ 2 ≤ R) : 1 / 7 ≤ R
+'NearCut.CycleGeometry.coordinate_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.exists_coordinate_unit_normal.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) (W : Submodule ℝ E) [FiniteDimensional ℝ ↥W]
+  (hdim : Module.finrank ℝ ↥W ≤ 3) : ∃ n, ‖n‖ = 1 ∧ L n ∈ Wᗮ
+'NearCut.CycleGeometry.exists_coordinate_unit_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.uniform_distance_lower_bound.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) (W : Submodule ℝ E) [FiniteDimensional ℝ ↥W]
+  (hdim : Module.finrank ℝ ↥W ≤ 3) (R : ℝ)
+  (hR : ∀ (i : Fin 4), Metric.infDist (L (NearCut.CycleGeometry.cutVector i)) ↑W ^ 2 ≤ R) : 1 / 7 ≤ R
+'NearCut.CycleGeometry.uniform_distance_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.attainingNormal : NearCut.CycleGeometry.Resource
+'NearCut.CycleGeometry.attainingNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.attainingNormal_unit : ‖NearCut.CycleGeometry.attainingNormal‖ = 1
+'NearCut.CycleGeometry.attainingNormal_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.attainingSpace : Submodule ℝ NearCut.CycleGeometry.Resource
+'NearCut.CycleGeometry.attainingSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.attainingSpace_dimension : Module.finrank ℝ ↥NearCut.CycleGeometry.attainingSpace = 3
+'NearCut.CycleGeometry.attainingSpace_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.attainingSpace_distance (i : Fin 4) :
+  Metric.infDist (NearCut.CycleGeometry.cutVector i) ↑NearCut.CycleGeometry.attainingSpace ^ 2 = 1 / 7
+'NearCut.CycleGeometry.attainingSpace_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.embeddedAttainingSpace.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) : Submodule ℝ E
+'NearCut.CycleGeometry.embeddedAttainingSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.embeddedAttainingSpace_finite.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) : Module.Finite ℝ ↥(NearCut.CycleGeometry.embeddedAttainingSpace L)
+'NearCut.CycleGeometry.embeddedAttainingSpace_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.embeddedAttainingSpace_dimension.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) :
+  Module.finrank ℝ ↥(NearCut.CycleGeometry.embeddedAttainingSpace L) ≤ 3
+'NearCut.CycleGeometry.embeddedAttainingSpace_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.embeddedAttainingSpace_distance.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) (i : Fin 4) :
+  Metric.infDist (L (NearCut.CycleGeometry.cutVector i)) ↑(NearCut.CycleGeometry.embeddedAttainingSpace L) ^ 2 = 1 / 7
+'NearCut.CycleGeometry.embeddedAttainingSpace_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.feasibleSquaredErrors.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) : Set ℝ
+'NearCut.CycleGeometry.feasibleSquaredErrors' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.minimax_isLeast.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) : IsLeast (NearCut.CycleGeometry.feasibleSquaredErrors L) (1 / 7)
+'NearCut.CycleGeometry.minimax_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.minimax_value.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) : sInf (NearCut.CycleGeometry.feasibleSquaredErrors L) = 1 / 7
+'NearCut.CycleGeometry.minimax_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.scaled_attaining_distance.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) (a : ℝ) (i : Fin 4) :
+  Metric.infDist (a • L (NearCut.CycleGeometry.cutVector i)) ↑(NearCut.CycleGeometry.embeddedAttainingSpace L) ^ 2 =
+    a ^ 2 / 7
+'NearCut.CycleGeometry.scaled_attaining_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.scaled_uniform_distance_lower_bound.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) (a : ℝ) (W : Submodule ℝ E)
+  [FiniteDimensional ℝ ↥W] (hdim : Module.finrank ℝ ↥W ≤ 3) (R : ℝ)
+  (hR : ∀ (i : Fin 4), Metric.infDist (a • L (NearCut.CycleGeometry.cutVector i)) ↑W ^ 2 ≤ R) : a ^ 2 / 7 ≤ R
+'NearCut.CycleGeometry.scaled_uniform_distance_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.scaledFeasibleSquaredErrors.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) (a : ℝ) : Set ℝ
+'NearCut.CycleGeometry.scaledFeasibleSquaredErrors' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.scaled_minimax_isLeast.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) (a : ℝ) :
+  IsLeast (NearCut.CycleGeometry.scaledFeasibleSquaredErrors L a) (a ^ 2 / 7)
+'NearCut.CycleGeometry.scaled_minimax_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.scaled_minimax_value.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) (a : ℝ) :
+  sInf (NearCut.CycleGeometry.scaledFeasibleSquaredErrors L a) = a ^ 2 / 7
+'NearCut.CycleGeometry.scaled_minimax_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.variance_minimax_value.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) (V : ℝ) (hV : 0 ≤ V) :
+  sInf (NearCut.CycleGeometry.scaledFeasibleSquaredErrors L √V) = V / 7
+'NearCut.CycleGeometry.variance_minimax_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.maximumSquaredDistance.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (v : Fin 4 → E) (W : Submodule ℝ E) : ℝ
+'NearCut.CycleGeometry.maximumSquaredDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.maximumSquaredDistance_le_iff.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (v : Fin 4 → E) (W : Submodule ℝ E) (R : ℝ) :
+  NearCut.CycleGeometry.maximumSquaredDistance v W ≤ R ↔ ∀ (i : Fin 4), Metric.infDist (v i) ↑W ^ 2 ≤ R
+'NearCut.CycleGeometry.maximumSquaredDistance_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.attainedSquaredErrors.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) (a : ℝ) : Set ℝ
+'NearCut.CycleGeometry.attainedSquaredErrors' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.exact_minimax_isLeast.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) (a : ℝ) :
+  IsLeast (NearCut.CycleGeometry.attainedSquaredErrors L a) (a ^ 2 / 7)
+'NearCut.CycleGeometry.exact_minimax_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearCut.CycleGeometry.exact_variance_minimax.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (L : NearCut.CycleGeometry.Resource →ₗᵢ[ℝ] E) (V : ℝ) (hV : 0 ≤ V) :
+  sInf (NearCut.CycleGeometry.attainedSquaredErrors L √V) = V / 7
+'NearCut.CycleGeometry.exact_variance_minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
